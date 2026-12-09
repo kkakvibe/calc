@@ -27,36 +27,45 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:none;background:none;padding:0;touch-action:manipulation}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#app{max-width:520px;margin:0 auto;min-height:100%;height:100dvh;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 16px 0}
+#app{max-width:640px;margin:0 auto;min-height:100%;height:100dvh;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 16px 0}
 .scroll{flex:1;overflow:auto;padding-bottom:16px;display:flex;flex-direction:column;gap:12px}
 .hd{display:flex;align-items:center;gap:8px;min-height:48px;flex:none}
-.hd .ttl{font-size:19px;font-weight:700;color:var(--deep);flex:1;letter-spacing:-.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hd .ttl{font-size:clamp(19px,3.2vw,28px);font-weight:700;color:var(--deep);flex:1;letter-spacing:-.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hd .ttl b{font-weight:900}
 .me-btn{border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--line);flex:none}
-.pill{display:inline-flex;align-items:center;gap:4px;background:var(--chip);border-radius:999px;padding:6px 11px;font-weight:700;font-size:15px;color:#FFD54A}
+.pill{display:inline-flex;align-items:center;gap:4px;background:var(--chip);border-radius:999px;padding:6px 11px;font-weight:700;font-size:clamp(15px,2.4vw,19px);color:#FFD54A}
 .pill.st{color:#FF9AA6}
+.orientbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;height:48px;border-radius:12px;background:var(--paper);border:1.5px solid var(--line);color:var(--deep);padding:2px 6px;flex:none}
+.orientbtn small{font-size:11px;font-weight:800;line-height:1}
+.olist{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:#fff}
+.olist b{font-size:18px}.olist small{color:var(--muted);font-size:14px}
+.olist.on{border-color:var(--pri);background:var(--soft)}
 .board{background:var(--board);border:8px solid var(--wood);border-radius:18px;box-shadow:inset 0 0 30px rgba(0,0,0,.35);padding:12px 18px 14px;display:flex;flex-direction:column;gap:4px;flex:none}
-.board .lv{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#FFD54A}
+.calc{flex:1;display:flex;flex-direction:column;min-height:0}
+.cl{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.calc .board{flex:1 1 auto;min-height:170px;justify-content:flex-end}
+.calc .board .lv{margin-bottom:auto}
+.board .lv{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:clamp(13px,2vw,17px);font-weight:700;color:#FFD54A}
 .board .lv span:first-child{border:1.5px dashed #BFE0CC;color:#BFE0CC;border-radius:8px;padding:1px 8px}
-.board .ex{font-family:var(--hand);font-size:30px;color:var(--chalk2);text-align:right;line-height:1.1;min-height:33px;word-break:break-all}
-.board .res{font-family:var(--hand);font-size:80px;line-height:.95;color:var(--chalk);text-align:right;min-height:76px;word-break:break-all}
-.board .res.s{font-size:54px}.board .res.xs{font-size:38px}
-.btn{height:54px;border-radius:16px;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px}
+.board .ex{font-family:var(--hand);font-size:clamp(28px,4.6vw,42px);color:var(--chalk2);text-align:right;line-height:1.1;min-height:33px;word-break:break-all}
+.board .res{font-family:var(--hand);font-size:clamp(72px,13vw,116px);line-height:.95;color:var(--chalk);text-align:right;min-height:68px;word-break:break-all}
+.board .res.s{font-size:clamp(54px,9.5vw,84px)}.board .res.xs{font-size:clamp(38px,6.8vw,60px)}
+.btn{height:clamp(54px,7.4vw,68px);border-radius:16px;font-size:clamp(17px,2.8vw,22px);font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px}
 .btn.pri{background:var(--pri);color:#fff;box-shadow:0 4px 0 var(--prish)}
 .btn.soft{background:var(--btn);color:#3D2E00;box-shadow:0 4px 0 var(--btnsh)}
 .btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line);font-weight:700}
 .btn.dis{background:var(--lock);color:#6B6553;box-shadow:none;font-weight:700;font-size:15px}
 .btn:active,.key:active{transform:translateY(3px);box-shadow:none}
-.sq{width:54px;flex:none;padding:0}
-.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(52px,1fr);gap:9px;flex:1;padding:4px 0 10px;min-height:280px}
-.key{border-radius:18px;font-size:28px;font-weight:700;background:var(--paper);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.sq{width:clamp(54px,7.4vw,68px);flex:none;padding:0}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(54px,min(9.4dvh,calc((min(100vw,640px) - 59px) / 4 * .8)),108px);gap:10px;flex:none;padding:12px 0 10px}
+.key{border-radius:18px;font-size:clamp(28px,4.6vw,40px);font-weight:700;background:var(--paper);color:var(--ink);box-shadow:0 4px 0 var(--line)}
 .key.op{background:var(--op);color:#fff;box-shadow:0 4px 0 var(--opsh)}
 .key.lock{background:var(--lock);color:#8A846F;font-size:22px;box-shadow:none;position:relative}
 .key.lock svg{position:absolute;right:9px;top:8px}
 .key.eq{background:var(--eq);color:#fff;box-shadow:0 4px 0 var(--eqsh);grid-row:span 2}
 .key.zero{grid-column:span 2}
-.tabs{display:flex;justify-content:space-around;align-items:center;height:66px;margin:0 -16px;padding-bottom:env(safe-area-inset-bottom);background:var(--deep);flex:none}
-.tabs button{font-size:14px;font-weight:700;padding:10px 12px;border-radius:12px;color:#CFE6D8}
+.tabs{display:flex;justify-content:space-around;align-items:center;height:clamp(66px,8.6vw,80px);margin:0 -16px;padding-bottom:env(safe-area-inset-bottom);background:var(--deep);flex:none}
+.tabs button{font-size:clamp(14px,2.4vw,19px);font-weight:700;padding:10px 12px;border-radius:12px;color:#CFE6D8}
 .tabs button.on{background:#FFD54A;color:var(--deep)}
 .card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px}
 h2{font-size:17px;margin:4px 0 0}
@@ -153,6 +162,14 @@ h2{font-size:17px;margin:4px 0 0}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);max-width:min(90vw,460px);background:var(--deep);color:#fff;border-radius:14px;padding:12px 16px;font-size:15px;font-weight:700;line-height:1.45;z-index:40;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.2)}
 .center{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .reward{background:var(--deep);margin:calc(-1 * max(12px,env(safe-area-inset-top))) -16px 0;padding:28px 18px 18px;flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;color:#fff}
+/* 가로 화면(태블릿): 칠판은 왼쪽, 글쇠는 오른쪽 */
+@media (orientation:landscape) and (min-width:760px){
+  #app.v-calc{max-width:1180px}
+  .calc{flex-direction:row;gap:20px;padding-bottom:10px}
+  .cl{flex:1 1 0}
+  .calc .board{max-height:none}
+  .calc .keys{flex:1 1 0;grid-auto-rows:1fr;margin-top:0;padding:0}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -161,7 +178,7 @@ h2{font-size:17px;margin:4px 0 0}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.09.21.19';
+const VERSION = 'v26.12.09.21.43';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -202,6 +219,7 @@ function compute(a, op, b) {
 
 // 문제의 단계(없으면 0)와 설명이 안 되는 까닭
 function levelOf(a, op, b) {
+  if (a < 0 || b < 0) return -3; // 0보다 작은 수는 아직 배우지 않음
   if (op === '+') {
     if (a + b <= 10) return 1;
     if (a <= 9 && b <= 9) return 2;
@@ -519,7 +537,7 @@ const FRIENDS = [
 const BGS = [['#FFE7A3', '노랑'], ['#FFE0C7', '살구'], ['#FAD4DA', '분홍'], ['#E5DAF7', '보라'], ['#CFE3FA', '하늘'], ['#D4EFD9', '연두']];
 
 let R = store.get('root', { profiles: [], current: null });
-let G = Object.assign({ voice: true, sfx: true }, store.get('global', {}));
+let G = Object.assign({ voice: true, sfx: true, orient: 'portrait' }, store.get('global', {}));
 const newProfileData = () => ({ wallet: 0, starsTotal: 0, stamps: [], titleMax: 0, pace: 'normal', dailyCap: 5, startLv: 1, daily: { d: '', stars: 0, done: [] } });
 const loadP = id => { const d = Object.assign(newProfileData(), store.get('p.' + id, {})); if (typeof d.levelMode === 'number') { d.startLv = Math.max(d.startLv || 1, d.levelMode); delete d.levelMode; } return d; };
 let P = R.current ? loadP(R.current) : null;
@@ -676,6 +694,10 @@ function vertHTML(v) {
 
 /* ========== 화면 ========== */
 const app = document.getElementById('app');
+const ORIENTS = [['portrait', '세로로 고정', '태블릿을 눕혀도 세로 화면 그대로예요'], ['landscape', '가로로 고정', '태블릿을 세워도 가로 화면 그대로예요'], ['auto', '태블릿 설정대로', '자동 회전을 켜 두면 돌리는 대로 바뀌어요']];
+const ORIENT_SHORT = { auto: '자동', portrait: '세로', landscape: '가로' }, ORIENT_NAME = { auto: '태블릿 설정대로', portrait: '세로로 고정', landscape: '가로로 고정' };
+const ROT_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="16" rx="2"/><path d="M11 16h2"/><path d="M3.5 12a8.5 8.5 0 0 0 4 7.2"/><path d="M5.6 20.4l1.9-1.2-1.2-1.9"/><path d="M20.5 12a8.5 8.5 0 0 0-4-7.2"/><path d="M18.4 3.6l-1.9 1.2 1.2 1.9"/></svg>';
+let orientOpen = false;
 let view = 'calc', C = { a: '', op: null, b: '', res: null }, sheet = null, FO = null, lastReward = null, quiz = null, editId = null, edit = null, parentOk = false, installEvt = null;
 
 function toast(msg, ms = 2800) {
@@ -688,6 +710,7 @@ function header() {
   const p = cur();
   return `<div class="hd"><button class="me-btn" data-act="me" aria-label="내 캐릭터 보기">${myAvatar(44)}</button>
   <div class="ttl"><b>${esc(p.name)}</b>, 계산이랑 놀자!</div>
+  <button class="orientbtn" data-act="orient-pick" aria-label="화면 방향, 지금은 ${ORIENT_NAME[G.orient]}">${ROT_SVG}<small>${ORIENT_SHORT[G.orient]}</small></button>
   <span class="pill" aria-label="모은 별 ${P.starsTotal}개">${STAR(16)}${P.starsTotal}</span>
   <span class="pill st" aria-label="도장 ${P.stamps.length}개"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#FF9AA6" stroke-width="2.5"/><circle cx="12" cy="12" r="4" fill="#FF9AA6"/></svg>${P.stamps.length}</span></div>`;
 }
@@ -700,8 +723,10 @@ function render() {
   if (!R.profiles.length) { if (view !== 'pedit') startEdit(null); }
   else if (!cur()) { R.current = R.profiles[0].id; saveR(); P = loadP(R.current); }
   const V = { who: vWho, pedit: vEdit, calc: vCalc, quiz: vQuiz, stamps: vStamps, parent: vParent, me: vMe, follow: vFollow, reward: vReward }[view] || vCalc;
+  app.className = 'v-' + view;
   app.innerHTML = V();
   if (sheet) app.insertAdjacentHTML('beforeend', vSheet());
+  if (orientOpen) app.insertAdjacentHTML('beforeend', vOrient());
   if (view === 'follow') bindBeads();
 }
 
@@ -710,34 +735,37 @@ function calcState() {
   const a = C.a === '' ? null : Number(C.a), b = C.b === '' ? null : Number(C.b);
   return { a, b };
 }
+// 계산판 숫자에 쉼표 (1,000,000). 풀이 세로셈은 자릿값이 보이게 쉼표 없이 둠
+const comma = t => String(t).replace(/\d+/g, m => Number(m).toLocaleString('en-US'));
 function vCalc() {
   const L = unlocked(), nextL = LEVELS[L + 1];
   const left = nextL ? `도장 ${lvNeed(L + 1) - P.stamps.length}개 더!` : '모든 단계 열림';
-  const exTxt = C.op ? `${C.a} ${OPS[C.op]} ${C.b}${C.res ? ' =' : ''}` : '';
-  let resTxt = C.res ? (C.res.err ? '?' : C.res.text) : (C.op ? (C.b || '') : (C.a || '0'));
+  const exTxt = comma(C.op ? `${C.a} ${OPS[C.op]} ${C.b}${C.res ? ' =' : ''}` : '');
+  const resTxt = comma(C.res ? (C.res.err ? '?' : C.res.text) : (C.op ? (C.b || '') : (C.a || '0')));
   const cls = resTxt.length > 9 ? 'xs' : resTxt.length > 5 ? 's' : '';
   let help = '';
   if (C.res && !C.res.err) {
     const { a, b } = calcState(), lv = levelOf(a, C.op, b);
-    if (lv > 0 && lv <= L) help = `<button class="btn soft" style="flex:1" data-act="explain">왜 ${esc(C.res.text.replace('…', '나머지'))}일까? 풀이 보기</button>`;
-    else help = `<button class="btn dis" style="flex:1" data-act="why-not" data-lv="${lv}">${lv > 0 ? `풀이는 ${lv}단계에서 열려요` : '아직 배우지 않은 계산이에요'}</button>`;
+    if (lv > 0 && lv <= L) help = `<button class="btn soft" style="flex:1" data-act="explain">왜 ${esc(comma(C.res.text).replace('…', '나머지'))}일까? 풀이 보기</button>`;
+    else help = `<button class="btn dis" style="flex:1" data-act="why-not" data-lv="${lv}">${lv > 0 ? `풀이는 ${lv}단계에서 열려요` : lv === -3 ? '0보다 작은 수는 아직 안 배워요' : lv === -1 ? '작은 수에서 큰 수는 아직 못 빼요' : lv === -2 ? '0으로는 나눌 수 없어요' : '수가 커서 답만 알려 줄게요'}</button>`;
   } else help = `<button class="btn dis" style="flex:1" data-act="hint-eq">계산하고 = 을 눌러 보세요</button>`;
   const k = (label, cls2, act, aria) => `<button class="key ${cls2}" data-act="${act}" data-k="${esc(label)}" aria-label="${aria || label}">${label}</button>`;
   const opKey = (op, sym, need, nm) => L >= need ? k(sym, 'op', 'op', nm).replace(`data-k="${sym}"`, `data-k="${op}"`) : `<button class="key lock" data-act="locked" data-lv="${need}" aria-label="${nm} 잠김">${sym}${LOCK}</button>`;
   return `${header()}
+  <div class="calc"><div class="cl">
   <div class="board" aria-label="계산판">
     <div class="lv"><span>${L}단계 · ${LEVELS[L].name}</span><span>${left}</span></div>
     <div class="ex">${esc(exTxt)}</div>
     <div class="res ${cls}" aria-live="polite">${esc(resTxt)}</div>
   </div>
   <div class="row" style="margin-top:10px;flex:none">${help}<button class="btn pri sq" data-act="say-eq" aria-label="소리로 듣기">${SPK}</button></div>
-  <div class="keys">
+  </div><div class="keys">
     ${k('C', 'op', 'clear', '모두 지우기')}${k('←', 'op', 'back', '한 칸 지우기')}${opKey('*', '×', 4, '곱하기')}${opKey('/', '÷', 5, '나누기')}
     ${['7', '8', '9'].map(d => k(d, '', 'digit')).join('')}${k('−', 'op', 'op', '빼기').replace('data-k="−"', 'data-k="-"')}
     ${['4', '5', '6'].map(d => k(d, '', 'digit')).join('')}${k('+', 'op', 'op', '더하기')}
     ${['1', '2', '3'].map(d => k(d, '', 'digit')).join('')}${k('=', 'eq', 'equals', '계산하기')}
     ${k('0', 'zero', 'digit')}${k('00', '', 'digit', '영영')}
-  </div>${tabs()}`;
+  </div></div>${tabs()}`;
 }
 function keyDigit(d) {
   if (C.res) C = { a: '', op: null, b: '', res: null };
@@ -1042,7 +1070,7 @@ function vParent() {
 app.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
   const act = el.dataset.act, d = el.dataset;
-  if (act === 'sheet-bg' && e.target !== el) return;
+  if (el.classList.contains('dim') && e.target !== el) return;
   const A = {
     tab: () => go(d.v),
     me: () => go('me'),
@@ -1053,7 +1081,7 @@ app.addEventListener('click', e => {
     back: () => { if (C.res) C.res = null; else if (C.op && C.b) C.b = C.b.slice(0, -1); else if (C.op) C.op = null; else C.a = C.a.slice(0, -1); render(); },
     locked: () => { const L = LEVELS[d.lv]; toast(`도장 ${lvNeed(L.n)}개를 모으면 ${d.lv}단계 ${L.name}${josa(L.name, '이')} 열려요`); },
     'hint-eq': () => toast('숫자, 계산 기호, 숫자를 누르고 = 을 눌러요. 그러면 풀이를 볼 수 있어요!'),
-    'why-not': () => { const lv = Number(d.lv); toast(lv > 0 ? `${lv}단계(${LEVELS[lv].name})가 열리면 풀이를 볼 수 있어요` : lv === -1 ? '작은 수에서 큰 수를 빼는 건 아직 배우지 않아요' : '이 계산은 수가 커서 풀이 대신 답만 알려 줄게요', 3400); },
+    'why-not': () => { const lv = Number(d.lv); toast(lv > 0 ? `${lv}단계(${LEVELS[lv].name})가 열리면 풀이를 볼 수 있어요` : lv === -1 ? '작은 수에서 큰 수를 빼는 건 아직 배우지 않아요' : lv === -3 ? '0보다 작은 수(음수)는 중학교에서 배워요. 계산 답은 보여 줄 수 있지만 풀이는 없어요' : lv === -2 ? '0으로는 나눌 수 없어요' : '이 계산은 수가 커서 풀이 대신 답만 알려 줄게요', 3400); },
     'say-eq': () => { if (C.res && !C.res.err) speak(`${C.a} ${OPS[C.op]} ${C.b} = ${C.res.text}`, true); else speak('숫자를 누르고 계산해 봐요', true); },
     explain: () => { const { a, b } = calcState(); openExplain(a, C.op, b); },
     'sheet-close': () => { hush(); sheet = null; render(); },
@@ -1086,6 +1114,9 @@ app.addEventListener('click', e => {
     gate: () => { if (Number(document.getElementById('gate').value) === gate.a * gate.b) { parentOk = true; gate = null; render(); } else { SFX.bad(); toast('답이 맞지 않아요'); } },
     't-voice': () => { G.voice = !G.voice; store.set('global', G); if (!G.voice) hush(); render(); },
     't-sfx': () => { G.sfx = !G.sfx; store.set('global', G); render(); },
+    'orient-pick': () => { orientOpen = true; render(); },
+    'orient-close': () => { orientOpen = false; render(); },
+    orient: () => { G.orient = d.v; store.set('global', G); orientOpen = false; orientTried = true; applyOrient(); render(); toast(`화면 방향: ${ORIENT_NAME[d.v]}`); },
     pace: () => { P.pace = d.v; P.titleMax = Math.max(P.titleMax || 0, tierOf()); saveP(); render(); },
     cap: () => { P.dailyCap = Number(d.v); saveP(); render(); },
     startlv: () => { P.startLv = Number(d.v); saveP(); quiz = null; C = { a: '', op: null, b: '', res: null }; render(); },
@@ -1120,6 +1151,34 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'Escape') { C = { a: '', op: null, b: '', res: null }; render(); }
 });
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (view === 'parent') render(); });
+
+/* ========== 화면 방향 고정 (한자랑 놀자와 같은 방식, 머리줄 버튼에서 고름) ========== */
+let orientMine = false, orientTried = false;
+function vOrient() {
+  return `<div class="dim" data-act="orient-close"><section class="sheet anim" role="dialog" aria-modal="true" aria-label="화면 방향" style="max-width:480px">
+    <div class="row"><b style="flex:1;font-size:20px">화면 방향</b><button class="btn line sq" style="height:44px;width:44px;font-size:24px" data-act="orient-close" aria-label="닫기">×</button></div>
+    ${ORIENTS.map(([k, n, t]) => `<button class="olist${G.orient === k ? ' on' : ''}" data-act="orient" data-v="${k}" aria-pressed="${G.orient === k}"><b>${n}</b><small>${t}</small></button>`).join('')}
+    <small class="muted" style="line-height:1.5">홈 화면에 설치한 앱에서는 바로 고정돼요. 인터넷 창으로 열면 전체 화면으로 바뀌면서 고정돼요.</small>
+  </section></div>`;
+}
+const isApp = () => { try { return ['standalone', 'fullscreen'].some(m => matchMedia(`(display-mode: ${m})`).matches); } catch (e) { return false; } };
+async function applyOrient() {
+  const o = G.orient, so = screen.orientation;
+  if (o === 'auto') {
+    try { so && so.unlock && so.unlock(); } catch (e) {}
+    if (orientMine && document.fullscreenElement) { try { await document.exitFullscreen(); } catch (e) {} }
+    orientMine = false; return;
+  }
+  try {
+    if (!so || !so.lock) return;
+    // 설치 앱은 전체 화면 없이 고정, 인터넷 창은 전체 화면이어야 고정됨
+    if (!isApp() && !document.fullscreenElement && document.documentElement.requestFullscreen) { await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); orientMine = true; }
+    await so.lock(o);
+  } catch (e) { /* 이 기기에서 고정이 안 되면 조용히 넘어감 */ }
+}
+// 고정은 누르는 동작이 있어야 되는 기기가 많아서, 처음 누를 때 한 번 더 시도
+document.addEventListener('pointerdown', () => { if (!orientTried && G.orient !== 'auto') { orientTried = true; applyOrient(); } }, { capture: true });
+if (isApp()) applyOrient();
 
 /* ========== 시작 ========== */
 if (R.profiles.length > 1) view = 'who';

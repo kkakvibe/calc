@@ -31,7 +31,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 #app{max-width:640px;margin:0 auto;min-height:100%;height:var(--H);display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 16px 0}
 .scroll{flex:1;overflow:auto;padding-bottom:16px;display:flex;flex-direction:column;gap:12px}
 .hd{display:flex;align-items:center;gap:8px;min-height:56px;flex:none;margin-bottom:10px}
-.hd .ttl{font-size:clamp(19px,calc(var(--W) * 0.032),28px);font-weight:700;color:var(--deep);flex:1;letter-spacing:-.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hd .ttl{font-size:20px;font-weight:700;color:var(--deep);flex:1;letter-spacing:-.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hd .ttl b{font-weight:900}
 .me-btn{border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--line);flex:none}
 .pill{display:inline-flex;align-items:center;gap:4px;background:var(--chip);border-radius:999px;padding:6px 11px;font-weight:700;font-size:clamp(15px,calc(var(--W) * 0.024),19px);color:#FFD54A}
@@ -65,12 +65,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .key.lock svg{position:absolute;right:9px;top:8px}
 .key.eq{background:var(--eq);color:#fff;box-shadow:0 4px 0 var(--eqsh);grid-row:span 2}
 .key.zero{grid-column:span 2}
-.tabs{display:flex;justify-content:space-around;align-items:center;height:76px;margin:0 -16px;padding-bottom:env(safe-area-inset-bottom);background:var(--deep);flex:none}
-.tabs button{font-size:clamp(14px,calc(var(--W) * 0.024),19px);font-weight:700;padding:10px 12px;border-radius:12px;color:#CFE6D8}
+.tabs{display:flex;justify-content:space-around;align-items:center;gap:4px;height:76px;margin:0 -16px;padding-left:8px;padding-right:8px;padding-bottom:env(safe-area-inset-bottom);background:var(--deep);flex:none}
+.tabs button{flex:1 1 auto;white-space:nowrap;font-size:18px;font-weight:800;padding:12px 4px;border-radius:12px;color:#CFE6D8}
 .tabs button.on{background:#FFD54A;color:var(--deep)}
-.tabs .off{display:flex;flex-direction:row;align-items:center;gap:4px;padding:12px 12px;color:#FF9AA6;white-space:nowrap}
-.tabs .off svg{width:20px;height:20px;flex:none}
-.tabs .off span{font-size:17px;line-height:1}
+.tabs .off{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:4px;padding:12px 4px;color:#FF9AA6;white-space:nowrap}
+.tabs .off svg{width:22px;height:22px;flex:none}
+.tabs .off span{font-size:inherit;line-height:1}
 .card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px}
 h2{font-size:17px;margin:4px 0 0}
 .muted{color:var(--muted)}
@@ -187,7 +187,7 @@ h2{font-size:17px;margin:4px 0 0}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.09.22.06';
+const VERSION = 'v26.12.09.22.12';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/

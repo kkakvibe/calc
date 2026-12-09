@@ -36,6 +36,18 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .me-btn{border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--line);flex:none}
 .pill{display:inline-flex;align-items:center;gap:4px;background:var(--chip);border-radius:999px;padding:6px 11px;font-weight:700;font-size:clamp(15px,calc(var(--W) * 0.024),19px);color:#FFD54A}
 .pill.st{color:#FF9AA6}
+.tlmini{flex:none;display:flex;align-items:center;gap:4px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:3px 8px 3px 4px;font-weight:800;font-size:14px;white-space:nowrap}
+.tlmini svg{flex:none}
+.tlbody{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;align-items:center;margin-top:6px}
+.tlbody.off{opacity:.45;pointer-events:none}
+.tldial{width:220px;height:220px;touch-action:none;cursor:grab;border-radius:36px}
+.tlinfo{display:grid;gap:10px}
+.tlbig{font-size:26px;font-weight:900}.tlbig b{color:#E0362C}
+.tlchips{display:flex;gap:8px;flex-wrap:wrap}
+.tlchips button{min-height:44px;padding:4px 14px;border-radius:999px;background:var(--soft);color:var(--deep);font-weight:800}
+.tlchips button.on{background:var(--ink);color:#fff}
+.tlmode{grid-column:1/-1;display:flex;flex-direction:column;gap:6px}
+@media (max-width:620px){.tlbody{grid-template-columns:1fr;justify-items:center}.tlinfo{justify-items:center;text-align:center}.tlmode{align-self:stretch}}
 .orientbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;height:48px;border-radius:12px;background:var(--paper);border:1.5px solid var(--line);color:var(--deep);padding:2px 6px;flex:none}
 .orientbtn small{font-size:11px;font-weight:800;line-height:1}
 .olist{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:#fff}
@@ -187,7 +199,7 @@ h2{font-size:17px;margin:4px 0 0}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.09.22.12';
+const VERSION = 'v26.12.09.22.27';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -547,7 +559,7 @@ const BGS = [['#FFE7A3', '노랑'], ['#FFE0C7', '살구'], ['#FAD4DA', '분홍']
 
 let R = store.get('root', { profiles: [], current: null });
 let G = Object.assign({ voice: true, sfx: true, orient: 'portrait' }, store.get('global', {}));
-const newProfileData = () => ({ wallet: 0, starsTotal: 0, stamps: [], titleMax: 0, pace: 'normal', dailyCap: 5, startLv: 1, daily: { d: '', stars: 0, done: [] } });
+const newProfileData = () => ({ tlOn: false, tlMin: 30, tlMode: 'rest', tlRun: null, wallet: 0, starsTotal: 0, stamps: [], titleMax: 0, pace: 'normal', dailyCap: 5, startLv: 1, daily: { d: '', stars: 0, done: [] } });
 const loadP = id => { const d = Object.assign(newProfileData(), store.get('p.' + id, {})); if (typeof d.levelMode === 'number') { d.startLv = Math.max(d.startLv || 1, d.levelMode); delete d.levelMode; } return d; };
 let P = R.current ? loadP(R.current) : null;
 const saveP = () => R.current && store.set('p.' + R.current, P);
@@ -720,7 +732,7 @@ function header() {
   const p = cur();
   return `<div class="hd"><button class="me-btn" data-act="me" aria-label="내 캐릭터 보기">${myAvatar(50)}</button>
   <div class="ttl"><b>${esc(p.name)}</b>, 계산이랑 놀자!</div>
-  <button class="orientbtn" data-act="orient-pick" aria-label="화면 방향, 지금은 ${ORIENT_NAME[G.orient]}">${ROT_SVG}<small>${ORIENT_SHORT[G.orient]}</small></button>
+  ${P.tlOn ? `<div class="tlmini" id="tlMini" role="timer" aria-label="남은 놀이 시간">${tlMiniHTML()}</div>` : ''}<button class="orientbtn" data-act="orient-pick" aria-label="화면 방향, 지금은 ${ORIENT_NAME[G.orient]}">${ROT_SVG}<small>${ORIENT_SHORT[G.orient]}</small></button>
   <span class="pill" aria-label="모은 별 ${P.starsTotal}개">${STAR(16)}${P.starsTotal}</span>
   <span class="pill st" aria-label="도장 ${P.stamps.length}개"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#FF9AA6" stroke-width="2.5"/><circle cx="12" cy="12" r="4" fill="#FF9AA6"/></svg>${P.stamps.length}</span></div>`;
 }
@@ -738,6 +750,7 @@ function render() {
   if (sheet) app.insertAdjacentHTML('beforeend', vSheet());
   if (orientOpen) app.insertAdjacentHTML('beforeend', vOrient());
   if (offStep) app.insertAdjacentHTML('beforeend', vOff());
+  if (tlUpOpen) app.insertAdjacentHTML('beforeend', vTlUp());
   if (view === 'follow') bindBeads();
 }
 
@@ -1059,6 +1072,7 @@ function vParent() {
   return `${header()}<div class="scroll"><div class="card">
     <div class="set"><div class="row"><div style="flex:1"><b>읽어 주기</b><br><small>풀이와 문제를 소리로 읽어 줘요${canSpeak ? '' : ' (이 기기에서는 쓸 수 없어요)'}</small></div>${tg('t-voice', G.voice, '읽어 주기')}</div></div>
     <div class="set"><div class="row"><div style="flex:1"><b>효과음</b><br><small>버튼, 정답, 도장 소리</small></div>${tg('t-sfx', G.sfx, '효과음')}</div></div>
+    ${tlSection()}
     <div class="set"><b>${esc(p.name)}의 칭호 속도</b><small>도장을 몇 개 모으면 칭호가 바뀔지 정해요. 이미 받은 칭호는 내려가지 않아요.</small>
       ${seg('pace', P.pace, PACE_NAMES.map(([k, n]) => [k, `${n}<br><small>${PACES[k].slice(1).join('·')}개</small>`]))}</div>
     <div class="set"><b>하루에 받을 수 있는 별</b><small>너무 오래 하지 않도록 정해요. 도장 1개 = 별 ${STARS_PER_STAMP}개</small>
@@ -1126,6 +1140,15 @@ app.addEventListener('click', e => {
     't-voice': () => { G.voice = !G.voice; store.set('global', G); if (!G.voice) hush(); render(); },
     't-sfx': () => { G.sfx = !G.sfx; store.set('global', G); render(); },
     'off-ask': () => { offStep = 'ask'; render(); },
+    'tl-on': () => { P.tlOn = !P.tlOn; tlReset(); render(); },
+    'tl-min': () => { P.tlMin = +d.tlm; saveP(); tlDialPaint(); },
+    'tl-mode': () => { P.tlMode = d.v; saveP(); render(); },
+    'tl-more': () => { const r = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1)); tlGate = { a: r(13, 29), b: r(3, 9) }; render(); setTimeout(() => document.getElementById('tlGateIn')?.focus(), 50); },
+    'tl-gate-no': () => { tlGate = null; render(); },
+    'tl-gate-ok': () => {
+      if (Number(document.getElementById('tlGateIn').value) !== tlGate.a * tlGate.b) { SFX.bad(); toast('답이 맞지 않아요'); return; }
+      P.tlRun.extra += 10 * 60e3; P.tlRun.told = false; saveP(); tlGate = null; tlUpOpen = false; render(); toast('10분 더 놀 수 있어요');
+    },
     'off-close': () => { offStep = ''; render(); },
     'off-go': () => offApp(),
     'orient-pick': () => { orientOpen = true; render(); },
@@ -1150,6 +1173,7 @@ app.addEventListener('click', e => {
 // 부모님 탭을 떠나면 다시 확인
 const _go = go; go = v => { if (v !== 'parent') parentOk = false; _go(v); };
 document.addEventListener('keydown', e => {
+  if (tlUpOpen && e.target.tagName !== 'INPUT') return; // 놀이 시간이 끝나면 글쇠도 막음
   if (view === 'follow' && FO && FO.ex.tasks[FO.t].k === 'blank') {
     if (/^\d$/.test(e.key) && FO.input.length < 4) { FO.input += e.key; render(); }
     else if (e.key === 'Backspace') { FO.input = FO.input.slice(0, -1); render(); }
@@ -1165,6 +1189,100 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'Escape') { C = { a: '', op: null, b: '', res: null }; render(); }
 });
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (view === 'parent') render(); });
+
+/* ========== 놀이 시간 정하기 (한자랑 놀자와 같은 타이머) ==========
+   한 번에 놀 시간을 정함. 앱을 끄고 30분 안에 다시 켜면 이어서 재고, 그보다 오래 쉬면 새로 잼.
+   화면이 꺼져 있거나 다른 앱을 보는 동안에는 재지 않음. 따라 풀기 중이면 끝날 때까지 기다림 */
+const TL_GAP = 30 * 60e3;
+let tlUpOpen = false, tlGate = null;
+const tlLeft = () => P.tlMin * 60e3 + (P.tlRun ? P.tlRun.extra - P.tlRun.used : 0);
+function tlReset() { P.tlRun = { used: 0, extra: 0, at: Date.now(), told: false }; saveP(); }
+// 타이머 그림: 네모난 몸통, 숫자는 시계 방향, 남은 분만큼 빨간 판
+function tlFace(min, size, nums = true) {
+  const Pt = (r, m) => { const a = m / 60 * 2 * Math.PI; return [150 + r * Math.sin(a), 150 - r * Math.cos(a)]; };
+  const [x, y] = Pt(112, min);
+  let s = `<svg width="${size}" height="${size}" viewBox="0 0 300 300" aria-hidden="true"><rect x="4" y="4" width="292" height="292" rx="46" fill="#F4F4F2" stroke="#CFD3D8" stroke-width="5"/><circle cx="150" cy="150" r="128" fill="#fff"/>`;
+  if (min >= 60) s += '<circle cx="150" cy="150" r="112" fill="#E0362C"/>';
+  else if (min > 0) s += `<path d="M150 150 L150 38 A112 112 0 ${min > 30 ? 1 : 0} 1 ${x.toFixed(1)} ${y.toFixed(1)} Z" fill="#E0362C"/>`;
+  if (nums) {
+    for (let i = 0; i < 60; i++) { const big = i % 5 === 0, [x1, y1] = Pt(big ? 114 : 120, i), [x2, y2] = Pt(127, i); s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#1F2A37" stroke-width="${big ? 3 : 1.3}"/>`; }
+    for (let m = 0; m < 60; m += 5) { const [nx, ny] = Pt(100, m); s += `<text x="${nx.toFixed(1)}" y="${(ny + 6).toFixed(1)}" text-anchor="middle" font-size="17" font-weight="900" fill="${m && m < min ? '#fff' : '#1F2A37'}">${m}</text>`; }
+    s += `<circle cx="150" cy="150" r="26" fill="#fff" stroke="#BFC5CC" stroke-width="3"/><rect x="146" y="128" width="8" height="44" rx="4" fill="#BFC5CC" transform="rotate(${min * 6} 150 150)"/>`;
+  } else s += '<circle cx="150" cy="150" r="20" fill="#fff" stroke="#BFC5CC" stroke-width="8"/>';
+  return s + '</svg>';
+}
+function tlMiniHTML() {
+  const left = Math.max(0, tlLeft()), m = Math.ceil(left / 60e3);
+  return `${tlFace(Math.min(60, left / 60e3), 26, false)}<span>${left > 0 ? `${m}분` : '끝'}</span>`;
+}
+function tlDialPaint() {
+  const d = document.getElementById('tlDial'); if (!d) return;
+  const m = P.tlMin;
+  d.innerHTML = tlFace(m, 220); d.setAttribute('aria-valuenow', m); d.setAttribute('aria-valuetext', `${m}분`);
+  const t = document.getElementById('tlMinTx'); if (t) t.textContent = `${m}분`;
+  document.querySelectorAll('[data-tlm]').forEach(b => b.classList.toggle('on', +b.dataset.tlm === m));
+}
+function tlSection() {
+  const m = P.tlMin, sw = !!P.tlOn;
+  return `<div class="set"><div class="row"><div style="flex:1"><b>한 번에 놀 시간 정하기</b><br><small>정한 시간이 지나면 '오늘은 여기까지' 창이 나와요. 앱을 끄고 30분 안에 다시 켜면 이어서 재요.</small></div><button class="toggle${sw ? ' on' : ''}" data-act="tl-on" role="switch" aria-checked="${sw}" aria-label="한 번에 놀 시간 정하기"></button></div>
+    <div class="tlbody${sw ? '' : ' off'}">
+      <div id="tlDial" class="tldial" role="slider" tabindex="0" aria-label="한 번에 놀 시간" aria-valuemin="5" aria-valuemax="60" aria-valuenow="${m}" aria-valuetext="${m}분">${tlFace(m, 220)}</div>
+      <div class="tlinfo"><div class="tlbig">한 번에 <b id="tlMinTx">${m}분</b></div>
+        <small>빨간 판을 손가락으로 돌려서 정해요. 5분씩 맞춰져요 (5분 ~ 60분).</small>
+        <div class="tlchips">${[15, 30, 45, 60].map(v => `<button class="${v === m ? 'on' : ''}" data-act="tl-min" data-tlm="${v}">${v}분</button>`).join('')}</div></div>
+      <div class="tlmode"><b>시간이 다 되면</b><small>따라 풀기 중이면 끝날 때까지 기다려 줘요</small>
+        <div class="seg">${[['tell', '알려 주기만'], ['rest', '쉬게 하기']].map(([k, v]) => `<button class="${P.tlMode === k ? 'on' : ''}" data-act="tl-mode" data-v="${k}">${v}</button>`).join('')}</div></div>
+    </div></div>`;
+}
+// 바늘 돌리기: 누른 곳의 각도를 5분 단위로. 맨 위(0)를 넘어갈 때 60분↔5분으로 튀지 않게 막음
+function tlSetAngle(ev) {
+  const d = document.getElementById('tlDial'), r = d.getBoundingClientRect();
+  const a = Math.atan2(ev.clientX - (r.left + r.width / 2), -(ev.clientY - (r.top + r.height / 2)));
+  let m = Math.round(((a + 2 * Math.PI) % (2 * Math.PI)) / (2 * Math.PI) * 12) * 5;
+  const prev = P.tlMin;
+  if (m === 0 || m === 60) m = prev >= 30 ? 60 : 5;
+  if (prev >= 50 && m <= 10) m = 60;
+  if (prev <= 10 && m >= 50) m = 5;
+  m = Math.max(5, Math.min(60, m));
+  if (m !== prev) { P.tlMin = m; tlDialPaint(); SFX.tap(); }
+}
+app.addEventListener('pointerdown', e => {
+  const d = e.target.closest && e.target.closest('#tlDial'); if (!d) return;
+  e.preventDefault(); try { d.setPointerCapture(e.pointerId); } catch (x) {}
+  tlSetAngle(e);
+  const mv = ev => tlSetAngle(ev);
+  const up = () => { d.removeEventListener('pointermove', mv); d.removeEventListener('pointerup', up); d.removeEventListener('pointercancel', up); saveP(); };
+  d.addEventListener('pointermove', mv); d.addEventListener('pointerup', up); d.addEventListener('pointercancel', up);
+});
+document.addEventListener('keydown', e => {
+  if (!document.activeElement || document.activeElement.id !== 'tlDial') return;
+  const k = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key]; if (!k) return;
+  e.preventDefault(); P.tlMin = Math.max(5, Math.min(60, P.tlMin + k)); saveP(); tlDialPaint();
+});
+function vTlUp() {
+  const g = tlGate;
+  const body = g
+    ? `<b style="font-size:20px">부모님 확인</b><div class="muted">10분 더 하려면 아래 곱셈의 답을 넣어 주세요.</div><div class="big">${g.a} × ${g.b} = ?</div>
+       <label class="field">답<input id="tlGateIn" inputmode="numeric" autocomplete="off"></label>
+       <div class="row"><button class="btn line" style="flex:1" data-act="tl-gate-no">돌아가기</button><button class="btn pri" style="flex:1" data-act="tl-gate-ok">10분 더</button></div>`
+    : `<div style="display:flex;justify-content:center">${tlFace(0, 110, false)}</div><b style="font-size:24px;text-align:center">오늘은 여기까지!</b>
+       <div class="muted" style="text-align:center;line-height:1.6">${P.tlMin}분 동안 열심히 했어요.<br>별과 도장은 저장돼 있어요. 다음에 또 만나요.</div>
+       <div class="row"><button class="btn line" style="flex:1" data-act="tl-more">부모님: 10분 더</button><button class="btn pri" style="flex:1" data-act="off-go">${POWER_SVG}끄기</button></div>`;
+  return `<div class="dim tlup"><section class="sheet anim" role="alertdialog" aria-modal="true" aria-label="놀이 시간 끝" style="max-width:480px">${body}</section></div>`;
+}
+let tlLast = performance.now(), tlSaved = 0;
+setInterval(() => {
+  const now = performance.now(), dt = Math.min(now - tlLast, 3000); tlLast = now;
+  if (!P || !P.tlOn) return;
+  if (!P.tlRun || Date.now() - P.tlRun.at > TL_GAP) tlReset();
+  if (document.hidden) return;
+  const r = P.tlRun; r.used += dt; r.at = Date.now();
+  if (now - tlSaved > 15000) { tlSaved = now; saveP(); }
+  const el = document.getElementById('tlMini'); if (el) el.innerHTML = tlMiniHTML();
+  if (tlLeft() > 0 || view === 'follow' || tlUpOpen) return;
+  if (P.tlMode === 'tell') { if (!r.told) { r.told = true; saveP(); hush(); toast(`놀이 시간이 다 됐어요. ${P.tlMin}분 동안 열심히 했어요. 이제 쉬어 볼까요?`, 6000); } return; }
+  hush(); sheet = null; orientOpen = false; offStep = ''; tlUpOpen = true; saveP(); render();
+}, 1000);
 
 /* ========== 화면 방향 고정 (한자랑 놀자와 같은 방식, 머리줄 버튼에서 고름) ========== */
 let orientMine = false, orientLocked = '';

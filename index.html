@@ -15,6 +15,7 @@
 <title>계산이랑 놀자!</title>
 <style>
 :root{
+  --W:100vw; --H:100dvh;
   --bg:#F3EFE3; --deep:#1E3B2C; --ink:#22302A; --muted:#5C6158; --line:#D8CFB6;
   --chip:#1E3B2C; --soft:#FFF3C4; --op:#3E7A57; --opsh:#1E3B2C; --lock:#E3DDCC;
   --acc:#3E7A57; --pri:#3E7A57; --prish:#1E3B2C; --eq:#E8833A; --eqsh:#B05F22; --btn:#FFD54A; --btnsh:#C9A21E;
@@ -27,13 +28,13 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:none;background:none;padding:0;touch-action:manipulation}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#app{max-width:640px;margin:0 auto;min-height:100%;height:100dvh;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 16px 0}
+#app{max-width:640px;margin:0 auto;min-height:100%;height:var(--H);display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 16px 0}
 .scroll{flex:1;overflow:auto;padding-bottom:16px;display:flex;flex-direction:column;gap:12px}
-.hd{display:flex;align-items:center;gap:8px;min-height:48px;flex:none;margin-bottom:10px}
-.hd .ttl{font-size:clamp(19px,3.2vw,28px);font-weight:700;color:var(--deep);flex:1;letter-spacing:-.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hd{display:flex;align-items:center;gap:8px;min-height:56px;flex:none;margin-bottom:10px}
+.hd .ttl{font-size:clamp(19px,calc(var(--W) * 0.032),28px);font-weight:700;color:var(--deep);flex:1;letter-spacing:-.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hd .ttl b{font-weight:900}
 .me-btn{border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--line);flex:none}
-.pill{display:inline-flex;align-items:center;gap:4px;background:var(--chip);border-radius:999px;padding:6px 11px;font-weight:700;font-size:clamp(15px,2.4vw,19px);color:#FFD54A}
+.pill{display:inline-flex;align-items:center;gap:4px;background:var(--chip);border-radius:999px;padding:6px 11px;font-weight:700;font-size:clamp(15px,calc(var(--W) * 0.024),19px);color:#FFD54A}
 .pill.st{color:#FF9AA6}
 .orientbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;height:48px;border-radius:12px;background:var(--paper);border:1.5px solid var(--line);color:var(--deep);padding:2px 6px;flex:none}
 .orientbtn small{font-size:11px;font-weight:800;line-height:1}
@@ -45,33 +46,33 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .cl{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
 .calc .board{flex:1 1 auto;min-height:170px;justify-content:flex-end}
 .calc .board .lv{margin-bottom:auto}
-.board .lv{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:clamp(13px,2vw,17px);font-weight:700;color:#FFD54A}
+.board .lv{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:clamp(13px,calc(var(--W) * 0.02),17px);font-weight:700;color:#FFD54A}
 .board .lv span:first-child{border:1.5px dashed #BFE0CC;color:#BFE0CC;border-radius:8px;padding:1px 8px}
-.board .ex{font-family:var(--hand);font-size:clamp(28px,4.6vw,42px);color:var(--chalk2);text-align:right;line-height:1.1;min-height:33px;word-break:break-all}
-.board .res{font-family:var(--hand);font-size:clamp(72px,13vw,116px);line-height:.95;color:var(--chalk);text-align:right;min-height:68px;word-break:break-all}
-.board .res.s{font-size:clamp(54px,9.5vw,84px)}.board .res.xs{font-size:clamp(38px,6.8vw,60px)}
-.btn{height:clamp(54px,7.4vw,68px);border-radius:16px;font-size:clamp(17px,2.8vw,22px);font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px}
+.board .ex{font-family:var(--hand);font-size:clamp(28px,calc(var(--W) * 0.046),42px);color:var(--chalk2);text-align:right;line-height:1.1;min-height:33px;word-break:break-all}
+.board .res{font-family:var(--hand);font-size:clamp(72px,calc(var(--W) * 0.13),116px);line-height:.95;color:var(--chalk);text-align:right;min-height:68px;word-break:break-all}
+.board .res.s{font-size:clamp(54px,calc(var(--W) * 0.095),84px)}.board .res.xs{font-size:clamp(38px,calc(var(--W) * 0.068),60px)}
+.btn{height:clamp(54px,calc(var(--W) * 0.074),68px);border-radius:16px;font-size:clamp(17px,calc(var(--W) * 0.028),22px);font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px}
 .btn.pri{background:var(--pri);color:#fff;box-shadow:0 4px 0 var(--prish)}
 .btn.soft{background:var(--btn);color:#3D2E00;box-shadow:0 4px 0 var(--btnsh)}
 .btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line);font-weight:700}
 .btn.dis{background:var(--lock);color:#6B6553;box-shadow:none;font-weight:700;font-size:15px}
 .btn:active,.key:active{transform:translateY(3px);box-shadow:none}
-.sq{width:clamp(54px,7.4vw,68px);flex:none;padding:0}
-.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(54px,min(10.5dvh,calc((min(100vw,640px) - 59px) / 4 * .9)),132px);gap:12px;flex:none;padding:18px 0 12px}
-.key{border-radius:18px;font-size:clamp(28px,4.6vw,40px);font-weight:700;background:var(--paper);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.sq{width:clamp(54px,calc(var(--W) * 0.074),68px);flex:none;padding:0}
+.keys{--kh:clamp(54px,min(calc((var(--H) - 480px) / 5),calc((min(var(--W),640px) - 59px) / 4 * .9)),132px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:var(--kh);gap:12px;flex:none;padding:18px 0 12px}
+.key{border-radius:18px;font-size:calc(var(--kh, 64px) * .5);font-weight:700;background:var(--paper);color:var(--ink);box-shadow:0 4px 0 var(--line)}
 .key.op{background:var(--op);color:#fff;box-shadow:0 4px 0 var(--opsh)}
-.key.lock{background:var(--lock);color:#8A846F;font-size:22px;box-shadow:none;position:relative}
+.key.lock{background:var(--lock);color:#8A846F;font-size:calc(var(--kh, 64px) * .4);box-shadow:none;position:relative}
 .key.lock svg{position:absolute;right:9px;top:8px}
 .key.eq{background:var(--eq);color:#fff;box-shadow:0 4px 0 var(--eqsh);grid-row:span 2}
 .key.zero{grid-column:span 2}
-.tabs{display:flex;justify-content:space-around;align-items:center;height:clamp(66px,8.6vw,80px);margin:0 -16px;padding-bottom:env(safe-area-inset-bottom);background:var(--deep);flex:none}
-.tabs button{font-size:clamp(14px,2.4vw,19px);font-weight:700;padding:10px 12px;border-radius:12px;color:#CFE6D8}
+.tabs{display:flex;justify-content:space-around;align-items:center;height:76px;margin:0 -16px;padding-bottom:env(safe-area-inset-bottom);background:var(--deep);flex:none}
+.tabs button{font-size:clamp(14px,calc(var(--W) * 0.024),19px);font-weight:700;padding:10px 12px;border-radius:12px;color:#CFE6D8}
 .tabs button.on{background:#FFD54A;color:var(--deep)}
 .card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px}
 h2{font-size:17px;margin:4px 0 0}
 .muted{color:var(--muted)}
 .dim{position:fixed;inset:0;background:rgba(20,50,35,.45);display:flex;align-items:flex-end;justify-content:center;z-index:10}
-.sheet{position:relative;width:100%;max-width:560px;max-height:88dvh;overflow:auto;background:#fff;border-radius:26px 26px 0 0;border:3px solid var(--pri);border-bottom:none;padding:18px 18px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;}
+.sheet{position:relative;width:100%;max-width:560px;max-height:calc(var(--H) * 0.88);overflow:auto;background:#fff;border-radius:26px 26px 0 0;border:3px solid var(--pri);border-bottom:none;padding:18px 18px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;}
 .sheet.anim{animation:up .25s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .prog{display:flex;gap:6px}.prog span{flex:1;height:6px;border-radius:3px;background:#E3DDCC}.prog span.on{background:var(--pri)}
@@ -159,7 +160,7 @@ h2{font-size:17px;margin:4px 0 0}
 .tier{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:10px 12px;border:2px solid var(--line)}
 .tier.cur{border-color:var(--pri)}.tier.lockd{opacity:.55}
 .bar8{height:8px;border-radius:4px;background:#fff;overflow:hidden;margin-top:6px}.bar8 i{display:block;height:100%;background:var(--mid)}
-#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);max-width:min(90vw,460px);background:var(--deep);color:#fff;border-radius:14px;padding:12px 16px;font-size:15px;font-weight:700;line-height:1.45;z-index:40;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);max-width:min(calc(var(--W) * 0.9),460px);background:var(--deep);color:#fff;border-radius:14px;padding:12px 16px;font-size:15px;font-weight:700;line-height:1.45;z-index:40;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.2)}
 .center{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .reward{background:var(--deep);margin:calc(-1 * max(12px,env(safe-area-inset-top))) -16px 0;padding:28px 18px 18px;flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;color:#fff}
 /* 가로 화면(태블릿): 칠판은 왼쪽, 글쇠는 오른쪽 */
@@ -168,11 +169,11 @@ h2{font-size:17px;margin:4px 0 0}
   .calc{flex-direction:row;gap:20px;padding-bottom:10px}
   .cl{flex:1 1 0}
   .calc .board{max-height:none}
-  .calc .keys{flex:1 1 0;grid-auto-rows:1fr;margin-top:0;padding:0}
+  .calc .keys{--kh:calc((var(--H) - 210px) / 5);flex:1 1 0;grid-auto-rows:1fr;margin-top:0;padding:0}
 }
 .splash{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:var(--deep);color:#fff;cursor:pointer;padding:24px}
 .splash .sp-in{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
-.splash h1{margin:0;font-size:clamp(34px,6vw,54px);font-weight:900}
+.splash h1{margin:0;font-size:clamp(34px,calc(var(--W) * 0.06),54px);font-weight:900}
 .splash .sp-go{display:inline-flex;align-items:center;justify-content:center;min-height:68px;min-width:240px;padding:12px 36px;border-radius:999px;background:#FFD54A;color:#3D2E00;font-size:24px;font-weight:900;box-shadow:0 6px 0 #C9A21E}
 .splash small{opacity:.85;font-weight:600;font-size:15px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -183,7 +184,7 @@ h2{font-size:17px;margin:4px 0 0}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.09.21.52';
+const VERSION = 'v26.12.09.22.01';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -713,7 +714,7 @@ function go(v) { hush(); view = v; render(); try { app.querySelector('.scroll')?
 
 function header() {
   const p = cur();
-  return `<div class="hd"><button class="me-btn" data-act="me" aria-label="내 캐릭터 보기">${myAvatar(44)}</button>
+  return `<div class="hd"><button class="me-btn" data-act="me" aria-label="내 캐릭터 보기">${myAvatar(50)}</button>
   <div class="ttl"><b>${esc(p.name)}</b>, 계산이랑 놀자!</div>
   <button class="orientbtn" data-act="orient-pick" aria-label="화면 방향, 지금은 ${ORIENT_NAME[G.orient]}">${ROT_SVG}<small>${ORIENT_SHORT[G.orient]}</small></button>
   <span class="pill" aria-label="모은 별 ${P.starsTotal}개">${STAR(16)}${P.starsTotal}</span>
@@ -1177,9 +1178,12 @@ async function applyOrient(quiet) {
   }
   try {
     if (!so || !so.lock) throw new Error('방향 고정 기능 없음');
-    // 설치 앱은 전체 화면 요청 없이 고정만, 인터넷 창은 전체 화면이어야 고정됨
-    if (!isApp() && !document.fullscreenElement && document.documentElement.requestFullscreen) { await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); orientMine = true; }
-    await so.lock(o);
+    const goFull = async () => { if (!document.fullscreenElement && document.documentElement.requestFullscreen) { await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); orientMine = true; } };
+    // 안드로이드 크롬은 전체 화면일 때만 방향 고정을 허락함.
+    // 인터넷 창은 먼저 전체 화면으로. 설치 앱은 바로 고정해 보고, 거절되면 전체 화면으로 바꾼 뒤 다시 고정
+    if (!isApp()) await goFull();
+    try { await so.lock(o); }
+    catch (e1) { if (document.fullscreenElement) throw e1; await goFull(); await so.lock(o); }
     orientLocked = o;
     return true;
   } catch (e) {
@@ -1209,6 +1213,19 @@ function startSplash() {
   document.body.appendChild(el);
   setTimeout(() => { try { el.focus({ preventScroll: true }); } catch (e) {} }, 0);
 }
+
+/* ========== 태블릿 세로: 휴대폰과 같은 비율로 화면 전체를 키움 ========== */
+// 휴대폰 기준 화면(약 420×860)을 태블릿 크기만큼 확대. 가로 화면은 따로 만든 가로 배치를 씀
+function fitScreen() {
+  const W = innerWidth, H = innerHeight, de = document.documentElement;
+  let z = Math.min(W / 420, H / 860);
+  if (z < 1.15 || (W > H && W >= 760)) z = 1;
+  de.style.zoom = z === 1 ? '' : String(z);
+  de.style.setProperty('--W', z === 1 ? '100vw' : `${W / z}px`);
+  de.style.setProperty('--H', z === 1 ? '100dvh' : `${H / z}px`);
+}
+fitScreen();
+addEventListener('resize', fitScreen);
 
 /* ========== 시작 ========== */
 if (R.profiles.length > 1) view = 'who';

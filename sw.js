@@ -1,6 +1,6 @@
 // 계산이랑 놀자 — 파일을 기기에 저장해 인터넷 없이도 열리게 함
 // 같은 github.io 주소의 한자랑·장기랑 저장소는 건드리지 않도록 'calc-'로 시작하는 것만 정리
-const CACHE = 'calc-v26.12.09.21.19';
+const CACHE = 'calc-v26.12.09.22.01';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

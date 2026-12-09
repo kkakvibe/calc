@@ -68,6 +68,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .tabs{display:flex;justify-content:space-around;align-items:center;height:76px;margin:0 -16px;padding-bottom:env(safe-area-inset-bottom);background:var(--deep);flex:none}
 .tabs button{font-size:clamp(14px,calc(var(--W) * 0.024),19px);font-weight:700;padding:10px 12px;border-radius:12px;color:#CFE6D8}
 .tabs button.on{background:#FFD54A;color:var(--deep)}
+.tabs .off{display:flex;flex-direction:row;align-items:center;gap:4px;padding:12px 12px;color:#FF9AA6;white-space:nowrap}
+.tabs .off svg{width:20px;height:20px;flex:none}
+.tabs .off span{font-size:17px;line-height:1}
 .card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px}
 h2{font-size:17px;margin:4px 0 0}
 .muted{color:var(--muted)}
@@ -184,7 +187,7 @@ h2{font-size:17px;margin:4px 0 0}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.09.22.01';
+const VERSION = 'v26.12.09.22.06';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -703,7 +706,8 @@ const app = document.getElementById('app');
 const ORIENTS = [['portrait', '세로로 고정', '태블릿을 눕혀도 세로 화면 그대로예요'], ['landscape', '가로로 고정', '태블릿을 세워도 가로 화면 그대로예요'], ['auto', '태블릿 설정대로', '자동 회전을 켜 두면 돌리는 대로 바뀌어요']];
 const ORIENT_SHORT = { auto: '자동', portrait: '세로', landscape: '가로' }, ORIENT_NAME = { auto: '태블릿 설정대로', portrait: '세로로 고정', landscape: '가로로 고정' };
 const ROT_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="16" rx="2"/><path d="M11 16h2"/><path d="M3.5 12a8.5 8.5 0 0 0 4 7.2"/><path d="M5.6 20.4l1.9-1.2-1.2-1.9"/><path d="M20.5 12a8.5 8.5 0 0 0-4-7.2"/><path d="M18.4 3.6l-1.9 1.2 1.2 1.9"/></svg>';
-let orientOpen = false;
+let orientOpen = false, offStep = '';
+const POWER_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>';
 let view = 'calc', C = { a: '', op: null, b: '', res: null }, sheet = null, FO = null, lastReward = null, quiz = null, editId = null, edit = null, parentOk = false, installEvt = null;
 
 function toast(msg, ms = 2800) {
@@ -722,7 +726,7 @@ function header() {
 }
 function tabs() {
   const t = [['calc', '계산기'], ['quiz', '문제 놀이'], ['stamps', '도장판'], ['parent', '부모님']];
-  return `<nav class="tabs" aria-label="메뉴">${t.map(([k, n]) => `<button class="${view === k ? 'on' : ''}" data-act="tab" data-v="${k}" ${view === k ? 'aria-current="page"' : ''}>${n}</button>`).join('')}</nav>`;
+  return `<nav class="tabs" aria-label="메뉴">${t.map(([k, n]) => `<button class="${view === k ? 'on' : ''}" data-act="tab" data-v="${k}" ${view === k ? 'aria-current="page"' : ''}>${n}</button>`).join('')}<button class="off" data-act="off-ask" aria-label="끄기">${POWER_SVG}<span>끄기</span></button></nav>`;
 }
 
 function render() {
@@ -733,6 +737,7 @@ function render() {
   app.innerHTML = V();
   if (sheet) app.insertAdjacentHTML('beforeend', vSheet());
   if (orientOpen) app.insertAdjacentHTML('beforeend', vOrient());
+  if (offStep) app.insertAdjacentHTML('beforeend', vOff());
   if (view === 'follow') bindBeads();
 }
 
@@ -1120,9 +1125,12 @@ app.addEventListener('click', e => {
     gate: () => { if (Number(document.getElementById('gate').value) === gate.a * gate.b) { parentOk = true; gate = null; render(); } else { SFX.bad(); toast('답이 맞지 않아요'); } },
     't-voice': () => { G.voice = !G.voice; store.set('global', G); if (!G.voice) hush(); render(); },
     't-sfx': () => { G.sfx = !G.sfx; store.set('global', G); render(); },
+    'off-ask': () => { offStep = 'ask'; render(); },
+    'off-close': () => { offStep = ''; render(); },
+    'off-go': () => offApp(),
     'orient-pick': () => { orientOpen = true; render(); },
     'orient-close': () => { orientOpen = false; render(); },
-    orient: () => { G.orient = d.v; store.set('global', G); orientOpen = false; orientLocked = ''; const run = applyOrient(); render(); run.then(ok => { if (ok) toast(`화면 방향: ${ORIENT_NAME[G.orient]}`); }); },
+    orient: () => { orientPaused = false; G.orient = d.v; store.set('global', G); orientOpen = false; orientLocked = ''; const run = applyOrient(); render(); run.then(ok => { if (ok) toast(`화면 방향: ${ORIENT_NAME[G.orient]}`); }); },
     pace: () => { P.pace = d.v; P.titleMax = Math.max(P.titleMax || 0, tierOf()); saveP(); render(); },
     cap: () => { P.dailyCap = Number(d.v); saveP(); render(); },
     startlv: () => { P.startLv = Number(d.v); saveP(); quiz = null; C = { a: '', op: null, b: '', res: null }; render(); },
@@ -1195,12 +1203,29 @@ async function applyOrient(quiet) {
   }
 }
 // 고정이 풀렸으면(전체 화면이 풀리면 같이 풀림) 누를 때마다 다시 고정. 태블릿 크롬은 손을 뗄 때(click)만 전체 화면을 허락함
-const orientWanted = () => G.orient !== 'auto' && !(orientLocked === G.orient && (isApp() || document.fullscreenElement));
+let orientPaused = false; // 끈 뒤에는 화면을 눌러도 다시 전체 화면으로 들어가지 않음 (앱을 새로 열면 다시 고정)
+const orientWanted = () => G.orient !== 'auto' && !orientPaused && !(orientLocked === G.orient && (isApp() || document.fullscreenElement));
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) { orientLocked = ''; orientMine = false; } });
 document.addEventListener('click', e => {
   if (e.target.closest && e.target.closest('[data-act="orient"]')) return;
   if (orientWanted()) applyOrient();
 }, true);
+/* 끄기: 웹 앱은 스스로 창을 닫지 못하는 경우가 많아서, 전체 화면을 닫고 창 닫기를 시도한 뒤 안 닫히면 나가는 방법을 알려 줌 (한자랑 놀자와 같음) */
+function vOff() {
+  const guide = `<ul style="margin:0;padding-left:20px;line-height:1.7;font-size:16px"><li>화면 <b>맨 아래에서 위로 쓸어 올리면</b> 홈 화면으로 나가요 (또는 <b>홈 버튼</b>)</li><li>완전히 닫으려면 <b>최근 앱</b>에서 ${isApp() ? '계산이랑 놀자를' : '크롬을'} 위로 밀어요</li></ul>`;
+  const body = offStep === 'ask'
+    ? `<b style="font-size:20px">그만할까요?</b><div class="muted">별과 도장은 저장돼 있어요.</div><div class="row"><button class="btn line" style="flex:1" data-act="off-close">계속하기</button><button class="btn pri" style="flex:1" data-act="off-go">${POWER_SVG}끄기</button></div>`
+    : `<b style="font-size:20px">${isApp() ? '이렇게 끄면 돼요' : '전체 화면을 닫았어요'}</b><div class="muted">${isApp() ? '별과 도장은 저장돼 있어요.' : '주소창이 다시 보여요. 이렇게 나가면 돼요.'}</div>${guide}<button class="btn pri" data-act="off-close">확인</button>`;
+  return `<div class="dim" data-act="off-close"><section class="sheet anim" role="dialog" aria-modal="true" aria-label="끄기" style="max-width:480px">${body}</section></div>`;
+}
+function offApp() {
+  hush(); saveP();
+  const done = () => { try { window.close(); } catch (e) {} setTimeout(() => { offStep = 'guide'; render(); }, 300); };
+  if (isApp()) { done(); return; }
+  orientPaused = true;
+  if (document.fullscreenElement) document.exitFullscreen().then(done, done); else done();
+}
+
 // 처음 열 때: 설치 앱은 바로 고정, 인터넷 창은 '시작하기'를 눌러야 전체 화면과 고정이 함께 됨
 function startSplash() {
   if (isApp()) { if (G.orient !== 'auto') applyOrient(true); return; }

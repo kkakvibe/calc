@@ -220,7 +220,7 @@ h2{font-size:17px;margin:4px 0 0}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.10.07.11';
+const VERSION = 'v26.12.10.13.18';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -239,7 +239,7 @@ function josa(x, base) {
 }
 const LEVELS = [null,
   { n: 1, name: '10까지 더하기·빼기', need: 0 },
-  { n: 2, name: '10 만들기 (20까지)', need: 2 },
+  { n: 2, name: '10 만들기 (몇+몇, 십몇−몇)', need: 2 },
   { n: 3, name: '두 자리 세로셈', need: 5 },
   { n: 4, name: '곱셈 구구단', need: 9 },
   { n: 5, name: '나눗셈 (구구단 안에서)', need: 14 },
@@ -256,7 +256,7 @@ function compute(a, op, b) {
   if (op === '-') return { v: a - b };
   if (op === '*') return { v: a * b };
   if (b === 0) return { err: '0으로는 나눌 수 없어요' };
-  return { v: Math.floor(a / b), r: a % b };
+  const q = Math.floor(a / b); return { v: q, r: a - b * q }; // 음수여도 a = b × 몫 + 나머지
 }
 
 // 문제의 단계(없으면 0)와 설명이 안 되는 까닭
@@ -325,7 +325,7 @@ function explain(a, op, b) {
     step(`수직선으로 보면 ${big}에서 ${need}칸 뛰어 10, 다시 ${rest}칸 뛰어 <b>${sum}</b>!`, [{ k: 'line', from: big, hops: [need, rest] }]);
     step(`${a} + ${b} = 10 + ${rest} = <b>${sum}</b>`, [...fr, { k: 'eq', t: `${a} + ${b} = 10 + ${rest} = ${sum}` }]);
     ex.tasks.push({ k: 'beads', prompt: `노란 구슬을 상자로 옮겨서 10을 만들어 봐요!`, big, small, need });
-    task(`${small}${josa(small, '을')} ${need}${josa(need, '과')} 몇으로 가를 수 있을까요?`, `${small} = ${need} + ?`, rest, [F(fill([['a', big], ['b', need]]), '10 완성!'), split], `${small}에서 ${need}${josa(need, '을')} 빼 봐요`);
+    task(`${small}${josa(small, '을')} ${need}${josa(need, '과')} 몇으로 가를 수 있을까요?`, `${small} = ${need} + ?`, rest, [F(fill([['a', big], ['b', need]]), '10 완성!'), F(fill([['b', rest]]), '남은 구슬'), { k: 'chips', items: [String(small), '→ 가르기 →', String(need), '와', '?'] }], `${small}에서 ${need}${josa(need, '을')} 빼 봐요`);
     task(`이제 10에 남은 수를 더해요.`, `10 + ${rest} = ?`, sum, fr, `10과 ${rest}${josa(rest, '이면')} 십몇일까요?`);
   } else if (L === 2 && op === '-') {
     const o = a - 10;
@@ -393,7 +393,7 @@ function vertical(ex, a, op, b, step, task) {
   const pad = arr => range(w - arr.length, () => '').concat(arr.map(String));
   const A = pad(ds(a)), B = pad(ds(b)), Rr = pad(ds(res)), s = OPS[op];
   const V = (o) => Object.assign({ k: 'vert', w, op: s, a: A, b: B, top: range(w, () => ''), res: range(w, () => ''), hl: [], st: [] }, o);
-  const blank = (v, col) => { const r = v.res.slice(); r[col] = '?'; return Object.assign({}, v, { res: r, q: col }); };
+  const blank = (v, col) => { return Object.assign({}, v, { q: col }); };
   const nmOf = i => NM[w - 1 - i] + '의 자리';
   const out = range(w, () => '');
   if (op === '+') {
@@ -471,7 +471,7 @@ function mulOne(ex, a, b, step, task) {
   const pad = arr => range(w - arr.length, () => '').concat(arr.map(String));
   const A = pad(bd), B = pad([sm]);
   const V = (o) => Object.assign({ k: 'vert', w, op: '×', a: A, b: B, top: range(w, () => ''), res: range(w, () => ''), hl: [], st: [] }, o);
-  const blank = (v, col) => { const r = v.res.slice(); r[col] = '?'; return Object.assign({}, v, { res: r, q: col }); };
+  const blank = (v, col) => { return Object.assign({}, v, { q: col }); };
   if (a < b) step(`${a} × ${b}${josa(b, '은')} ${b} × ${a}${josa(a, '과')} 같아요. 큰 수를 위에 써요.`, [{ k: 'eq', t: `${a} × ${b} = ${b} × ${a}` }]);
   if (parts.length > 1) step(`${big}${josa(big, '은')} ${parts.join(' + ')}이에요. ${parts.map((v, i) => `${v} × ${sm} = ${vals[i]}`).join(', ')}, 모두 더하면 <b>${p}</b>. 이걸 세로셈으로 간단히 써 봐요.`, [{ k: 'lines', rows: [...parts.map((v, i) => ({ t: `${v} × ${sm} = ${vals[i]}` })), { t: `${vals.join(' + ')} = ${p}`, on: 1 }] }]);
   const top = range(w, () => ''), out = range(w, () => '');
@@ -543,7 +543,7 @@ function makeProblem(L, rnd = Math.random) {
   for (let i = 0; i < 200; i++) {
     let a, op, b;
     if (L === 1) { op = rnd() < .5 ? '+' : '-'; a = ri(1, 9); b = op === '+' ? ri(1, 10 - a) : ri(1, a); }
-    else if (L === 2) { op = rnd() < .6 ? '+' : '-'; if (op === '+') { a = ri(2, 9); b = ri(11 - a, 9); } else { a = ri(11, 18); b = ri(a - 9, 9); } }
+    else if (L === 2) { op = rnd() < .6 ? '+' : '-'; if (op === '+') { a = ri(2, 9); b = ri(11 - a, 9); } else if (rnd() < .3) { a = ri(12, 18); b = ri(1, a - 10); } else { a = ri(11, 18); b = ri(a - 9, 9); } }
     else if (L === 3) { op = rnd() < .5 ? '+' : '-'; a = ri(12, 89); b = op === '+' ? ri(11, 99 - a < 11 ? 11 : 99 - a) : ri(11, a); }
     else if (L === 4) { op = '*'; a = ri(2, 9); b = ri(2, 9); }
     else if (L === 5) { op = '/'; b = ri(2, 9); a = b * ri(2, 9) + (rnd() < .4 ? ri(1, b - 1) : 0); }
@@ -975,13 +975,15 @@ function keyDigit(d) {
   if (v.length > 7) { toast('숫자는 일곱 자리까지 쓸 수 있어요'); return; }
   C[f] = v;
 }
+const NEG_MSG = '0보다 작은 수로는 이어서 계산하지 않아요. 새 수로 시작해요!';
 function keyOp(op) {
   if (C.res) {
-    if (C.res.err || C.res.r) { C = { a: '', op: null, b: '', res: null }; return; }
+    if (C.res.v < 0) toast(NEG_MSG, 3000);
+    if (C.res.err || C.res.r || C.res.v < 0) { C = { a: '', op: null, b: '', res: null }; return; }
     C = { a: String(C.res.v), op, b: '', res: null }; return;
   }
   if (C.a === '') C.a = '0';
-  if (C.op && C.b !== '') { keyEquals(); if (C.res && !C.res.err && !C.res.r) C = { a: String(C.res.v), op, b: '', res: null }; return; }
+  if (C.op && C.b !== '') { keyEquals(); if (C.res && C.res.v < 0) { toast(NEG_MSG, 3000); return; } if (C.res && !C.res.err && !C.res.r) C = { a: String(C.res.v), op, b: '', res: null }; return; }
   C.op = op;
 }
 function keyEquals(fromHist) {
@@ -1023,7 +1025,7 @@ function startFollow(ex) {
   setupTask(); view = 'follow'; render(); speakTask();
 }
 function setupTask() {
-  const tk = FO.ex.tasks[FO.t]; FO.input = ''; FO.tries = 0; FO.lock = false;
+  const tk = FO.ex.tasks[FO.t]; FO.input = ''; FO.tries = 0; FO.lock = false; FO.reveal = false;
   FO.beads = tk.k === 'beads' ? { moved: 0 } : null;
 }
 const speakTask = () => { const tk = FO.ex.tasks[FO.t]; speak(tk.prompt + (tk.eq ? ' ' + tk.eq : '')); };
@@ -1044,7 +1046,8 @@ function vFollow() {
       ${FO.tries >= 2 && tk.hint ? `<div class="say" style="font-size:15px">힌트: ${esc(tk.hint)}</div>` : ''}
       <div class="pad" style="margin-top:auto">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].map(d => `<button class="key" data-act="fdigit" data-k="${d}">${d}</button>`).join('')}
         <button class="key op" data-act="fback" aria-label="한 칸 지우기">←</button><button class="key op" data-act="fclear" aria-label="지우기" style="font-size:20px">C</button></div>
-      <button class="btn pri" data-act="fcheck" ${FO.input ? '' : 'disabled style="opacity:.55"'}>확인!</button>`;
+      ${FO.reveal ? `<div class="say" style="font-size:15px">답은 <b>${esc(tk.ans)}</b>${josa(tk.ans, '이에요')}. 그림을 다시 보고 '다음'을 눌러요.</div><button class="btn pri" data-act="fnext">다음 ▶</button>`
+        : `<button class="btn pri" data-act="fcheck" ${FO.input ? '' : 'disabled style="opacity:.55"'}>확인!</button>`}`;
   }
   return `<div class="hd"><button class="btn line sq" style="height:44px;width:44px" data-act="fquit" aria-label="그만하기">${BACK}</button>
     <div style="flex:1"><div style="font-size:12px;font-weight:700;color:var(--pri)">따라 풀기 · ${t + 1} / ${n}</div>
@@ -1060,7 +1063,7 @@ function checkAnswer() {
   const tk = FO.ex.tasks[FO.t];
   if (FO.input === tk.ans) { SFX.ok(); FO.lock = true; nextTask(); return; }
   FO.tries++; FO.miss++; SFX.bad();
-  if (FO.tries >= 3) { FO.lock = true; toast(`답은 ${tk.ans}${josa(tk.ans, '이에요')}. 다음으로 가 볼까요?`, 2600); speak(`답은 ${tk.ans}${josa(tk.ans, '이에요')}`); setTimeout(nextTask, 1600); FO.input = tk.ans; render(); return; }
+  if (FO.tries >= 3) { FO.lock = true; speak(`답은 ${tk.ans}${josa(tk.ans, '이에요')}. 그림을 다시 보고 다음을 눌러요.`); FO.reveal = true; FO.input = tk.ans; render(); return; }
   FO.bad = true; FO.input = ''; render(); FO.bad = false;
   speak(FO.tries >= 2 && tk.hint ? '힌트를 보고 다시 해 봐요. ' + tk.hint : '다시 해 봐요!');
 }
@@ -1372,9 +1375,10 @@ app.addEventListener('click', e => {
     'sheet-say': () => speak(sheet.ex.steps[sheet.i].text, true),
     follow: () => startFollow(sheet.ex),
     fdigit: () => { if (!FO.lock && FO.input.length < 4) FO.input += d.k; SFX.tap(); render(); },
-    fback: () => { FO.input = FO.input.slice(0, -1); render(); },
-    fclear: () => { FO.input = ''; render(); },
+    fback: () => { if (FO.lock) return; FO.input = FO.input.slice(0, -1); render(); },
+    fclear: () => { if (FO.lock) return; FO.input = ''; render(); },
     fcheck: () => checkAnswer(),
+    fnext: () => { if (FO.reveal) nextTask(); },
     fsay: () => speak(FO.ex.tasks[FO.t].prompt + ' ' + (FO.ex.tasks[FO.t].eq || ''), true),
     fquit: () => { const b = FO.back; FO = null; go(b); },
     'stamp-info': () => { const s = P.stamps[d.i]; toast(`${Number(d.i) + 1}번째 도장 · ${numName(s.f[0], s.f[1])} · ${s.d} · ${esc(s.e)}`); },

@@ -612,7 +612,7 @@ const BGS = [['#FFE7A3', '노랑'], ['#FFE0C7', '살구'], ['#FAD4DA', '분홍']
 let R = store.get('root', { profiles: [], current: null });
 let G = Object.assign({ voice: true, sfx: true, orient: 'portrait' }, store.get('global', {}));
 const newProfileData = () => ({ book: { round: 0, got: [] }, badges: {}, kindsDone: {}, solvedTotal: 0, perfectTotal: 0, gradTotal: 0, remDone: false, hist: [], weak: {}, weakDone: [], log: {}, tlOn: false, tlMin: 30, tlMode: 'rest', tlRun: null, wallet: 0, starsTotal: 0, stamps: [], titleMax: 0, pace: 'normal', dailyCap: 5, startLv: 1, daily: { d: '', stars: 0, done: [] } });
-const loadP = id => { const raw = store.get('p.' + id, {}), d = Object.assign(newProfileData(), raw); if (!raw.book) { d.book = null; migrateBook(d); } if (typeof d.levelMode === 'number') { d.startLv = Math.max(d.startLv || 1, d.levelMode); delete d.levelMode; } return d; };
+const loadP = id => { const raw = store.get('p.' + id, {}), d = Object.assign(newProfileData(), raw); if (!raw.book) { d.book = null; migrateBook(d); } if (!d.book.inf) d.book.inf = range(d.book.round, i => i); if (typeof d.levelMode === 'number') { d.startLv = Math.max(d.startLv || 1, d.levelMode); delete d.levelMode; } return d; };
 let P = R.current ? loadP(R.current) : null;
 const saveP = () => R.current && store.set('p.' + R.current, P);
 const saveR = () => store.set('root', R);
@@ -767,8 +767,8 @@ function vertHTML(v) {
 
 /* ========== 숫자 친구 (도장 캐릭터) ==========
    숫자를 선으로 직접 그려서 기기 글꼴과 상관없이 같은 모양. 10명 = 1판, 판마다 색이 바뀌고 색을 다 돌면 무늬가 붙음 */
-const NUM_PATH = { 0: 'M50 16 C24 16 24 84 50 84 C76 84 76 16 50 16 Z', 1: 'M38 28 L54 16 L54 84', 2: 'M30 34 C30 12 70 12 70 34 C70 52 32 64 30 84 L72 84', 3: 'M30 24 C40 10 70 12 68 32 C66 46 52 48 46 48 C60 48 72 54 70 68 C68 90 36 88 28 76', 4: 'M62 84 L62 16 L28 62 L76 62', 5: 'M70 16 L38 16 L34 44 C48 36 72 40 70 64 C68 90 38 88 30 76', 6: 'M66 20 C46 8 28 30 30 58 C32 86 70 88 70 62 C70 40 36 40 30 60', 7: 'M28 16 L72 16 L44 84', 8: 'M50 48 C34 48 34 16 50 16 C66 16 66 48 50 48 C30 48 30 84 50 84 C70 84 70 48 50 48 Z', 9: 'M70 40 C70 14 30 14 30 38 C30 62 70 60 70 40 C70 64 60 82 36 84' };
-const NUM_FACE = { 0: [50, 22], 1: [54, 34], 2: [50, 24], 3: [50, 22], 4: [62, 32], 5: [56, 66], 6: [50, 68], 7: [50, 18], 8: [50, 30], 9: [50, 36] };
+const NUM_PATH = { 0: 'M50 16 C24 16 24 84 50 84 C76 84 76 16 50 16 Z', 1: 'M38 28 L54 16 L54 84', 2: 'M30 34 C30 12 70 12 70 34 C70 52 32 64 30 84 L72 84', 3: 'M30 24 C40 10 70 12 68 32 C66 46 52 48 46 48 C60 48 72 54 70 68 C68 90 36 88 28 76', 4: 'M62 84 L62 16 L28 62 L76 62', 5: 'M70 16 L38 16 L34 44 C48 36 72 40 70 64 C68 90 38 88 30 76', 6: 'M66 20 C46 8 28 30 30 58 C32 86 70 88 70 62 C70 40 36 40 30 60', 7: 'M28 16 L72 16 L44 84', 8: 'M50 48 C34 48 34 16 50 16 C66 16 66 48 50 48 C30 48 30 84 50 84 C70 84 70 48 50 48 Z', 9: 'M70 40 C70 14 30 14 30 38 C30 62 70 60 70 40 C70 64 60 82 36 84', inf: 'M50 50 C40 32 16 32 16 50 C16 68 40 68 50 50 C60 32 84 32 84 50 C84 68 60 68 50 50 Z' };
+const NUM_FACE = { 0: [50, 22], 1: [54, 34], 2: [50, 24], 3: [50, 22], 4: [62, 32], 5: [56, 66], 6: [50, 68], 7: [50, 18], 8: [50, 30], 9: [50, 36], inf: [50, 41] };
 const NUM_NAME = ['영', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉'];
 const NUM_COL = ['#F6A04D', '#E8615A', '#F5B700', '#6BBF59', '#3FA7D6', '#8E6CCF', '#E86FA6', '#2FB5A3', '#F08A5D', '#5C7CFA'];
 const NUM_DARK = ['#B8691F', '#A8322C', '#B07F0C', '#3E8A33', '#1F6F96', '#5C3F96', '#A83F72', '#1C7D70', '#B0532C', '#3049B0'];
@@ -780,26 +780,33 @@ const roundInfo = r => { const t = r % 8, pt = Math.floor(r / 8) % 4, star = Mat
 let numUid = 0;
 function numSVG(d, size, r = 0, label) {
   const { t, pt } = roundInfo(r), base = NUM_THEMES[t][1];
-  const c = base || NUM_COL[d], k = base ? shade(base, .62) : NUM_DARK[d], [x, y] = NUM_FACE[d], u = 'nf' + (++numUid);
+  const ci = d === 'inf' ? 5 : d, c = base || NUM_COL[ci], k = base ? shade(base, .62) : NUM_DARK[ci], u = 'nf' + (++numUid);
+  const ds = d === 'inf' ? ['inf'] : String(r * 10 + d).split(''), n = ds.length, sc = [1, .62, .46][n - 1] || .36, gap = 58 * sc;
+  const cx = i => 50 + (i - (n - 1) / 2) * gap, [fx0, fy0] = NUM_FACE[ds[n - 1]], x = cx(n - 1) + (fx0 - 50) * sc, y = 50 + (fy0 - 50) * sc, es = n === 1 ? 1 : .8;
   let defs = '', fill = c;
   if (pt === 1) { defs = `<pattern id="${u}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="10" height="10" fill="${c}"/><rect width="4" height="10" fill="#fff" opacity=".5"/></pattern>`; fill = `url(#${u})`; }
   if (pt === 2) { defs = `<pattern id="${u}" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="${c}"/><circle cx="6" cy="6" r="2.6" fill="#fff" opacity=".6"/></pattern>`; fill = `url(#${u})`; }
   if (pt === 3) { defs = `<linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${c}"/><stop offset=".6" stop-color="#FFE48A"/><stop offset="1" stop-color="${c}"/></linearGradient>`; fill = `url(#${u})`; }
-  const eye = (ex) => `<ellipse cx="${ex}" cy="${y}" rx="4.6" ry="5.4" fill="#fff" stroke="#22302A" stroke-width="1"/><circle cx="${ex + 1}" cy="${y + 1}" r="2.3" fill="#22302A"/>`;
+  const eye = (ex) => `<ellipse cx="${ex}" cy="${y}" rx="${4.6 * es}" ry="${5.4 * es}" fill="#fff" stroke="#22302A" stroke-width="1"/><circle cx="${ex + es}" cy="${y + es}" r="${2.3 * es}" fill="#22302A"/>`;
+  const g = (sw, col) => ds.map((c2, i) => `<path d="${NUM_PATH[c2]}" transform="translate(${cx(i)} 50) scale(${sc}) translate(-50 -50)" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
   return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><defs>${defs}</defs>`
     + `<ellipse cx="40" cy="95" rx="7" ry="3.5" fill="${k}"/><ellipse cx="60" cy="95" rx="7" ry="3.5" fill="${k}"/>`
-    + `<path d="${NUM_PATH[d]}" fill="none" stroke="${k}" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>`
-    + `<path d="${NUM_PATH[d]}" fill="none" stroke="${fill}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`
-    + `${eye(x - 7)}${eye(x + 7)}<path d="M${x - 4} ${y + 8} q4 4 8 0" stroke="#22302A" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`;
+    + g(20, k) + g(14, fill)
+    + `${eye(x - 7 * es)}${eye(x + 7 * es)}<path d="M${x - 4 * es} ${y + 8 * es} q${4 * es} ${4 * es} ${8 * es} 0" stroke="#22302A" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`;
 }
-const numName = (d, r) => `${r ? roundInfo(r).name + ' ' : ''}${d}(${NUM_NAME[d]})`;
+const SINO = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
+// shortcut: 9999까지만 읽음, 만 단위는 도장 5만 개쯤이라 그때 고침
+const sino = n => String(n).split('').reverse().map((c, i) => +c ? (+c === 1 && i ? '' : SINO[c]) + ['', '십', '백', '천'][i] : '').reverse().join('');
+const numRead = (d, r) => (d === 'inf' ? '무한' : r ? sino(r * 10 + d) : NUM_NAME[d]);
+const numName = (d, r) => `${r ? roundInfo(r).name + ' ' : ''}${d === 'inf' ? '∞' : r * 10 + d}(${numRead(d, r)})`;
+const rangeTxt = r => `${r * 10}~${r * 10 + 9}`;
 // 도장 받을 때: 이번 판에서 아직 못 만난 숫자 중 하나. 10명을 다 모으면 다음 판
 function drawFriend(rnd = Math.random) {
   const b = P.book, left = range(10, i => i).filter(d => !b.got.includes(d));
   const d = left[Math.floor(rnd() * left.length)], r = b.round;
   b.got.push(d);
   let done = false;
-  if (b.got.length >= 10) { b.round++; b.got = []; done = true; }
+  if (b.got.length >= 10) { b.round++; b.got = []; done = true; b.inf = (b.inf || []).concat(r); }
   return { d, r, done };
 }
 // 예전 도장(숫자 친구 전)은 1,2,…,9,0 순서로 친구를 붙여 줌
@@ -841,7 +848,8 @@ const BADGES = [
   ['단계·칭호', 'tier3', TITLES[3].name, '칭3', '#3E7A57', `${TITLES[3].name} 칭호 받기`, P => P.titleMax >= 3],
   ['단계·칭호', 'lv9', '9단계 열기', '9', '#3E7A57', '9단계까지 열기', P => unlocked(P) >= 9],
   ['숫자 친구', 'book1', '첫 판 완성', '10명', '#F5B700', '숫자 친구 10명을 다 모으기', P => P.book.round >= 1],
-  ['숫자 친구', 'book-pat', '무늬 친구', '무늬', '#F5B700', '색을 다 돌고 무늬 친구 만나기 (9판)', P => P.book.round >= 8],
+  ['숫자 친구', 'inf', '무한 친구', '∞', '#9A6CD6', '한 판(10명)을 다 모으고 무한 친구 만나기', P => (P.book.inf || []).length >= 1],
+  ['숫자 친구', 'book-pat', '무늬 친구', '무늬', '#F5B700', '색을 다 돌고 무늬 친구 만나기 (80번대 친구)', P => P.book.round >= 8],
   ['숫자 친구', 'stamp10', '도장 10개', '10', '#D7263D', '도장 10개 모으기', P => P.stamps.length >= 10],
   ['숫자 친구', 'stamp30', '도장 30개', '30', '#D7263D', '도장 30개 모으기', P => P.stamps.length >= 30],
 ].map(([group, id, name, sym, color, desc, test]) => ({ group, id, name, sym, color, desc, test }));
@@ -862,8 +870,8 @@ function medal(b, size = 56) {
 
 /* ========== 계산 기록 ========== */
 let histOpen = false;
-function addHist(a, op, b, text) {
-  P.hist = [{ a, op, b, text, t: Date.now(), m: '' }].concat(P.hist).slice(0, 100); saveP();
+function addHist(a, op, b, text, pre) {
+  P.hist = [Object.assign({ a, op, b, text, t: Date.now(), m: '' }, pre ? { pre } : {})].concat(P.hist).slice(0, 100); saveP();
 }
 function markHist(a, op, b, m) {
   const h = P.hist.find(x => x.a === a && x.op === op && x.b === b);
@@ -878,7 +886,7 @@ function vHist() {
   P.hist.forEach((h, i) => {
     const g = label(h.t); if (g !== last) { rows += `<div class="hgrp">${g}</div>`; last = g; }
     const tag = h.m === 'fo' ? '<span class="htag fo">★ 따라 풀기</span>' : h.m === 'ex' ? '<span class="htag ex">풀이 봄</span>' : '';
-    rows += `<button class="hrow" data-act="hist-pick" data-i="${i}"><span class="he">${esc(comma(`${h.a} ${OPS[h.op]} ${h.b} = ${h.text}`))}</span><span class="ht">${tm(h.t)}</span>${tag}</button>`;
+    rows += `<button class="hrow" data-act="hist-pick" data-i="${i}"><span class="he">${esc(comma(`${h.pre ? [h.pre[0].a, ...h.pre.map(x => x.b), h.b].join(` ${OPS[h.op]} `) : `${h.a} ${OPS[h.op]} ${h.b}`} = ${h.text}`))}</span><span class="ht">${tm(h.t)}</span>${tag}</button>`;
   });
   return `<div class="dim" data-act="hist-close"><section class="sheet anim" role="dialog" aria-modal="true" aria-label="계산 기록">
     <div class="row"><b style="font-size:20px;flex:1">계산 기록</b>${P.hist.length ? '<button class="btn line" style="height:44px;font-size:14px" data-act="hist-clear">기록 지우기</button>' : ''}<button class="btn line sq" style="height:44px;width:44px;font-size:24px" data-act="hist-close" aria-label="닫기">×</button></div>
@@ -931,6 +939,14 @@ function render() {
 }
 
 /* --- 계산기 --- */
+// 9 × 9 × 9처럼 같은 기호로 이어 누른 앞 계산들 (기호가 섞이면 비움: 계산 순서는 5학년에 배움)
+const chainOf = () => (C.pre && C.pre.length ? C.pre : null);
+const chainTxt = () => [C.pre[0].a, ...C.pre.map(x => x.b), C.b].join(` ${OPS[C.op]} `).trim();
+const eqTxt = () => (chainOf() ? chainTxt() : `${C.a} ${OPS[C.op]} ${C.b}`);
+function nextPre(op) {
+  const st = { a: Number(C.a), op: C.op, b: Number(C.b), v: C.res.v };
+  return op === C.op ? (C.pre || []).concat(st) : [];
+}
 function calcState() {
   const a = C.a === '' ? null : Number(C.a), b = C.b === '' ? null : Number(C.b);
   return { a, b };
@@ -940,7 +956,7 @@ const comma = t => String(t).replace(/\d+/g, m => Number(m).toLocaleString('en-U
 function vCalc() {
   const L = unlocked(), nextL = LEVELS[L + 1];
   const left = nextL ? `도장 ${lvNeed(L + 1) - P.stamps.length}개 더!` : '모든 단계 열림';
-  const exTxt = comma(C.op ? `${C.a} ${OPS[C.op]} ${C.b}${C.res ? ' =' : ''}` : '');
+  const exTxt = comma(C.op ? `${eqTxt()}${C.res ? ' =' : ''}` : '');
   const resTxt = comma(C.res ? (C.res.err ? '?' : C.res.text) : (C.op ? (C.b || '') : (C.a || '0')));
   const cls = resTxt.length > 9 ? 'xs' : resTxt.length > 5 ? 's' : '';
   let help = '';
@@ -980,10 +996,11 @@ function keyOp(op) {
   if (C.res) {
     if (C.res.v < 0) toast(NEG_MSG, 3000);
     if (C.res.err || C.res.r || C.res.v < 0) { C = { a: '', op: null, b: '', res: null }; return; }
-    C = { a: String(C.res.v), op, b: '', res: null }; return;
+    C = { a: String(C.res.v), op, b: '', res: null, pre: nextPre(op) }; return;
   }
   if (C.a === '') C.a = '0';
-  if (C.op && C.b !== '') { keyEquals(); if (C.res && C.res.v < 0) { toast(NEG_MSG, 3000); return; } if (C.res && !C.res.err && !C.res.r) C = { a: String(C.res.v), op, b: '', res: null }; return; }
+  if (C.op && C.b !== '') { keyEquals(); if (C.res && C.res.v < 0) { toast(NEG_MSG, 3000); return; } if (C.res && !C.res.err && !C.res.r) C = { a: String(C.res.v), op, b: '', res: null, pre: nextPre(op) }; return; }
+  if (chainOf() && C.pre[0].op !== op) C.pre = [];
   C.op = op;
 }
 function keyEquals(fromHist) {
@@ -991,13 +1008,18 @@ function keyEquals(fromHist) {
   const { a, b } = calcState(), r = compute(a, C.op, b);
   C.res = r.err ? { err: r.err, text: '?' } : Object.assign(r, { text: C.op === '/' && r.r ? `${r.v} … ${r.r}` : String(r.v) });
   if (r.err) toast(r.err);
-  else if (!fromHist) addHist(a, C.op, b, C.res.text);
+  else if (!fromHist) addHist(a, C.op, b, C.res.text, chainOf());
   else if (C.op === '-' && r.v < 0) toast('작은 수에서 큰 수를 빼면 0보다 작은 수가 돼요. 중학교에서 배워요!', 3800);
 }
 
 /* --- 풀이 풍선 --- */
-function openExplain(a, op, b, fromQuiz) {
-  const ex = explain(a, op, b); if (!ex) return;
+function openExplain(a, op, b, fromQuiz, pre) {
+  let ex = explain(a, op, b); if (!ex) return;
+  if (pre) {
+    const all = [pre[0].a, ...pre.map(x => x.b), b].join(` ${OPS[op]} `), rows = pre.map((x, i) => ({ t: `${i + 1}. ${x.a} ${OPS[op]} ${x.b} = ${x.v}` }));
+    rows.push({ t: `${pre.length + 1}. ${a} ${OPS[op]} ${b} = ${ex.answerText}`, on: 1 });
+    ex = Object.assign({}, ex, { steps: [{ text: `${all}${josa(b, '은')} 앞에서부터 차례로 계산해요. ${pre.map(x => `${x.a} ${OPS[op]} ${x.b} = ${x.v}`).join(', ')}. 이제 <b>${a} ${OPS[op]} ${b}</b>${josa(b, '을')} 풀어 봐요.`, vis: [{ k: 'lines', rows }] }].concat(ex.steps) });
+  }
   if (!fromQuiz) markHist(a, op, b, 'ex');
   sheet = { ex, i: 0, fromQuiz, anim: true }; render(); sheet.anim = false; speak(ex.steps[0].text);
 }
@@ -1153,7 +1175,7 @@ function vReward() {
     <div class="star-row" style="align-items:flex-end">${range(3, i => STAR(i === 1 ? 64 : 50, i < r.give ? '#FFD54A' : '#4E6B5A')).join('')}</div>
     ${r.why ? `<div class="card" style="color:var(--ink);text-align:center;font-weight:700">${r.why}</div>` : ''}
     <div class="card center" style="width:100%;color:var(--ink)">
-      ${r.newStamp ? `${r.newFriends.map(f => `<div class="stamp big">${numSVG(f.d, 74, f.r)}<small>참 잘했어요</small></div><div style="font-size:18px;font-weight:900">새 숫자 친구 <b>${numName(f.d, f.r)}</b>${josa(NUM_NAME[f.d], '을')} 만났어요!</div>${f.done ? `<div class="muted" style="font-weight:700">${roundInfo(f.r).name} 친구 10명을 다 모았어요! 다음은 ${roundInfo(f.r + 1).name} 친구들이에요</div>` : ''}`).join('')}` :
+      ${r.newStamp ? `${r.newFriends.map(f => `<div class="stamp big">${numSVG(f.d, 74, f.r)}<small>참 잘했어요</small></div><div style="font-size:18px;font-weight:900">새 숫자 친구 <b>${numName(f.d, f.r)}</b>${josa(numRead(f.d, f.r), '을')} 만났어요!</div>${f.done ? `<div class="muted" style="font-weight:700">${rangeTxt(f.r)} 친구 10명을 다 모았어요! 다음은 ${rangeTxt(f.r + 1)} 친구들이에요</div><div class="stamp big">${numSVG('inf', 74, f.r)}<small>보너스</small></div><div style="font-size:18px;font-weight:900">무한 친구 <b>${numName('inf', f.r)}</b>도 만났어요!</div>` : ''}`).join('')}` :
       `<div style="font-weight:900">도장까지 별 ${STARS_PER_STAMP - P.wallet}개 남았어요</div>`}
       <div class="star-row" aria-label="별 지갑 ${P.wallet} / ${STARS_PER_STAMP}">${range(STARS_PER_STAMP, i => STAR(26, i < P.wallet ? '#F5B700' : '#E3DDCC')).join('')}</div>
       <div class="muted" style="font-size:13px">도장 ${P.stamps.length}개 · 오늘 받은 별 ${daily().stars}${cap ? ' / ' + cap : ''}</div>
@@ -1177,9 +1199,10 @@ function vStamps() {
     <div class="card"><div class="row" style="margin-bottom:10px"><b style="flex:1;font-size:17px">${esc(cur().name)}의 도장판</b><span class="pill">${P.stamps.length}개</span></div>
       <div class="sgrid">${range(slots, i => { const s = P.stamps[i]; return s ? `<button class="stamp" style="transform:rotate(${(i * 37) % 21 - 10}deg)" data-act="stamp-info" data-i="${i}" aria-label="${i + 1}번째 도장, ${numName(s.f[0], s.f[1])}, ${esc(s.e)}">${numSVG(s.f[0], 40, s.f[1])}</button>` : '<div class="empty"></div>'; }).join('')}</div>
       <div class="muted" style="font-size:13px;margin-top:10px">${next !== undefined ? `다음 칭호 <b>${TITLES[t + 1].name}</b>까지 도장 ${next - P.stamps.length}개` : '가장 높은 칭호를 받았어요!'}${FRIENDS.some(f => !met(f)) ? ` · 도장 ${FRIENDS.find(f => !met(f)).meet}개가 되면 새 친구를 만나요` : ''}</div></div>
-    <div class="card"><div class="row" style="margin-bottom:8px"><b style="flex:1;font-size:17px">숫자 친구 도감</b><span class="muted" style="font-size:13px">${roundInfo(P.book.round).name} 친구들 · ${P.book.got.length} / 10</span></div>
-      <div class="book">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(n => P.book.got.includes(n) ? `<div>${numSVG(n, 44, P.book.round, numName(n, P.book.round))}${n} ${NUM_NAME[n]}</div>` : `<div><span class="no" aria-label="아직 못 만난 숫자 ${n}">?</span>${n}</div>`).join('')}</div>
-      <div class="muted" style="font-size:12px;margin-top:8px">${P.book.round ? `다 모은 판: <b style="color:var(--ink)">${range(P.book.round, r => roundInfo(r).name).slice(-4).join(', ')}</b>${P.book.round > 4 ? ` 외 ${P.book.round - 4}판` : ''} · ` : ''}도장을 받을 때마다 아직 못 만난 숫자 친구가 찍혀요</div></div>
+    <div class="card"><div class="row" style="margin-bottom:8px"><b style="flex:1;font-size:17px">숫자 친구 도감</b><span class="muted" style="font-size:13px">${rangeTxt(P.book.round)} 친구들 · ${P.book.got.length} / 10</span></div>
+      <div class="book">${(P.book.round ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 0]).map(n => { const v = P.book.round * 10 + n; return P.book.got.includes(n) ? `<div>${numSVG(n, 44, P.book.round, numName(n, P.book.round))}${v} ${numRead(n, P.book.round)}</div>` : `<div><span class="no" aria-label="아직 못 만난 숫자 ${v}">?</span>${v}</div>`; }).join('')}</div>
+      ${P.book.inf.length ? `<div class="row" style="margin-top:10px;gap:4px;flex-wrap:wrap"><b style="font-size:14px;margin-right:4px">무한 친구 ${P.book.inf.length}명</b>${P.book.inf.slice(-8).map(r => numSVG('inf', 40, r, numName('inf', r))).join('')}</div>` : ''}
+      <div class="muted" style="font-size:12px;margin-top:8px">도장을 받을 때마다 아직 못 만난 숫자 친구가 찍혀요. 10명을 다 모으면 무한 친구도 와요</div></div>
     <div class="card"><div class="row"><b style="flex:1;font-size:17px">배지</b><b class="muted">${BADGES.filter(b => P.badges[b.id]).length} / ${BADGES.length}</b></div>
       <div class="muted" style="font-size:12px;margin:2px 0 6px">흐린 배지를 누르면 얻는 방법이 나와요</div>
       ${[...new Set(BADGES.map(b => b.group))].map(g => `<div style="font-size:13px;font-weight:800;color:var(--pri);margin:8px 0 4px">${g}</div><div class="bgrid">${BADGES.filter(b => b.group === g).map(b => `<button class="bdg${P.badges[b.id] ? ' on' : ''}" data-act="badge-info" data-id="${b.id}" aria-label="${esc(b.name)} 배지${P.badges[b.id] ? '' : ', 아직 못 얻음'}">${medal(b)}<span>${esc(b.name)}</span></button>`).join('')}</div>`).join('')}</div>
@@ -1360,14 +1383,14 @@ app.addEventListener('click', e => {
     me: () => go('me'),
     digit: () => { SFX.tap(); keyDigit(d.k); render(); },
     op: () => { SFX.tap(); keyOp(d.k); render(); },
-    equals: () => { keyEquals(); render(); if (C.res && !C.res.err) { SFX.ok(); speak(`${C.a} ${OPS[C.op]} ${C.b} = ${C.res.text}`); } },
+    equals: () => { keyEquals(); render(); if (C.res && !C.res.err) { SFX.ok(); speak(`${eqTxt()} = ${C.res.text}`); } },
     clear: () => { C = { a: '', op: null, b: '', res: null }; render(); },
-    back: () => { if (C.res) C.res = null; else if (C.op && C.b) C.b = C.b.slice(0, -1); else if (C.op) C.op = null; else C.a = C.a.slice(0, -1); render(); },
+    back: () => { if (C.res) C.res = null; else if (C.op && C.b) C.b = C.b.slice(0, -1); else if (C.op) { C.op = null; C.pre = []; } else C.a = C.a.slice(0, -1); render(); },
     locked: () => { const L = LEVELS[d.lv]; toast(`도장 ${lvNeed(L.n)}개를 모으면 ${d.lv}단계 ${L.name}${josa(L.name, '이')} 열려요`); },
     'hint-eq': () => toast('숫자, 계산 기호, 숫자를 누르고 = 을 눌러요. 그러면 풀이를 볼 수 있어요!'),
     'why-not': () => { const lv = Number(d.lv), { a, b } = calcState(), why = C.op === '/' && lv === 8 ? '몫이 두 자리라서 ' : C.op === '*' && lv >= 7 ? (lv === 9 ? '두 자리끼리 곱하는 곱셈이라서 ' : '두 자리 이상을 곱하는 곱셈이라서 ') : ''; toast(lv > 0 ? `${comma(a)} ${OPS[C.op]} ${comma(b)}${josa(b, '은')} ${why}<b>${lv}단계 (${LEVELS[lv].name})</b> 계산이에요. ${lv}단계가 열리면 풀이를 볼 수 있어요` : lv === -1 ? '작은 수에서 큰 수를 빼는 건 아직 배우지 않아요' : lv === -3 ? '0보다 작은 수(음수)는 중학교에서 배워요. 계산 답은 보여 줄 수 있지만 풀이는 없어요' : lv === -2 ? '0으로는 나눌 수 없어요' : '이 계산은 수가 커서 풀이 대신 답만 알려 줄게요', 3400); },
-    'say-eq': () => { if (C.res && !C.res.err) speak(`${C.a} ${OPS[C.op]} ${C.b} = ${C.res.text}`, true); else speak('숫자를 누르고 계산해 봐요', true); },
-    explain: () => { const { a, b } = calcState(); openExplain(a, C.op, b); },
+    'say-eq': () => { if (C.res && !C.res.err) speak(`${eqTxt()} = ${C.res.text}`, true); else speak('숫자를 누르고 계산해 봐요', true); },
+    explain: () => { const { a, b } = calcState(); openExplain(a, C.op, b, false, chainOf()); },
     'sheet-close': () => { hush(); sheet = null; render(); },
     'sheet-bg': () => { hush(); sheet = null; render(); },
     'sheet-next': () => { sheet.i++; render(); speak(sheet.ex.steps[sheet.i].text); },
@@ -1386,7 +1409,7 @@ app.addEventListener('click', e => {
     'hist-open': () => { histOpen = true; render(); },
     'hist-close': () => { histOpen = false; render(); },
     'hist-clear': () => { if (!confirm('계산 기록을 모두 지울까요?')) return; P.hist = []; saveP(); render(); },
-    'hist-pick': () => { const h = P.hist[d.i]; histOpen = false; C = { a: String(h.a), op: h.op, b: String(h.b), res: null }; keyEquals(true); render(); },
+    'hist-pick': () => { const h = P.hist[d.i]; histOpen = false; C = { a: String(h.a), op: h.op, b: String(h.b), res: null, pre: h.pre }; keyEquals(true); render(); },
     'quiz-lv': () => { quiz = newQuiz({ mode: 'level', lv: Number(d.lv) }); render(); },
     'quiz-mode': () => { quiz = newQuiz({ mode: d.v, lv: quiz?.lv }); render(); },
     'weak-pick': () => { quiz = newQuiz({ mode: 'weak', lv: quiz.lv, kind: d.k }); render(); },

@@ -834,12 +834,21 @@ const BADGES = [
   ['계산 성공', 'three', '세 자리 계산', '100', '#F08A5D', '세 자리 덧셈이나 뺄셈 따라 풀기', P => Object.keys(P.kindsDone).some(k => k.startsWith('L6'))],
   ['계산 성공', 'div', '첫 나눗셈', '÷', '#2FB5A3', '나눗셈 따라 풀기', P => Object.keys(P.kindsDone).some(k => k.startsWith('L5') || k === 'L8')],
   ['계산 성공', 'rem', '나머지 나눗셈', '…', '#2FB5A3', '나머지가 있는 나눗셈 따라 풀기', P => P.remDone],
-  ['계산 성공', 'mul1', '곱셈 세로셈', '×1', '#F6A04D', '(두·세 자리) × 한 자리 따라 풀기', kd('L7')],
+  ['계산 성공', 'mul1', '두 자리 × 한 자리', '×1', '#F6A04D', '두 자리 × 한 자리 곱셈 따라 풀기 (예: 81 × 9)', kdAny('L7-2', 'L7')],
+  ['계산 성공', 'mul3', '세 자리 × 한 자리', '×1', '#F08A5D', '세 자리 × 한 자리 곱셈 따라 풀기 (예: 123 × 4)', kd('L7-3')],
   ['계산 성공', 'ldiv', '나눗셈 세로식', ')', '#F6A04D', '몫이 두 자리인 나눗셈 따라 풀기', kd('L8')],
-  ['계산 성공', 'mul2', '두 자리 곱셈', '××', '#F6A04D', '두 자리 × 두 자리 따라 풀기', kd('L9')],
+  ['계산 성공', 'mul2', '두 자리 × 두 자리', '××', '#F6A04D', '두 자리 × 두 자리 곱셈 따라 풀기 (예: 23 × 14)', kd('L9')],
   ...range(8, i => ['구구단', `gugu${i + 2}`, `${i + 2}단`, `${i + 2}×`, '#E86FA6', `${i + 2}단 곱셈 따라 풀기`, kd(`L4-${i + 2}`)]),
+  ['계산 성공', 'chain', '이어 계산', '×××', '#3FA7D6', '9 × 9 × 9처럼 이어서 계산하고 따라 풀기', P => P.chainDone],
+  ['구구단', 'gugu-all', '구구단 박사', '구구', '#E86FA6', '2단부터 9단까지 곱셈 배지 다 받기', P => range(8, i => P.kindsDone[`L4-${i + 2}`]).every(Boolean)],
+  ['구구단', 'div-all', '나눗셈 박사', '÷9', '#2FB5A3', '2단부터 9단까지 나눗셈 다 따라 풀기', P => range(8, i => P.kindsDone[`L5-${i + 2}`]).every(Boolean)],
   ['꾸준함', 'days3', '3일 연속', '3일', '#5C7CFA', '3일 연속으로 따라 풀기', P => dayStreak(P) >= 3],
   ['꾸준함', 'days7', '7일 연속', '7일', '#5C7CFA', '7일 연속으로 따라 풀기', P => dayStreak(P) >= 7],
+  ['꾸준함', 'days14', '14일 연속', '14일', '#5C7CFA', '14일 연속으로 따라 풀기', P => dayStreak(P) >= 14],
+  ['꾸준함', 'days30', '30일 연속', '30일', '#5C7CFA', '30일 연속으로 따라 풀기', P => dayStreak(P) >= 30],
+  ['꾸준함', 'solve50', '따라 풀기 50번', '50', '#5C7CFA', '따라 풀기를 모두 50번 끝내기', P => P.solvedTotal >= 50],
+  ['꾸준함', 'solve100', '따라 풀기 100번', '100', '#5C7CFA', '따라 풀기를 모두 100번 끝내기', P => P.solvedTotal >= 100],
+  ['꾸준함', 'perfect10', '스스로 정답 10번', '○10', '#E8615A', '한 번도 안 틀리고 따라 풀기 10번 끝내기', P => P.perfectTotal >= 10],
   ['꾸준함', 'ten-a-day', '하루 10문제', '10문', '#5C7CFA', '하루에 따라 풀기 10번', P => Object.values(P.log).some(x => x.n >= 10)],
   ['극복', 'grad1', '첫 졸업', '졸', '#B05F22', '자꾸 틀리는 문제 하나 졸업하기', P => P.gradTotal >= 1],
   ['극복', 'grad5', '졸업 5번', '졸5', '#B05F22', '자꾸 틀리는 문제 5번 졸업하기', P => P.gradTotal >= 5],
@@ -852,6 +861,11 @@ const BADGES = [
   ['숫자 친구', 'book-pat', '무늬 친구', '무늬', '#F5B700', '색을 다 돌고 무늬 친구 만나기 (80번대 친구)', P => P.book.round >= 8],
   ['숫자 친구', 'stamp10', '도장 10개', '10', '#D7263D', '도장 10개 모으기', P => P.stamps.length >= 10],
   ['숫자 친구', 'stamp30', '도장 30개', '30', '#D7263D', '도장 30개 모으기', P => P.stamps.length >= 30],
+  ['숫자 친구', 'stamp50', '도장 50개', '50', '#D7263D', '도장 50개 모으기', P => P.stamps.length >= 50],
+  ['숫자 친구', 'stamp100', '도장 100개', '100', '#D7263D', '도장 100개 모으기', P => P.stamps.length >= 100],
+  ['숫자 친구', 'hund', '100 친구', '100', '#F5B700', '세 자리 숫자 친구(100번대) 만나기', P => P.stamps.length >= 101],
+  ['숫자 친구', 'inf5', '무한 친구 5명', '∞5', '#9A6CD6', '무한 친구 5명 모으기', P => (P.book.inf || []).length >= 5],
+  ['숫자 친구', 'inf10', '무한 친구 10명', '∞10', '#9A6CD6', '무한 친구 10명 모으기', P => (P.book.inf || []).length >= 10],
 ].map(([group, id, name, sym, color, desc, test]) => ({ group, id, name, sym, color, desc, test }));
 function dayStreak(P) {
   let n = 0; const d = new Date();
@@ -1018,7 +1032,7 @@ function openExplain(a, op, b, fromQuiz, pre) {
   if (pre) {
     const all = [pre[0].a, ...pre.map(x => x.b), b].join(` ${OPS[op]} `), rows = pre.map((x, i) => ({ t: `${i + 1}. ${x.a} ${OPS[op]} ${x.b} = ${x.v}` }));
     rows.push({ t: `${pre.length + 1}. ${a} ${OPS[op]} ${b} = ${ex.answerText}`, on: 1 });
-    ex = Object.assign({}, ex, { steps: [{ text: `${all}${josa(b, '은')} 앞에서부터 차례로 계산해요. ${pre.map(x => `${x.a} ${OPS[op]} ${x.b} = ${x.v}`).join(', ')}. 이제 <b>${a} ${OPS[op]} ${b}</b>${josa(b, '을')} 풀어 봐요.`, vis: [{ k: 'lines', rows }] }].concat(ex.steps) });
+    ex = Object.assign({}, ex, { chain: true, steps: [{ text: `${all}${josa(b, '은')} 앞에서부터 차례로 계산해요. ${pre.map(x => `${x.a} ${OPS[op]} ${x.b} = ${x.v}`).join(', ')}. 이제 <b>${a} ${OPS[op]} ${b}</b>${josa(b, '을')} 풀어 봐요.`, vis: [{ k: 'lines', rows }] }].concat(ex.steps) });
   }
   if (!fromQuiz) markHist(a, op, b, 'ex');
   sheet = { ex, i: 0, fromQuiz, anim: true }; render(); sheet.anim = false; speak(ex.steps[0].text);
@@ -1136,6 +1150,8 @@ function recordSolve(ex, miss) {
   P.solvedTotal++; if (!miss) P.perfectTotal++;
   if (ex.op === '/' && ex.a % ex.b) P.remDone = true;
   if (kd) P.kindsDone[kd.key] = 1;
+  if (kd && kd.key === 'L7') P.kindsDone[Math.max(ex.a, ex.b) >= 100 ? 'L7-3' : 'L7-2'] = 1;
+  if (ex.chain) P.chainDone = true;
   lg.n++; if (!miss) lg.first++;
   const lv = lg.lv[ex.level] = lg.lv[ex.level] || [0, 0]; lv[0]++; if (!miss) lv[1]++;
   if (!kd) return;

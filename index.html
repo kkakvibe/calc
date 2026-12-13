@@ -272,14 +272,37 @@ h2{font-size:17px;margin:4px 0 0}
   .note-edit .note-paper{grid-row:1/8}
   .note-edit{grid-template-rows:repeat(7,auto)}
 }
+.badge-list .bdg{position:relative}
+.new-tag{position:absolute;right:0;top:0;color:white;background:#CE4035;border-radius:8px;font:800 10px/16px sans-serif;padding:0 4px;z-index:1}
+.almost{background:var(--soft);padding:12px;border-radius:16px;margin:12px 0}
+.almost button{width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--pri)}
+.pin-row,.closet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.pin-row .bdg,.empty-pin,.closet-item{min-width:0;min-height:80px;border:2px solid var(--line);border-radius:14px;justify-content:center}
+.empty-pin{font-size:26px;border-style:dashed;color:var(--pri)}
+.closet-item{display:flex;align-items:center;flex-direction:column;gap:4px;padding:6px 2px;font-size:13px;word-break:keep-all}
+.closet-item.on{background:var(--soft);border-color:var(--pri)}
+.closet-item:disabled{color:var(--muted)}
+.closet-item:disabled svg{filter:grayscale(1);opacity:.65}
+#prize:not([hidden]){position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#fff9de;color:var(--deep);border:2px solid #edbb42;box-shadow:0 5px 12px #29251126;border-radius:20px;padding:8px 16px;display:flex;align-items:center;gap:12px;width:max-content;max-width:90%;z-index:45;pointer-events:none}
+#prize span{position:relative;display:flex}
+#prize span:after{content:'✦';color:#e8a400;position:absolute;right:-3px;top:-5px}
+@media(prefers-reduced-motion:no-preference){
+ #prize span{animation:popMedal .64s ease-out}
+ #prize span:after{animation:glint .75s ease-in-out 4}
+ @keyframes popMedal{0%{transform:scale(.25) rotate(-25deg)}60%{transform:scale(1.28) rotate(6deg)}100%{transform:none}}
+ @keyframes glint{50%{transform:scale(1.7);opacity:.35}}
+}
+.badge-list .bar8{background:var(--line)}
+.closet-item.on small{color:var(--pri);font-weight:800}
 </style>
 </head>
 <body>
 <div id="app" aria-live="polite"></div>
+<div id="prize" role="status" hidden></div>
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.13.20.40';
+const VERSION = 'v26.12.14.00.06';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -679,8 +702,9 @@ const BGS = [['#FFE7A3', '노랑'], ['#FFE0C7', '살구'], ['#FAD4DA', '분홍']
 
 let R = store.get('root', { profiles: [], current: null });
 let G = Object.assign({ voice: true, sfx: true, orient: 'portrait' }, store.get('global', {}));
-const newProfileData = () => ({ penSolves: 0, practicePages: 0, practiceCorrect: false, ideaDone: {}, book: { round: 0, got: [], inf: [] }, badges: {}, kindsDone: {}, solvedTotal: 0, perfectTotal: 0, gradTotal: 0, remDone: false, hist: [], weak: {}, weakDone: [], log: {}, tlOn: false, tlMin: 30, tlMode: 'rest', tlRun: null, wallet: 0, starsTotal: 0, stamps: [], titleMax: 0, pace: 'normal', dailyCap: 5, startLv: 1, daily: { d: '', stars: 0, done: [] } });
+const newProfileData = () => ({ album:newAlbum(), penSolves: 0, practicePages: 0, practiceCorrect: false, ideaDone: {}, book: { round: 0, got: [], inf: [] }, badges: {}, kindsDone: {}, solvedTotal: 0, perfectTotal: 0, gradTotal: 0, remDone: false, hist: [], weak: {}, weakDone: [], log: {}, tlOn: false, tlMin: 30, tlMode: 'rest', tlRun: null, wallet: 0, starsTotal: 0, stamps: [], titleMax: 0, pace: 'normal', dailyCap: 5, startLv: 1, daily: { d: '', stars: 0, done: [] } });
 const loadP = id => { const raw = store.get('p.' + id, {}), d = Object.assign(newProfileData(), raw);
+  if(!raw.album)d.album=migrateAlbum(d);
   if (!Object.prototype.hasOwnProperty.call(raw,'practiceCorrect') && raw.badges) {
     const pages=store.get('notes.'+id,[]);
     d.practiceCorrect=Array.isArray(pages) && pages.some(page=>page?.ex?.blank && page.submitted?.endsWith(' (정답)'));
@@ -762,11 +786,11 @@ const ACC = {
 function avatarSVG(animal, size, bg, expr = 'smile', acc = [], label) {
   const [b, ex, ey, my] = BODY[animal] || BODY.frog;
   const gl = acc.includes('glasses') ? `<circle cx="${60 - ex}" cy="${ey}" r="9" fill="none" stroke="${INK}" stroke-width="2.6"/><circle cx="${60 + ex}" cy="${ey}" r="9" fill="none" stroke="${INK}" stroke-width="2.6"/><path d="M${60 - ex + 9} ${ey} h${2 * ex - 18}" stroke="${INK}" stroke-width="2.6"/>` : '';
-  const top = acc.map(k => ACC[k] || '').join('');
+  const top = acc.map(k => ACC[k] || gearArt(k,ex,ey)).join('');
   const name = (FRIENDS.find(f => f.id === animal) || FRIENDS[0]).name;
   return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" role="img" aria-label="${esc(label || name + ' 캐릭터')}" style="display:block;flex:none;border-radius:50%;overflow:hidden"><circle cx="60" cy="60" r="60" fill="${bg || '#FFE7A3'}"/>${b}${face(ex, ey, my, expr)}${gl}${top}</svg>`;
 }
-const myAvatar = (size, expr) => { const p = cur(); return avatarSVG(p.animal, size, p.bg, expr, TITLES[tierOf()].acc, `${p.name}의 ${TITLES[tierOf()].name}`); };
+const myAvatar = (size, expr) => { const p = cur(); return avatarSVG(p.animal, size, p.bg, expr, P.album.wear?[P.album.wear]:TITLES[tierOf()].acc, `${p.name}의 ${TITLES[tierOf()].name}`); };
 const STAR = (s, c = '#F5B700') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z" fill="${c}"/></svg>`;
 const SPK = `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>`;
 const LOCK = `<svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M4 8V5.5a4 4 0 0 1 8 0V8" fill="none" stroke="#A39C86" stroke-width="2"/><rect x="2" y="8" width="12" height="9" rx="2" fill="#A39C86"/></svg>`;
@@ -945,6 +969,109 @@ const BADGES = [
   ['숫자 친구', 'inf5', '무한 친구 5명', '∞5', '#9A6CD6', '무한 친구 5명 모으기', P => (P.book.inf || []).length >= 5],
   ['숫자 친구', 'inf10', '무한 친구 10명', '∞10', '#9A6CD6', '무한 친구 10명 모으기', P => (P.book.inf || []).length >= 10],
 ].map(([group, id, name, sym, color, desc, test]) => ({ group, id, name, sym, color, desc, test }));
+function newAlbum(){
+  return {inkPlus:0,inkMinus:0,freeOps:[],ideas:Array(8).fill(0),retry:0,twice:0,hints:0,compare:0,days:[],numbers:[],examples:{},ten:[],hundred:[],unread:[],pins:[],wear:''};
+}
+function migrateAlbum(p){
+  const a=newAlbum();
+  a.days=Object.keys(p.log).filter(k=>p.log[k].n>0);
+  a.ideas=a.ideas.map((_,i)=>p.ideaDone[i]?1:0);
+  for(const h of p.hist)if(/^\d+$/.test(h.text))discover(a,h.a,h.op,h.b,Number(h.text));
+  return a;
+}
+function discover(a,x,op,y,v){
+  if(!Number.isSafeInteger(v)||v<0)return;
+  const found=k=>{if(!a.numbers.includes(k)){a.numbers.push(k);a.examples[k]=String(v);}};
+  if([0,7,10,22,100,123,777,1000].includes(v))found(String(v));
+  if(v>=100&&v<=999&&Math.floor(v/100)===v%10){
+    if(v%111===0)found('triple');else found('mirror');
+  }
+  if(op==='+' && (v===10||v===100)){
+    const pairs=v===10?a.ten:a.hundred, small=Math.min(x,y);
+    if(!pairs.includes(small))pairs.push(small);
+  }
+}
+function solvedOps(p){
+  const kinds=Object.keys(p.kindsDone);
+  return [/^L[1236]\+/,/^L[1236]-/,/^L[479]/,/^L[58]/].filter(re=>kinds.some(k=>re.test(k))).length;
+}
+function onSolved(s){
+  const e=s.ex,a=P.album;
+  if(!a.days.includes(today()) && a.days.length<100)a.days.push(today());
+  if(s.revealed)return;
+  if(e.type!=null)a.ideas[e.type]++;
+  if(s.miss>0)a.retry++;
+  if(s.miss>=2)a.twice++;
+  if(s.usedHint)a.hints++;
+  if(e.type==null){
+    const k=kindOf(e.a,e.op,e.b)?.key;
+    if(s.hasWriting && /^L[36]\+c$/.test(k))a.inkPlus++;
+    if(s.hasWriting && /^L[36]-[bz]$/.test(k))a.inkMinus++;
+    if(!(e.op==='/' && e.a%e.b))discover(a,e.a,e.op,e.b,compute(e.a,e.op,e.b).v);
+  }
+}
+function badgeCount(p){return BADGES.reduce((n,b)=>n+Number(!!p.badges[b.id]),0);}
+const bonus=[];
+function goal(group,id,name,sym,color,desc,target,value){
+  bonus.push({group,id,name,sym,color,desc,test:p=>value(p)>=target,progress:p=>[Math.min(target,value(p)),target]});
+}
+for(const [n,name] of [[5,'연필 친구'],[10,'꼬마 수학자'],[50,'손글씨 달인'],[100,'손글씨의 전설']])
+  goal('첫걸음','pen-'+n,name,String(n),'#29796E','손글씨로 '+n+'문제 끝내기',n,p=>p.penSolves);
+goal('계산 성공','ink-plus','받아올림 명인','+1','#DA693F','받아올림이 있는 덧셈을 손글씨로 10문제 풀기',10,p=>p.album.inkPlus);
+goal('계산 성공','ink-minus','받아내림 명인','−1','#8660B3','받아내림이 있는 뺄셈을 손글씨로 10문제 풀기',10,p=>p.album.inkMinus);
+goal('첫걸음','pages10','공책 수집가','10','#5174C1','자유 연습장에 직접 쓰고 10장 저장하기',10,p=>p.practicePages);
+goal('첫걸음','free4','나만의 풀이','±','#297F84','자유 연습장에서 덧셈, 뺄셈, 곱셈, 나눗셈을 한 번씩 맞히기',4,p=>p.album.freeOps.length);
+const finds=[
+ ['0','동그라미 발견','같은 수에서 같은 수를 빼면 무엇이 남을까요?','0'],
+ ['7','행운의 숫자','한 주는 며칠일까요?','7'],
+ ['10','열 살 파티','두 손의 손가락을 모두 세어 봐요.','10'],
+ ['22','오리 두 마리','오리처럼 생긴 숫자 2가 두 번 나란히 있어요.','22'],
+ ['100','로켓 발사','10을 열 번 모으면 얼마가 될까요?','100'],
+ ['123','무지개 숫자','1부터 시작해 하나씩 커지는 숫자 세 개를 나란히 놓아요.','123'],
+ ['triple','세 쌍둥이','같은 숫자 세 개가 나란히 있는 세 자리 수예요.','111, 222처럼 세 숫자가 같은 수'],
+ ['777','행운의 보석','행운의 숫자 7을 세 번 나란히 놓아요.','777'],
+ ['mirror','거울 숫자','첫 숫자와 끝 숫자는 같고 가운데만 다른 세 자리 수예요.','121, 232처럼 가운데만 다른 세 자리 수'],
+ ['1000','천의 성','100을 열 번 모은 수예요.','1,000']
+];
+for(const [key,name,hint,answer] of finds){
+  bonus.push({group:'숨은 숫자',id:'find-'+key,name,sym:'◆',color:'#BD6228',desc:'계산기로 답을 찾아요. '+hint,answer,test:p=>p.album.numbers.includes(key)});
+}
+const brainNames=['거꾸로 박사','숫자 탐정','짝꿍 연산왕','수학 수리공','합 만들기 달인','균형의 달인','이야기 탐험가','규칙 탐험가'];
+brainNames.forEach((name,i)=>goal('생각하는 힘','brain-'+i,name,['↶','?','×÷','✓','+','=','책','…'][i],'#6555AD',
+ ['거꾸로 계산하기','사라진 숫자','곱셈과 나눗셈','틀린 계산 고치기','답 만들기','같은 답 찾기','이야기 문제','규칙 찾기'][i]+' 10문제 맞히기',10,p=>p.album.ideas[i]));
+goal('생각하는 힘','brain-all','생각의 천재','8','#92499A','생각하는 문제 8종을 각각 10문제씩 맞히기',80,p=>p.album.ideas.reduce((n,v)=>n+Math.min(v,10),0));
+for(const [id,name,sym,desc,n,key] of [
+ ['retry1','다시 해냈어요','↻','틀린 문제를 다시 풀어 맞히기',1,'retry'],
+ ['retry2','포기하지 않아','♥','한 문제에서 두 번 이상 틀린 뒤 스스로 맞히기',1,'twice'],
+ ['retry10','도전 영웅','10','틀렸다가 다시 맞힌 문제 10개 모으기',10,'retry'],
+ ['hint5','힌트 탐험가','?','힌트를 보고 5문제 맞히기',5,'hints'],
+ ['compare10','풀이 연구원','돋','서로 다른 풀이 시도 10번에서 내 풀이와 비교하기 열기',10,'compare']
+])goal('극복',id,name,sym,'#A9547A',desc,n,p=>p.album[key]);
+for(const n of [30,100])goal('꾸준함','visit'+n,n===30?'성장하는 나무':'백일의 기적',String(n),'#347850','쉬는 날이 있어도 괜찮아요. 모두 '+n+'일 동안 하루 한 문제 이상 끝내기',n,p=>p.album.days.length);
+goal('특별 도전','all-ops','사칙연산 완주','4','#277D7D','직접 풀기나 따라 풀기로 네 가지 연산을 한 번씩 끝내기',4,solvedOps);
+goal('특별 도전','all-finds','숫자 보물왕','◆','#9B5D19','숨은 숫자 배지 10개 모으기',10,p=>p.album.numbers.length);
+goal('특별 도전','make10','열 만들기 요정','10','#B34876','두 수를 더해 10을 다섯 가지 방법으로 만들기. 순서만 바꾸면 같은 방법이에요.',5,p=>p.album.ten.length);
+goal('특별 도전','make100','백 만들기 마법사','100','#755BB2','두 수를 더해 100을 세 가지 방법으로 만들기. 순서만 바꾸면 같은 방법이에요.',3,p=>p.album.hundred.length);
+[10,25,50,75,90].forEach((n,i)=>goal('수집가','collect'+n,['초보 수집가','꼬마 수집가','황금 수집가','다이아 수집가','전설의 수집가'][i],String(n),['#9A603B','#536E85','#C67B0A','#238599','#824BB2'][i],'배지 '+n+'개 모으기',n,badgeCount));
+BADGES.push(...bonus);
+function meter(b,p=P){
+  if(b.progress)return b.progress(p);
+  const id=b.id;
+  const pair=(v,n)=>[Math.min(v,n),n];
+  if(id==='pen-30')return pair(p.penSolves,30);
+  if(id==='idea-eight')return pair(Object.values(p.ideaDone).filter(Boolean).length,8);
+  if(id==='gugu-all'||id==='div-all')return pair(range(8,i=>p.kindsDone[(id==='gugu-all'?'L4-':'L5-')+(i+2)]).filter(Boolean).length,8);
+  if(id==='ten-a-day')return pair(p.log[today()]?.n||0,10);
+  if(id==='lv9')return pair(p.stamps.length,lvNeed(9,p));
+  if(id==='book1'||id==='inf')return pair(p.stamps.length,10);
+  if(id==='hund'||id==='book-pat')return pair(p.stamps.length,id==='hund'?101:81);
+  const m=id.match(/^(days|solve|perfect|grad|tier|stamp|inf)(\d+)$/);
+  if(!m)return null;
+  const n=Number(m[2]);
+  if(m[1]==='tier')return pair(p.stamps.length,PACES[p.pace][n]);
+  return pair(({days:()=>dayStreak(p),solve:()=>p.solvedTotal,perfect:()=>p.perfectTotal,grad:()=>p.gradTotal,stamp:()=>p.stamps.length,inf:()=>p.book.inf.length})[m[1]](),n);
+}
+
 function dayStreak(P) {
   let n = 0; const d = new Date();
   for (;;) { const k = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; if (!(P.log[k] && P.log[k].n)) break; n++; d.setDate(d.getDate() - 1); }
@@ -953,12 +1080,13 @@ function dayStreak(P) {
 const notebookBadges=BADGES.filter(b=>['pen-first','pen-30','paper-first','free-correct','idea-eight'].includes(b.id));
 function checkBadges(list=BADGES) {
   const got = [];
-  list.forEach(b => { if (P.badges[b.id]) return; let ok = false; try { ok = !!b.test(P); } catch (e) {} if (ok) { P.badges[b.id] = today(); got.push(b); } });
+  list.forEach(b => { if (P.badges[b.id]) return; let ok = false; try { ok = !!b.test(P); } catch (e) {} if (ok) { P.badges[b.id] = today(); P.album.unread.push(b.id); got.push(b); } });
   return got;
 }
 function medal(b, size = 56) {
-  const on = !!P.badges[b.id], c = on ? b.color : '#CFC8B4', fs = b.sym.length > 2 ? 12 : b.sym.length > 1 ? 15 : 19;
-  return `<svg width="${size}" height="${size * 58 / 52}" viewBox="0 0 52 58" aria-hidden="true"><path d="M16 40 l-6 16 9-4 5 6 4-14z M36 40 l6 16-9-4-5 6-4-14z" fill="${c}" opacity=".7"/><circle cx="26" cy="24" r="21" fill="${c}"/><circle cx="26" cy="24" r="16" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/><text x="26" y="${24 + fs * .36}" text-anchor="middle" font-size="${fs}" font-weight="900" fill="#fff">${esc(b.sym)}</text></svg>`;
+  const symbol=b.answer ? (P.badges[b.id] ? (P.album.examples[b.id.slice(5)]||b.sym) : "?") : b.sym;
+  const on = !!P.badges[b.id], c = on ? b.color : '#CFC8B4', fs = symbol.length > 2 ? 12 : symbol.length > 1 ? 15 : 19;
+  return `<svg width="${size}" height="${size * 58 / 52}" viewBox="0 0 52 58" aria-hidden="true"><path d="M16 40 l-6 16 9-4 5 6 4-14z M36 40 l6 16-9-4-5 6-4-14z" fill="${c}" opacity=".7"/><circle cx="26" cy="24" r="21" fill="${c}"/><circle cx="26" cy="24" r="16" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/><text x="26" y="${24 + fs * .36}" text-anchor="middle" font-size="${fs}" font-weight="900" fill="#fff">${esc(symbol)}</text></svg>`;
 }
 
 /* ========== 계산 기록 ========== */
@@ -1116,7 +1244,12 @@ function keyEquals(fromHist) {
   }
   C.res = r.err ? { err: r.err, text: '?' } : Object.assign(r, { text: C.op === '/' && r.r ? `${r.v} … ${r.r}` : String(r.v) });
   if (r.err) toast(r.err);
-  else if (!fromHist) addHist(a, C.op, b, C.res.text, chainOf());
+  else if (!fromHist) {
+    if(!r.r)discover(P.album,a,C.op,b,r.v);
+    const found=checkBadges();
+    addHist(a,C.op,b,C.res.text,chainOf());
+    awardBurst(found);
+  }
   else if (C.op === '-' && r.v < 0) toast('작은 수에서 큰 수를 빼면 0보다 작은 수가 돼요. 중학교에서 배워요!', 3800);
 }
 
@@ -1529,10 +1662,11 @@ function gradePractice(d){
     d.steps=lv>0 && lv<=unlocked()?explain(a,d.op,b).steps:null;d.step=-1;
     notebook.submitted=a+' '+OPS[d.op]+' '+b+' = '+v+(div?' 나머지 '+r:'')+(correct?' (정답)':' (다시 보기)');
     notebook.message=notebook.submitted;notebook.clean=false;
-    if(correct && !P.practiceCorrect){
+    if(correct){
       P.practiceCorrect=true;
-      const earned=checkBadges(notebookBadges);
-      saveP();
+      if(!P.album.freeOps.includes(d.op))P.album.freeOps.push(d.op);
+      if(!r || !div)discover(P.album,a,d.op,b,v);
+      const earned=collectNow();
       if(earned.length)d.info+=' 새 배지 · '+earned.map(b=>b.name).join(', ');
     }
     if(correct)SFX.ok();else SFX.bad();
@@ -1551,8 +1685,7 @@ function savePractice() {
   if (n.ex.blank && !n.counted && n.pages.free.some(stroke=>stroke.length && !n.originalInk?.has(stroke))) {
     n.counted=true;
     P.practicePages++;
-    const badges=checkBadges();
-    saveP();
+    const badges=collectNow();
     if (badges.length) return toast('저장했어요! 새 배지 · '+badges.map(b=>b.name).join(', '));
   }
   toast('수학 공책에 저장했어요.');
@@ -1972,6 +2105,7 @@ function submitNotebook() {
 }
 function compareNote(step) {
   const n = notebook;
+  if(!n.compared){n.compared=true;P.album.compare++;collectNow();}
   n.step = (step + n.ex.steps.length) % n.ex.steps.length;
   render();
   speak(n.ex.steps[n.step].text);
@@ -2054,7 +2188,7 @@ function noteAction(act, data) {
       n.clean=previous.clean;
     }
   }
-  if (act === 'note-hint') { n.message = notebookHint(); speak(n.message, true); }
+  if (act === 'note-hint') { if(n.ex.task)FO.usedHint=true;else n.usedHint=true; n.message = notebookHint(); speak(n.message, true); }
   const top = act === 'note-hint' || act==='note-inspect' ? 0 : app.querySelector('.scroll').scrollTop;
   render();
   app.querySelector('.scroll').scrollTop = top;
@@ -2106,7 +2240,8 @@ function checkAnswer() {
   const tk = FO.ex.tasks[FO.t];
   if (FO.input === tk.ans) { SFX.ok(); FO.lock = true; nextTask(); return; }
   FO.tries++; FO.miss++; SFX.bad();
-  if (FO.tries >= 3) { FO.lock = true; speak(`답은 ${tk.ans}${josa(tk.ans, '이에요')}. 그림을 다시 보고 다음을 눌러요.`); FO.reveal = true; FO.input = tk.ans; render(); return; }
+  if(FO.tries===2 && tk.hint)FO.usedHint=true;
+  if (FO.tries >= 3) { FO.lock = true; speak(`답은 ${tk.ans}${josa(tk.ans, '이에요')}. 그림을 다시 보고 다음을 눌러요.`); FO.revealed=true; FO.reveal = true; FO.input = tk.ans; render(); return; }
   FO.bad = true; FO.input = ''; render(); FO.bad = false;
   speak(FO.tries >= 2 && tk.hint ? '힌트를 보고 다시 해 봐요. ' + tk.hint : '다시 해 봐요!');
 }
@@ -2183,6 +2318,7 @@ function finishSolve(session) {
     while (P.wallet >= STARS_PER_STAMP) { P.wallet -= STARS_PER_STAMP; const fr = drawFriend(); P.stamps.push({ d: today(), e: ex.question || `${ex.a} ${OPS[ex.op]} ${ex.b}`, f: [fr.d, fr.r] }); newFriends.push(fr); newStamp++; }
   }
   recordSolve(ex, session.miss);
+  onSolved(session);
   P.titleMax = Math.max(P.titleMax || 0, tierOf());
   const newBadges = checkBadges();
   saveP();
@@ -2190,7 +2326,7 @@ function finishSolve(session) {
   lastReward = { written: session === notebook, back: session.back, ex, earned, give, why, newStamp, tierUp: tierOf() > tierBefore ? TITLES[tierOf()].name : '', lvUp: unlocked() > lvBefore ? unlocked() : 0, grad: lastGrad, newFriends, newBadges, friend: FRIENDS.filter(met).length > metBefore ? FRIENDS.filter(met).slice(-1)[0].name : '' };
   lastGrad = '';
   if (session.back === 'quiz' && quiz) quiz.done = true;
-  view = 'reward'; render(); SFX.win();
+  view = 'reward'; render(); SFX.win(); awardBurst(newBadges,false);
   speak((give ? `딩동댕! 별 ${give}개를 받았어요.${newStamp ? ' 도장을 받았어요!' : ''}` : '다 풀었어요! ' + why) + (newBadges.length ? ` 새 배지 ${newBadges.map(b => b.name).join(', ')}!` : ''));
 }
 function vReward() {
@@ -2217,43 +2353,107 @@ function vReward() {
       `<button class="btn line" style="flex:1" data-act="${r.back === 'quiz' ? 'quiz-next' : 'tab'}" data-v="calc">${r.back === 'quiz' ? '다음 문제' : '계산기로'}</button>`}
       <button class="btn soft" style="flex:1" data-act="tab" data-v="stamps">도장판 보기</button></div></div>`;
 }
+const gear=[
+ ['bow','딸기 리본','<path d="M60 20Q31 -8 33 29L60 23Q88 39 87 9Q77 6 60 20" fill="#FF7093"/><circle cx="60" cy="20" r="7" fill="#FFF2AB"/>'],
+ ['leaf','잎사귀 모자','<path d="M26 27Q40 2 64 13Q87 2 95 32Q63 23 26 27" fill="#79CB78"/><path d="M60 24Q68 10 57 5" fill="none"/>'],
+ ['sail','선장 모자','<path d="M32 24L25 13Q60 -2 95 13L88 24Z" fill="white"/><path d="M32 23H88Q60 42 32 23" fill="#265284"/><circle cx="60" cy="15" r="5" fill="#FFD150"/>'],
+ ['rose','꽃 장식','<g fill="#FFA4CD">'+range(5,i=>'<circle cx="85" cy="15" r="7" transform="rotate('+72*i+' 85 24)"/>').join('')+'<circle cx="85" cy="24" r="6" fill="#FFE681"/></g>'],
+ ['sun','노을 안경',''],
+ ['wizard','마법 모자','<path d="M33 29L57 3L74 9L65 12L86 29Z" fill="#8A60CC"/><path d="M24 29H95" stroke="#583E84" stroke-width="7"/><path d="M60 11L63 17L70 19L63 21L60 26L57 21L51 19L57 17Z" fill="#FFE062" stroke="none"/>'],
+ ['pilot','비행 안경',''],
+ ['planet','별빛 머리띠','<path d="M22 34Q60 4 98 34" fill="none" stroke="#4A63B8" stroke-width="6"/><circle cx="60" cy="16" r="11" fill="#AB91F5"/><ellipse cx="60" cy="16" rx="21" ry="5" transform="rotate(-18 60 16)" fill="none" stroke="#FFCF47" stroke-width="3"/>'],
+ ['king','황금 왕관','<path d="M34 29L27 8L47 19L60 3L73 19L93 8L86 29Z" fill="#FFCF47"/><circle cx="60" cy="20" r="5" fill="#FF7558"/>'],
+ ['diamond','보석 왕관','<path d="M27 30L20 13L38 19L45 6L60 19L75 6L82 19L100 13L93 30Z" fill="#FFDC72"/><path d="M60 4L72 16L60 31L48 16Z" fill="#54D7E3"/><path d="M60 7L55 16L60 24" stroke="white" fill="none"/>']
+];
+function gearArt(id,x,y){
+  const item=gear.find(g=>g[0]===id);if(!item)return '';
+  const pilot=id==='pilot';
+  const lenses=[60-x,60+x].map(cx=>`<ellipse cx="${cx}" cy="${y}" rx="11" ry="${pilot?11:9}" fill="${pilot?'#ABF1FF':'#FFD29B'}" fill-opacity=".42" stroke="${pilot?'#2A7291':'#D35338'}" stroke-width="3"/><path d="M${cx-6} ${y-3}l4 -3" stroke="#fff" stroke-width="2"/>`).join('');
+  return `<g stroke="#493F54" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${item[2]||'<path d="M'+(60-x+11)+' '+y+'H'+(60+x-11)+'" stroke-width="3"/>'+lenses}</g>`;
+}
+function wardrobe(){
+  const count=badgeCount(P),slots=Math.floor(count/10),p=cur();
+  const choice=(id,name,acc,locked)=>`<button class="closet-item ${P.album.wear===id?'on':''}" data-act="wear" data-id="${id}" aria-pressed="${P.album.wear===id}" ${locked?'disabled':''}>
+   ${avatarSVG(p.animal,58,p.bg,'smile',acc)}<b>${name}</b><small>${locked?locked+'개에 열려요':P.album.wear===id?'착용 중':'선택'}</small></button>`;
+  return `<div class="card"><div class="row"><b>대표 배지 · ${P.album.pins.length} / 3</b><button class="btn line" style="margin-left:auto;height:44px;font-size:15px" data-act="album-open">배지 고르기</button></div>
+  <div class="pin-row">${range(3,i=>{const b=BADGES.find(x=>x.id===P.album.pins[i]);return b?`<button data-act="album-open" class="bdg on">${medal(b,52)}<span>${esc(b.name)}</span></button>`:'<button class="empty-pin" data-act="album-open" aria-label="대표 배지 고르기">＋</button>'}).join('')}</div></div>
+  <div class="card"><b>수집 소품 · ${slots} / 10</b><div class="muted" style="margin:6px 0">${slots===10?'모든 소품을 모았어요!':'배지 '+(10-count%10)+'개를 더 모으면 '+gear[slots][1]+' 소품이 열려요.'}</div>
+  <div class="closet">${choice('','기본',TITLES[tierOf()].acc,0)}${gear.map(([id,name],i)=>choice(id,name,[id],i<slots?0:(i+1)*10)).join('')}</div></div>`;
+}
 function badgeState(b){
   if(P.badges[b.id])return '받았어요';
-  if(b.id==='pen-30')return Math.min(30,P.penSolves)+' / 30';
-  if(b.id==='idea-eight')return range(8,i=>P.ideaDone[i]).filter(Boolean).length+' / 8';
-  return '도전 중';
+  const m=meter(b);
+  return m?m.join(' / '):'도전 중';
+}
+function nearBadges(){
+  const near=BADGES.filter(b=>!P.badges[b.id]).map(b=>({b,m:meter(b)})).filter(({m})=>m&&m[0]>0&&m[0]<m[1]).sort((x,y)=>y.m[0]/y.m[1]-x.m[0]/x.m[1]).slice(0,3);
+  if(!near.length)return '';
+  return `<div class="almost"><b>곧 받을 수 있어요</b>${near.map(({b,m})=>`<button data-act="near" data-key="${b.id}">${esc(b.name)} <span>${m.join(' / ')}</span></button>`).join('')}</div>`;
 }
 function badgeList(){
-  const groups=[...new Set(BADGES.map(b=>b.group))];
+  const groups=[...new Set(BADGES.map(b=>b.group))],count=badgeCount(P);
   return `<div class="card badge-list" id="all-badges" tabindex="-1">
-    <div class="row"><b style="flex:1;font-size:17px">전체 배지</b><b class="muted">${BADGES.filter(b=>P.badges[b.id]).length} / ${BADGES.length}</b></div>
-    <div class="muted" style="font-size:14px;margin:5px 0 8px">배지를 누르면 받는 방법을 볼 수 있어요.</div>
-    ${groups.map(group=>`<div style="font-size:14px;font-weight:800;color:var(--pri);margin:10px 0 4px">${group}</div>
+    <div class="row"><b style="flex:1;font-size:17px">전체 배지</b><b>${count} / ${BADGES.length} · ${Math.floor(count*100/BADGES.length)}%</b></div>
+    <div class="bar8"><i style="width:${count*100/BADGES.length}%"></i></div>
+    <div class="muted" style="font-size:14px;margin:8px 0">배지를 눌러 받는 방법을 봐요. 받은 배지는 세 개까지 내 캐릭터에 달 수 있어요.</div>
+    <button class="btn line" style="width:100%;height:44px;font-size:15px" data-act="dress">내 캐릭터 꾸미기 · 소품 ${Math.floor(count/10)} / 10</button>
+    ${nearBadges()}
+    ${groups.map(group=>`<div style="font-size:14px;font-weight:800;color:var(--pri);margin:16px 0 6px">${group}</div>
     <div class="bgrid">${BADGES.filter(b=>b.group===group).map(b=>`<button class="bdg${P.badges[b.id]?' on':''}" data-act="badge-info" data-id="${b.id}" aria-haspopup="dialog" aria-label="${esc(b.name)} 배지, ${badgeState(b)}">
-      ${medal(b,48)}<span>${esc(b.name)}</span><small>${badgeState(b)}</small></button>`).join('')}</div>`).join('')}
+      ${P.album.unread.includes(b.id)?'<em class="new-tag">NEW</em>':''}${medal(b,48)}<span>${P.album.pins.includes(b.id)?'★ ':''}${esc(b.name)}</span><small>${badgeState(b)}</small></button>`).join('')}</div>`).join('')}
   </div><dialog id="badge-detail" class="badge-detail" aria-labelledby="badge-name"></dialog>`;
 }
 function showBadge(id){
-  const b=BADGES.find(x=>x.id===id), dialog=document.getElementById('badge-detail');
-  if(!b || !dialog)return;
-  const date=P.badges[id];
+  const b=BADGES.find(x=>x.id===id),dialog=document.getElementById('badge-detail');
+  if(!b||!dialog)return;
+  const date=P.badges[id],pin=P.album.pins.includes(id);
+  if(P.album.unread.includes(id)){
+    P.album.unread=P.album.unread.filter(x=>x!==id);saveP();
+    app.querySelector('[data-act="badge-info"][data-id="'+id+'"] .new-tag')?.remove?.();
+    const jump=app.querySelector('[data-act="badge-jump"]');
+    if(jump)jump.textContent='전체 배지 보기 · '+badgeCount(P)+'%'+(P.album.unread.length?' · NEW '+P.album.unread.length:'');
+  }
   dialog.innerHTML=`<div class="center">${medal(b,72)}
     <b id="badge-name" style="font-size:22px">${esc(b.name)}</b>
     <div class="muted">${date?'받은 날 · '+esc(date):badgeState(b)}</div>
-    <div class="say"><b>받는 방법</b><br>${esc(b.desc)}</div>
+    <div class="say"><b>받는 방법</b><br>${esc(b.desc)}${date&&b.answer?'<br>발견한 수 · '+esc(P.album.examples[b.id.slice(5)]||b.answer):''}</div>
+    ${date?(pin||P.album.pins.length<3?`<button class="btn soft" data-act="pin" data-id="${id}">${pin?'대표 배지 빼기':'대표 배지로 선택'}</button>`:'<div class="muted">대표 배지가 세 개예요. 별표가 있는 배지를 하나 빼고 다시 골라요.</div>'):''}
     <button class="btn pri" data-act="badge-close" autofocus>닫기</button></div>`;
-  if(typeof dialog.showModal==='function')dialog.showModal();
-  else toast(esc(b.name)+' · '+esc(b.desc)+(date?' · '+esc(date):''),6000);
+  if(!dialog.open && typeof dialog.showModal==='function')dialog.showModal();
+  else if(!dialog.open)toast(esc(b.name)+' · '+esc(b.desc),6000);
+}
+function pinBadge(id){
+  const pins=P.album.pins;
+  if(!P.badges[id]||!BADGES.some(b=>b.id===id))return;
+  if(pins.includes(id))pins.splice(pins.indexOf(id),1);
+  else if(pins.length<3)pins.push(id);else return;
+  saveP();
+  const label=app.querySelector('[data-act="badge-info"][data-id="'+id+'"] span');
+  if(label)label.textContent=(pins.includes(id)?'★ ':'')+BADGES.find(b=>b.id===id).name;
+  showBadge(id);
+}
+function awardBurst(got,play=true){
+  if(!got.length)return;
+  const count=badgeCount(P),slot=Math.floor(count/10);
+  const unlocked=slot>Math.floor((count-got.length)/10)?' · '+gear[slot-1][1]+' 열림':'';
+  if(play)tone([[659,0,.12],[880,.12,.14],[1318,.24,.3]]);
+  const el=document.getElementById('prize');
+  if(!el)return;
+  el.innerHTML=`<span>${medal(got[0],46)}</span><b>${esc(got[0].name)}${got.length>1?' 외 '+(got.length-1)+'개':''} 배지 획득!${unlocked}</b>`;
+  el.hidden=false;clearTimeout(awardBurst.timer);awardBurst.timer=setTimeout(()=>el.hidden=true,3200);
+}
+function collectNow(){
+  const got=checkBadges();saveP();awardBurst(got);return got;
 }
 function vStamps() {
-  if(checkBadges().length)saveP();
+  const restored=checkBadges();if(restored.length){saveP();awardBurst(restored);}
   const slots = Math.max(30, Math.ceil((P.stamps.length + 1) / 6) * 6);
   const th = PACES[P.pace] || PACES.normal, t = tierOf(), next = th[t + 1];
   return `${header()}<div class="scroll">
     <div class="card"><div class="row"><b style="flex:1;font-size:17px">별 지갑</b><span class="muted" style="font-size:14px">별 ${STARS_PER_STAMP}개 = 도장 1개</span></div>
       <div class="star-row" style="margin-top:8px">${range(STARS_PER_STAMP, i => STAR(30, i < P.wallet ? '#F5B700' : '#E3DDCC')).join('')}</div>
       <div class="muted" style="font-size:13px;margin-top:6px">오늘 받은 별 ${daily().stars}${P.dailyCap ? ' / ' + P.dailyCap : ''} · 문제를 끝까지 풀면 별을 받아요</div></div>
-    <button class="btn line" style="flex:none" data-act="badge-jump">전체 배지 보기</button>
+    <button class="btn line" style="flex:none" data-act="badge-jump">전체 배지 보기 · ${badgeCount(P)}%${P.album.unread.length?" · NEW "+P.album.unread.length:""}</button>
     <div class="card"><div class="row" style="margin-bottom:10px"><b style="flex:1;font-size:17px">${esc(cur().name)}의 도장판</b><span class="pill">${P.stamps.length}개</span></div>
       <div class="sgrid">${range(slots, i => { const s = P.stamps[i]; return s ? `<button class="stamp" style="transform:rotate(${(i * 37) % 21 - 10}deg)" data-act="stamp-info" data-i="${i}" aria-label="${i + 1}번째 도장, ${numName(s.f[0], s.f[1])}, ${esc(s.e)}">${numSVG(s.f[0], 40, s.f[1])}</button>` : '<div class="empty"></div>'; }).join('')}</div>
       <div class="muted" style="font-size:13px;margin-top:10px">${next !== undefined ? `다음 칭호 <b>${TITLES[t + 1].name}</b>까지 도장 ${next - P.stamps.length}개` : '가장 높은 칭호를 받았어요!'}${FRIENDS.some(f => !met(f)) ? ` · 도장 ${FRIENDS.find(f => !met(f)).meet}개가 되면 새 친구를 만나요` : ''}</div></div>
@@ -2324,6 +2524,7 @@ function vMe() {
       <div style="font-size:14px;font-weight:700;color:var(--pri)">${TITLES[t].name} · 도장 ${P.stamps.length}개 · 별 ${P.starsTotal}개</div></div></div>
     <div class="say" style="font-size:15px">${next === undefined ? '최고 칭호 <b>계산 박사</b>야! 정말 대단해!' : `다음 칭호 <b>${TITLES[t + 1].name}</b>까지 도장 ${next - P.stamps.length}개 남았어. 같이 해 보자!`}
       <div class="bar8"><i style="width:${pct}%"></i></div></div>
+    ${wardrobe()}
     <h2>칭호와 소품</h2>
     ${TITLES.map((ti, i) => `<div class="tier${i === t ? ' cur' : ''}${i > t ? ' lockd' : ''}">${avatarSVG(p.animal, 60, p.bg, 'smile', ti.acc, `${ti.name} 소품`)}
       <div style="flex:1"><div style="font-size:17px;font-weight:900">${ti.name}</div><div class="muted" style="font-size:13px">${i ? `도장 ${th[i]}개` : '처음'}${i === t ? ' · 지금 여기!' : i > t ? ' · 아직 잠겨 있어요' : ''}</div></div></div>`).join('')}
@@ -2452,6 +2653,7 @@ app.addEventListener('click', e => {
     'review-writing': () => { view = 'notebook'; compareNote(0); },
     tab: () => go(d.v),
     me: () => go('me'),
+    dress: () => go('me'),
     digit: () => { SFX.tap(); keyDigit(d.k); render(); },
     op: () => { SFX.tap(); keyOp(d.k); render(); },
     equals: () => { keyEquals(); render(); if (C.res && !C.res.err) { SFX.ok(); speak(`${eqTxt()} = ${C.res.text}`); } },
@@ -2478,6 +2680,14 @@ app.addEventListener('click', e => {
     'stamp-info': () => { const s = P.stamps[d.i]; toast(`${Number(d.i) + 1}번째 도장 · ${numName(s.f[0], s.f[1])} · ${s.d} · ${esc(s.e)}`); },
     'badge-jump': () => { const list=document.getElementById('all-badges'); list.focus({preventScroll:true}); list.scrollIntoView({block:'start'}); },
     'badge-info': () => showBadge(d.id),
+    near: () => showBadge(d.key),
+    pin: () => pinBadge(d.id),
+    'album-open': () => {go('stamps');document.getElementById('all-badges').scrollIntoView({block:'start'});},
+    wear: () => {
+      const i=gear.findIndex(item=>item[0]===d.id);
+      if(d.id!=='' && (i<0||badgeCount(P)<(i+1)*10))return;
+      P.album.wear=d.id;saveP();render();
+    },
     'badge-close': () => document.getElementById('badge-detail').close(),
     'hist-open': () => { histOpen = true; render(); },
     'hist-close': () => { histOpen = false; render(); },

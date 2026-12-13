@@ -232,6 +232,9 @@ h2{font-size:17px;margin:4px 0 0}
 .note-scroll .seg button{min-width:0;padding-inline:4px}
 .explain-body{overflow:auto;display:flex;flex-direction:column;gap:12px}
 .explain-body>*{flex:none}
+.star-hint{text-align:center;font-size:14px;color:var(--deep);line-height:1.35;font-weight:700}
+.note-scroll .pen-tools button{white-space:nowrap;padding-inline:1px;font-size:clamp(12px,3.5vw,14px)}
+.pen-tools button[data-act="note-wipe"]{color:var(--red)}
 .explain-actions{display:grid;gap:10px;flex:none;padding-bottom:4px}
 .explain-actions .row button{flex:1;padding:0 4px;white-space:nowrap}
 @media(max-height:460px){.sheet .explain-body{min-height:100px}.explain-actions .btn{height:44px}}
@@ -274,7 +277,7 @@ h2{font-size:17px;margin:4px 0 0}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.13.20.27';
+const VERSION = 'v26.12.13.20.34';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -1128,6 +1131,24 @@ function openExplain(a, op, b, fromQuiz, pre) {
   render(); sheet.anim = false;
   if (!fromQuiz) speak(ex.steps[0].text);
 }
+function starReward(ex,miss=0) {
+  const dy=daily(), cap=P.dailyCap || 0;
+  const key=ex.type==null ? `${ex.a}${ex.op}${ex.b}` : `idea-${ex.type}-${ex.question}-${ex.prompt}`;
+  const earned = miss === 0 ? 3 : miss <= 2 ? 2 : 1;
+  let give = earned, why = '';
+  if (dy.done.includes(key)) { give = 0; why = '이 계산은 오늘 벌써 별을 받았어요. 다른 계산으로 해 볼까요?'; }
+  else if (cap && dy.stars + give > cap) { give = Math.max(0, cap - dy.stars); if (!give) why = '오늘 받을 수 있는 별을 다 받았어요. 내일 또 만나요!'; }
+  return {dy,key,earned,give,why};
+}
+function solveChoices(ex) {
+  const {give,why}=starReward(ex);
+  const icon=give?STAR(18,'#FFD54A'):'<span aria-hidden="true">☆</span>';
+  const hint=give?'끝까지 풀면 별을 최대 '+give+'개 받을 수 있어요.':why;
+  return `<div class="row">
+    <button class="btn pri" data-act="follow" aria-describedby="star-hint">따라 풀기 ${icon}</button>
+    <button class="btn pri" data-act="sheet-write" aria-describedby="star-hint">직접 풀기 ${icon}</button>
+  </div><div class="star-hint" id="star-hint">${hint}</div>`;
+}
 function vSheet() {
   if (sheet.choosing) {
     const {a,op,b}=sheet.ex;
@@ -1135,8 +1156,7 @@ function vSheet() {
       <div class="row"><b style="flex:1">${a} ${OPS[op]} ${b} 어떻게 풀까요?</b>
       <button class="btn line sq" data-act="sheet-close" aria-label="닫기">×</button></div>
       <div class="explain-actions"><button class="btn line" data-act="sheet-first">설명 보기</button>
-      <div class="row"><button class="btn pri" data-act="follow">따라 풀기 ${STAR(18, '#FFD54A')}</button>
-      <button class="btn pri" data-act="sheet-write">직접 풀기</button></div></div></section></div>`;
+      ${solveChoices(sheet.ex)}</div></section></div>`;
   }
   const { ex, i } = sheet, st = ex.steps[i], last = i === ex.steps.length - 1;
   const q = josa(ex.b, '은') + (sheet.fromQuiz ? ' 어떻게 풀까요?' : ` 왜 ${ex.answerText}일까요?`);
@@ -1152,10 +1172,7 @@ function vSheet() {
     </div>
     <div class="explain-actions">
       <button class="btn line" data-act="${last ? 'sheet-first' : 'sheet-next'}">${last ? '처음부터' : '다음 설명'}</button>
-      <div class="row">
-        <button class="btn pri" data-act="follow">따라 풀기 ${STAR(18, '#FFD54A')}</button>
-        <button class="btn pri" data-act="sheet-write">직접 풀기</button>
-      </div>
+      ${solveChoices(ex)}
     </div></section></div>`;
 }
 
@@ -1616,14 +1633,15 @@ function vNotebook() {
     ${ex.vis ? `<div class="task-picture">${drawVis(ex.vis)}</div>` : ''}
     ${ex.blank ? '<button class="btn pri" data-act="note-grade">내 식 채점하기</button>' : ''}
     ${noteCanvas}
-    <div class="seg"><button data-act="note-pen"  aria-pressed="${!n.erasing}" class="${n.erasing ? '' : 'on'}">연필</button>
+    <div class="seg pen-tools"><button data-act="note-pen"  aria-pressed="${!n.erasing}" class="${n.erasing ? '' : 'on'}">연필</button>
     <button data-act="note-erase" aria-pressed="${n.erasing}" class="${n.erasing ? 'on' : ''}">지우개</button>
-    <button data-act="note-undo">되돌리기</button></div>
+    <button data-act="note-undo">되돌리기</button>
+    <button data-act="note-wipe">모두 지우기</button></div>
     ${practice ? `${ex.copy && !ex.blank ? '<button class="btn pri" data-act="note-read">답 확인하기</button>' : ''}
       <button class="btn pri" data-act="note-save">수학 공책에 저장</button>
       <button class="btn line" data-act="note-fresh">새 종이</button>` : `
     ${column ? '<button class="btn line" data-act="note-inspect">윗칸 살펴보기</button>' : ''}
-    ${n.miss ? '<button class="btn line" data-act="note-compare">내 풀이와 비교하기</button>' : ''}
+    ${n.miss && n.submitted ? '<button class="btn line" data-act="note-compare">내 풀이와 비교하기</button>' : ''}
     <div class="row"><button class="btn soft" data-act="note-hint">힌트</button>
     <button class="btn pri" style="flex:2" data-act="note-read">답 확인하기</button></div>
     <button class="btn line" data-act="note-type">숫자판으로 답 입력</button>`}
@@ -2008,13 +2026,31 @@ function noteAction(act, data) {
     n.message = '';
   }
   if (act === 'note-pen' || act === 'note-erase') n.erasing = act === 'note-erase';
-  if (act === 'note-undo') {
-    if(n.ex.blank || n.ex.copy){n.message='';n.submitted=undefined;
-      app.querySelector('.note-guide .say')?.remove?.();}
+  if (act === 'note-wipe') {
+    const strokes=n.pages[n.mode], undo=n.undo[n.mode];
+    if (!strokes.length && !n.submitted) return toast('지울 내용이 없어요.');
+    undo.push({strokes:strokes.slice(),message:n.message,submitted:n.submitted,clean:n.clean});
+    if (undo.length>50) undo.shift();
+    n.pages[n.mode]=[];
+    n.erasing=false;
+    n.message='';
+    n.submitted=undefined;
     n.clean=false;
-    const previous = n.undo[n.mode].pop();
-    if (previous) n.pages[n.mode] = previous;
-    else n.pages[n.mode].pop();
+    toast('이 면을 지웠어요. 되돌리기로 다시 꺼낼 수 있어요.',2000);
+  }
+  if (act === 'note-undo') {
+    const previous=n.undo[n.mode].pop();
+    if (!previous) return toast('되돌릴 내용이 없어요.');
+    if (Array.isArray(previous)) {
+      n.pages[n.mode]=previous;
+      n.clean=false;
+      if(n.ex.blank || n.ex.copy){n.message='';n.submitted=undefined;}
+    } else {
+      n.pages[n.mode]=previous.strokes;
+      n.message=previous.message;
+      n.submitted=previous.submitted;
+      n.clean=previous.clean;
+    }
   }
   if (act === 'note-hint') { n.message = notebookHint(); speak(n.message, true); }
   const top = act === 'note-hint' || act==='note-inspect' ? 0 : app.querySelector('.scroll').scrollTop;
@@ -2134,14 +2170,10 @@ function recordSolve(ex, miss) {
 }
 let lastGrad = '';
 function finishSolve(session) {
-  const ex=session.ex, dy=daily(), cap=P.dailyCap || 0;
-  const key=ex.type==null ? `${ex.a}${ex.op}${ex.b}` : `idea-${ex.type}-${ex.question}-${ex.prompt}`;
+  const ex=session.ex;
+  const {dy,key,earned,give,why}=starReward(ex,session.miss);
   if (ex.type!=null) P.ideaDone[ex.type]=true;
   if (session.hasWriting) P.penSolves++;
-  const earned = session.miss === 0 ? 3 : session.miss <= 2 ? 2 : 1;
-  let give = earned, why = '';
-  if (dy.done.includes(key)) { give = 0; why = '이 계산은 오늘 벌써 별을 받았어요. 다른 계산으로 해 볼까요?'; }
-  else if (cap && dy.stars + give > cap) { give = Math.max(0, cap - dy.stars); if (!give) why = '오늘 받을 수 있는 별을 다 받았어요. 내일 또 만나요!'; }
   const tierBefore = tierOf(), lvBefore = unlocked(), metBefore = FRIENDS.filter(met).length;
   let newStamp = 0; const newFriends = [];
   if (give) {

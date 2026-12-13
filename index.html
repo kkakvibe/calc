@@ -302,7 +302,7 @@ h2{font-size:17px;margin:4px 0 0}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.14.00.23';
+const VERSION = 'v26.12.14.00.30';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -1569,7 +1569,7 @@ function journalAction(act,d) {
 }
 // 마지막 등호와 같은 줄에서, 가로로 떨어진 글자만 묶어 읽는다.
 // 인식은 초안만 만든다. 기호와 숫자는 아이가 확인한 뒤 채점한다.
-function readPracticeLine(strokes) {
+function readPracticeLine(strokes,shapes=[]) {
   if (!strokes.length || strokes.length>600) return null;
   const marks=[];
   for(const p of strokes){
@@ -1595,6 +1595,7 @@ function readPracticeLine(strokes) {
       }
       g.r=Math.max(g.r,m.r);g.parts.push(m);
     }
+    shapes.push(groups.map(g=>penShape(g.parts.map(m=>m.p))));
     if(!groups.length || groups.length>max)return '';
     const str=groups.map(g=>readStrokes(g.parts.map(m=>m.p))).join('');
     return /^\d+$/.test(str)?str:'';
@@ -1673,9 +1674,10 @@ function readPracticeLine(strokes) {
 function openPracticeGrade(){
   const n=notebook;
   const prior=n.submitted?.match(/^(\d+) ([+−×÷]) (\d+) = (\d+)(?: 나머지 (\d+))?/);
-  const guess=prior ? {values:[prior[1],prior[3],prior[4],prior[5]||'0'],op:Object.keys(OPS).find(k=>OPS[k]===prior[2])} : readPracticeLine(n.pages[n.mode]);
+  const shapes=[];
+  const guess=prior ? {values:[prior[1],prior[3],prior[4],prior[5]||'0'],op:Object.keys(OPS).find(k=>OPS[k]===prior[2])} : readPracticeLine(n.pages[n.mode],shapes);
   const values=guess?.values || ['','','','0'];
-  n.draft={practice:true,values,op:guess?.op||'+',selected:Math.max(0,values.indexOf('')),replace:true,
+  n.draft={practice:true,values,shapes,initial:values.slice(),op:guess?.op||'+',selected:Math.max(0,values.indexOf('')),replace:true,
     info:guess?(values.includes('')?'물음표가 있는 칸을 채워 주세요.':'읽은 식과 답을 확인해요. 틀린 칸은 눌러서 고쳐요.'):'식을 못 읽었어요. 기호와 숫자를 띄어 쓰거나 아래 칸에 넣어 주세요.'};
   hush();render();
 }
@@ -1683,6 +1685,7 @@ function practiceDialog(d){
   const field=(i,label)=>`<button class="${d.selected===i?'on':''}" data-act="note-field" data-i="${i}"><small>${label}</small><br>${d.values[i]||'?'}</button>`;
   return `<div class="dim"><section class="sheet note-dialog" role="dialog" aria-modal="true" aria-label="연습장 채점">
     <b role="status">${esc(d.info)}</b>
+    ${memoryOption(d)}
     ${d.op==='/' && !d.steps?'<small>나머지는 아래 칸에 넣어요. 딱 나누어지면 0이에요.</small>':''}
     ${d.steps?'<button class="btn soft" data-act="note-why">'+(d.step<0?'풀이 보기':d.step===d.steps.length-1?'처음부터':'다음 설명')+'</button>':''}
     ${d.steps && d.step>=0?'<div class="say">'+d.steps[d.step].text+'</div>'+drawVis(d.steps[d.step].vis):''}
@@ -1713,6 +1716,7 @@ function gradePractice(d){
     notebook.submitted=a+' '+OPS[d.op]+' '+b+' = '+v+(div?' 나머지 '+r:'')+(correct?' (정답)':' (다시 보기)');
     notebook.message=notebook.submitted;notebook.clean=false;
     if(correct){
+      learnCorrection(d);
       P.practiceCorrect=true;
       if(!P.album.freeOps.includes(d.op))P.album.freeOps.push(d.op);
       if(!r || !div)discover(P.album,a,d.op,b,v);
@@ -2062,7 +2066,90 @@ function openDoubleCurve(points){
   }
   return upper-waist>.36 && lower>.67 && lower-path.at(-1)[0]>.32;
 }
+// 획을 이동 거리 기준으로 다시 나눠 펜 속도와 글자 크기의 영향을 줄인다.
+function penShape(parts){
+  const all=parts.flat();
+  if(!all.length || all.length>12000 || parts.length>4)return null;
+  const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+  const l=Math.min(...xs),t=Math.min(...ys),w=Math.max(...xs)-l,h=Math.max(...ys)-t;
+  if(h<8 || w>h*1.65)return null;
+  const shape=[];
+  for(const p of parts){
+    const dist=[0];
+    for(let j=1;j<p.length;j++)dist.push(dist[j-1]+Math.hypot(p[j][0]-p[j-1][0],p[j][1]-p[j-1][1]));
+    if(!dist.at(-1))return null;
+    let j=1;
+    for(let i=0;i<24;i++){
+      const target=dist.at(-1)*i/23;
+      while(j<p.length-1 && dist[j]<target)j++;
+      const f=(target-dist[j-1])/(dist[j]-dist[j-1]||1);
+      for(let k=0;k<2;k++){
+        const v=p[j-1][k]+f*(p[j][k]-p[j-1][k]);
+        shape.push(Math.round(100*(v-(k?t:l+w/2))/h));
+      }
+    }
+  }
+  return shape;
+}
+// 이동 순서를 유지하며 대응점이 앞뒤로 세 자리까지 달라지는 것을 허용한다.
+function penDistance(a,b){
+  if(!a || !b || a.length!==b.length)return Infinity;
+  let sum=0;
+  for(let start=0;start<a.length;start+=48){
+    let last=new Float64Array(25).fill(Infinity),next=last.slice();
+    last[0]=0;
+    for(let i=1;i<=24;i++){
+      next.fill(Infinity);
+      const x=start+2*(i-1);
+      for(let j=Math.max(1,i-3);j<=Math.min(24,i+3);j++){
+        const y=start+2*(j-1);
+        next[j]=(a[x]-b[y])**2+(a[x+1]-b[y+1])**2+
+          Math.min(last[j-1],last[j]+18,next[j-1]+18);
+      }
+      [last,next]=[next,last];
+    }
+    sum+=last[24];
+  }
+  return Math.sqrt(sum*2/a.length);
+}
+const penExamples=digitShapes.flatMap((group,d)=>group.concat([
+ ['30 11 03 06 18 39 58 66 63 51 30'],['00 39','20 09'],
+ ['10 20 31 32 34 25 06 46','10 21 32 34 26 08 58','01 10 21 32 34 25 06 46'],
+ ['01 50 14 34 45 46 19','00 60 24 44 55 56 19','02 20 40 51 52 44 24 44 55 57 39 18'],
+ [],[],['40 26 18 19 39 48 47 36 16','40 24 16 18 29 49 58 57 46 16','50 14 06 08 19 39 57 56 45 15 06'],
+ ['01 50 29','00 50 09'],[],['52 41 20 01 03 14 34 52 50 57 49']
+][d]).map(s=>({d:String(d),p:penShape([s.split(' ').map(v=>[Number(v[0])*10,Number(v[1])*10])])})));
+// 두 획으로 쓰는 5는 윗줄을 먼저 긋거나 나중에 긋는 경우가 모두 있다.
+for(const top of [[[0,20],[50,0]],[[0,0],[50,0]]]){
+  const body=[[18,15],[10,55],[29,42],[48,41],[49,55],[42,75],[28,90],[5,88]];
+  for(const bar of [top,top.slice().reverse()]){
+    for(const parts of [[bar,body],[body,bar]])penExamples.push({d:'5',p:penShape(parts)});
+  }
+}
+function penMemory(){
+  if(typeof store==='undefined' || typeof R==='undefined' || !R?.current)return [];
+  const list=store.get('pen.'+R.current,[]);
+  return Array.isArray(list)?list.filter(e=>e && /^\d$/.test(e.d) && Array.isArray(e.p) && e.p.length<=192 && e.p.every(Number.isFinite)).slice(0,60):[];
+}
+function pathVote(shape,examples,limit,margin){
+  let best=Infinity,second=Infinity,digit='';
+  for(const e of examples){
+    const score=penDistance(shape,e.p);
+    if(score<best){
+      if(e.d!==digit)second=best;
+      best=score;digit=e.d;
+    }else if(e.d!==digit)second=Math.min(second,score);
+  }
+  return best<limit && second-best>margin ? digit : '';
+}
 function readStrokes(parts){
+  const shape=penShape(parts);
+  if(shape){
+    const known=pathVote(shape,penMemory(),7,1.5);
+    if(known)return known;
+    const vote=pathVote(shape,penExamples,10,2);
+    if(vote)return vote;
+  }
   if(parts.length===1 && openDoubleCurve(parts[0]))return '3';
   return readDigit(parts.flat());
 }
@@ -2118,7 +2205,7 @@ function readDigit(points) {
 }
 // 답 칸의 경계에서 한 획을 자르면 옆 칸에 가짜 숫자가 생긴다.
 // 원래 필기는 그대로 두고, 읽을 때만 획의 중심을 기준으로 분류한다.
-function readAnswers(n) {
+function readAnswers(n,shapes=[]) {
   const boxes = answerBoxes(n.ex);
   const buckets = boxes.map(()=>[]), counts=boxes.map(()=>0);
   const unclear = new Set();
@@ -2138,6 +2225,10 @@ function readAnswers(n) {
     }
     counts[i]+=stroke.length; buckets[i].push(stroke);
   }
+  const row=buckets.map(parts=>parts.length?penShape(parts):null);
+  const split=n.ex.type===4?2:n.ex.op==='/'?row.length-1:row.length;
+  shapes.push(row.slice(0,split).filter((p,i)=>buckets[i].length));
+  if(split<row.length)shapes.push(row.slice(split).filter((p,i)=>buckets[i+split].length));
   const digits=buckets.map((ink,i)=>unclear.has(i)?'?':readStrokes(ink));
   if (n.ex.type===4) return [digits.slice(0,2),digits.slice(2)].map(pair=>pair.includes('?')?'':pair.join(''));
   const remainder = n.ex.op === '/' ? digits.pop() : null;
@@ -2148,8 +2239,9 @@ function readAnswers(n) {
 function enterAnswer(read) {
   const n = notebook;
   hush();
-  const values = read ? readAnswers(n) : ['', fieldNames(n.ex).length===2 ? '' : null];
-  n.draft = { values, selected: values[0] && values[1] === '' ? 1 : 0, replace: true };
+  const shapes=[];
+  const values = read ? readAnswers(n,shapes) : ['', fieldNames(n.ex).length===2 ? '' : null];
+  n.draft = { values, shapes, initial:values.slice(), selected: values[0] && values[1] === '' ? 1 : 0, replace: true };
   render();
 }
 function noteDialog() {
@@ -2163,16 +2255,49 @@ function noteDialog() {
     ${notebook.ex.prompt ? `<div class="muted">${esc(notebook.ex.prompt)}</div>` : ''}
     <b>내 답이 맞게 적혔나요?</b>
     <div class="seg">${fields}</div>
-    <div class="muted">바꿀 칸을 누르고 숫자를 다시 입력해요.</div>
+    ${memoryOption(notebook.draft)||'<div class="muted">바꿀 칸을 누르고 숫자를 다시 입력해요.</div>'}
     <div class="pad">${'1234567890'.split('').map(d => `<button class="key" data-act="note-digit" data-k="${d}">${d}</button>`).join('')}
     <button class="key op" data-act="note-delete" aria-label="한 칸 지우기">←</button><button class="key op" data-act="note-clear">C</button></div>
     <div class="row"><button class="btn line" data-act="note-close">다시 쓰기</button>
     <button class="btn pri" data-act="note-submit" ${values.includes('') ? 'disabled' : ''}>채점하기</button></div>
   </section></div>`;
 }
+function changedInk(d){
+  const list=[];
+  if(!d?.shapes)return list;
+  d.shapes.forEach((row,i)=>{
+    const text=d.values[i],old=d.initial[i];
+    if(!text || text.length!==row.length || old?.length!==row.length)return;
+    row.forEach((p,j)=>{
+      if(p && text[j]!==old[j])list.push({d:text[j],p});
+    });
+  });
+  return list;
+}
+function memoryOption(d){
+  const changes=changedInk(d);
+  if(!changes.length)return '';
+  return `<button class="btn line" data-act="note-remember" aria-pressed="${!!d.remember}">${d.remember?'☑':'☐'} 맞으면 고친 글씨 ${changes.map(e=>e.d).join(', ')} 기억하기</button>`;
+}
+function learnCorrection(d){
+  if(!d.remember)return;
+  const changes=changedInk(d);
+  if(!changes.length)return;
+  let list=penMemory();
+  for(const item of changes){
+    list=list.filter(e=>penDistance(item.p,e.p)>1);
+    if(list.filter(e=>e.d===item.d).length>=6)list.splice(list.map(e=>e.d).lastIndexOf(item.d),1);
+    list.unshift(item);
+  }
+  if(store.set('pen.'+R.current,list.slice(0,60))){
+    d.remember=false;
+    d.initial=d.values.slice();
+  }
+}
 function editAnswer(key) {
   const d = notebook.draft;
   const i = d.selected;
+  d.remember=false;
   if(d.practice){d.steps=null;d.info='식과 답이 맞으면 채점하기를 눌러요.';}
   if (key === 'delete') d.values[i] = d.values[i].slice(0,-1);
   else if (key === 'clear') d.values[i] = '';
@@ -2202,7 +2327,8 @@ function submitNotebook() {
   if(notebook.draft?.practice)return gradePractice(notebook.draft);
   const n = notebook;
   if (!n.draft || n.done || n.draft.values.includes('')) return;
-  const [answer, rest] = n.draft.values;
+  const draft=n.draft;
+  const [answer, rest] = draft.values;
   const ex=n.ex;
   n.submitted=answer+(rest===null?'':(ex.type===4?' + ':' 나머지 ')+rest);
   n.draft=null;
@@ -2211,6 +2337,7 @@ function submitNotebook() {
     const ok=ex.type===4 ? Number(answer)+Number(rest)===Number(ex.answer)
       : ex.task || ex.type!=null ? Number(answer)===Number(ex.answer)
       : !!result && Number(answer)===result.v && (ex.op!=='/' || Number(rest)===result.r);
+    if(ok)learnCorrection(draft);
     n.submitted+=ok?' (정답)':' (다시 보기)';
     n.message=ok?'맞았어요! '+n.submitted:'다시 살펴봐요. '+n.submitted;
     n.clean=false;
@@ -2222,6 +2349,7 @@ function submitNotebook() {
       FO.hasWriting=true;
       savePage(n,answer===ex.answer?'따라 풀기 정답':'따라 풀기 다시 보기');
     }
+    if(answer===ex.answer)learnCorrection(draft);
     FO.input=answer;
     notebook=null;
     view='follow';
@@ -2240,6 +2368,7 @@ function submitNotebook() {
     savePage(n,correct?'정답':'다시 보기');
   }
   if (correct) {
+    learnCorrection(draft);
     n.done=true;
     n.origin=null;
     if (ex.type===4) {
@@ -2277,10 +2406,13 @@ function leaveNote() {
 }
 function noteAction(act, data) {
   const n = notebook;
+  if(act==='note-remember' && n.draft){
+    n.draft.remember=!n.draft.remember;render();return;
+  }
   if(n.draft?.practice){
     const d=n.draft;
     if(act==='note-sign' && Object.prototype.hasOwnProperty.call(OPS,data.k)){
-      d.op=data.k;d.selected=1;d.replace=true;d.steps=null;d.info='둘째 수와 답을 확인해요.';
+      d.remember=false;d.op=data.k;d.selected=1;d.replace=true;d.steps=null;d.info='둘째 수와 답을 확인해요.';
       if(d.op!=='/')d.values[3]='0';
       return render();
     }
@@ -2753,6 +2885,8 @@ function vParent() {
   return `${header()}<div class="scroll"><button class="btn line" style="flex:none" data-act="journal">날짜별 수학 공책 보기</button>${vReport()}<div class="card">
     <div class="set"><div class="row"><div style="flex:1"><b>읽어 주기</b><br><small>풀이와 문제를 소리로 읽어 줘요${canSpeak ? '' : ' (이 기기에서는 쓸 수 없어요)'}</small></div>${tg('t-voice', G.voice, '읽어 주기')}</div></div>
     <div class="set"><div class="row"><div style="flex:1"><b>효과음</b><br><small>버튼, 정답, 도장 소리</small></div>${tg('t-sfx', G.sfx, '효과음')}</div></div>
+    <div class="set"><b>기억한 손글씨 · ${penMemory().length}개</b><small>숫자판에서 잘못 읽은 숫자를 고치고 기억하기를 선택하면 정답일 때 이 기기에만 저장해요.</small>
+    ${penMemory().length?'<button class="btn line" data-act="pen-reset">기억한 글씨 지우기</button>':''}</div>
     ${tlSection()}
     <div class="set"><b>${esc(p.name)}의 칭호 속도</b><small>도장을 몇 개 모으면 칭호가 바뀔지 정해요. 이미 받은 칭호는 내려가지 않아요.</small>
       ${seg('pace', P.pace, PACE_NAMES.map(([k, n]) => [k, `${n}<br><small>${PACES[k].slice(1).join('·')}개</small>`]))}</div>
@@ -2886,10 +3020,11 @@ app.addEventListener('click', e => {
     cap: () => { P.dailyCap = Number(d.v); saveP(); render(); },
     startlv: () => { P.startLv = Number(d.v); saveP(); clearLesson(); render(); },
     'pp-edit': () => { if (d.id !== R.current) { clearLesson(); R.current = d.id; saveR(); P = loadP(d.id); } startEdit(d.id); render(); },
+    'pen-reset': () => { if(view==='parent' && confirm('지금 프로필에서 기억한 손글씨만 지울까요?')){store.del('pen.'+R.current);render();} },
     'pp-del': () => {
       const x = R.profiles.find(p => p.id === d.id);
       if (!confirm(`${x.name}을(를) 지울까요? 별과 도장, 수학 공책도 모두 지워져요.`)) return;
-      R.profiles = R.profiles.filter(p => p.id !== d.id); store.del('p.' + d.id); store.del('notes.'+d.id);
+      R.profiles = R.profiles.filter(p => p.id !== d.id); store.del('p.' + d.id); store.del('notes.'+d.id); store.del('pen.'+d.id);
       if (R.current === d.id) { clearLesson(); R.current = R.profiles[0]?.id || null; P = R.current ? loadP(R.current) : null; }
       saveR(); render();
     },

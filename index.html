@@ -246,6 +246,13 @@ h2{font-size:17px;margin:4px 0 0}
 .task-picture .vis{min-width:min-content}
 .note-guide .big{margin-bottom:5px;overflow-wrap:anywhere}
 .note-scroll:has(.journal-item) .journal-item{flex-shrink:0}
+.cl>.activity-links{flex:none;margin-bottom:10px}
+.calc{overflow:auto}
+@media (orientation:portrait),(max-width:759px){
+  .calc .cl{min-height:300px}
+  .calc .keys{--kh:clamp(46px,calc((var(--H) - 560px) / 5),116px)}
+  @media(max-height:830px){.calc .keys{gap:6px;padding:8px 0}}
+}
 .activity-links button{min-width:0;padding-inline:3px;word-break:keep-all}
 #app.v-ideas .scroll button{flex:none}
 .note-scroll h2{margin:0}
@@ -260,7 +267,7 @@ h2{font-size:17px;margin:4px 0 0}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.13.19.45';
+const VERSION = 'v26.12.13.19.51';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -1033,6 +1040,7 @@ function vCalc() {
   const opKey = (op, sym, need, nm) => L >= need ? k(sym, 'op', 'op', nm).replace(`data-k="${sym}"`, `data-k="${op}"`) : `<button class="key lock" data-act="locked" data-lv="${need}" aria-label="${nm} 잠김">${sym}${LOCK}</button>`;
   return `${header()}
   <div class="calc"><div class="cl">
+  ${activityLinks()}
   <div class="board" aria-label="계산판">
     <div class="lv"><span>${L}단계 · ${LEVELS[L].name}</span><span style="margin-left:auto">${left}</span><button class="histbtn" data-act="hist-open" aria-label="계산 기록">${CLOCK}</button></div>
     <div class="ex">${esc(exTxt)}</div>
@@ -1085,9 +1093,20 @@ function openExplain(a, op, b, fromQuiz, pre) {
     ex = Object.assign({}, ex, { chain: true, steps: [{ text: `${all}${josa(b, '은')} 앞에서부터 차례로 계산해요. ${pre.map(x => `${x.a} ${OPS[op]} ${x.b} = ${x.v}`).join(', ')}. 이제 <b>${a} ${OPS[op]} ${b}</b>${josa(b, '을')} 풀어 봐요.`, vis: [{ k: 'lines', rows }] }].concat(ex.steps) });
   }
   if (!fromQuiz) markHist(a, op, b, 'ex');
-  sheet = { ex, i: 0, fromQuiz, anim: true }; render(); sheet.anim = false; speak(ex.steps[0].text);
+  sheet = { ex, i: 0, fromQuiz, choosing:fromQuiz, anim: true };
+  render(); sheet.anim = false;
+  if (!fromQuiz) speak(ex.steps[0].text);
 }
 function vSheet() {
+  if (sheet.choosing) {
+    const {a,op,b}=sheet.ex;
+    return `<div class="dim" data-act="sheet-bg"><section class="sheet" role="dialog" aria-modal="true" aria-label="풀이">
+      <div class="row"><b style="flex:1">${a} ${OPS[op]} ${b} 어떻게 풀까요?</b>
+      <button class="btn line sq" data-act="sheet-close" aria-label="닫기">×</button></div>
+      <div class="explain-actions"><button class="btn line" data-act="sheet-first">설명 보기</button>
+      <div class="row"><button class="btn pri" data-act="follow">따라 풀기 ${STAR(18, '#FFD54A')}</button>
+      <button class="btn pri" data-act="sheet-write">직접 풀기</button></div></div></section></div>`;
+  }
   const { ex, i } = sheet, st = ex.steps[i], last = i === ex.steps.length - 1;
   const q = josa(ex.b, '은') + (sheet.fromQuiz ? ' 어떻게 풀까요?' : ` 왜 ${ex.answerText}일까요?`);
   return `<div class="dim" data-act="sheet-bg"><section class="sheet${sheet.anim ? ' anim' : ''}" role="dialog" aria-modal="true" aria-label="풀이">
@@ -1164,9 +1183,10 @@ function ideaProblem(type, level = unlocked(), random = Math.random) {
     }
   }
 }
+let ideasBack='quiz';
 function vIdeas() {
   return `${header()}<div class="scroll note-scroll">
-    <button class="btn line" data-act="tab" data-v="quiz">문제 놀이로 돌아가기</button>
+    <button class="btn line" data-act="tab" data-v="${ideasBack}">${ideasBack==="calc"?"계산기로":"문제 놀이로"} 돌아가기</button>
     <h2>생각하는 문제</h2>
     ${ideas.map((name,i)=>`<button class="btn ${i===2 && unlocked()<4 ? 'dis' : 'pri'}" data-act="idea" data-i="${i}" ${i===2 && unlocked()<4 ? 'disabled' : ''}>${name}${i===2 && unlocked()<4 ? ' · 4단계부터' : ''}</button>`).join('')}
     </div>${tabs()}`;
@@ -2013,15 +2033,14 @@ function newQuiz(q) {
   if (ws.length && Math.random() < WEAK_RATE) { const w = ws[Math.floor(Math.random() * ws.length)]; return Object.assign({ mode, lv, weakPick: w.name }, makeOfKind(w)); }
   return Object.assign({ mode, lv }, makeProblem(lv));
 }
+function activityLinks() { return `<div class="seg activity-links"><button data-act="tab" data-v="ideas">생각하는 문제</button><button data-act="practice">자유 연습장</button><button data-act="journal">수학 공책</button></div>`; }
 function vQuiz() {
   const L = unlocked(), ws = weakList();
   if (!quiz || quiz.done || (quiz.mode === 'weak' && quiz.kind && !P.weak[quiz.kind])) quiz = newQuiz(quiz);
   const tab = (m, t) => `<button class="${quiz.mode === m ? 'on' : ''}" data-act="quiz-mode" data-v="${m}">${t}</button>`;
   const board = (title) => `<div class="board" style="margin-top:2px"><div class="ex" style="text-align:center">${title}</div>
       <div class="res" style="text-align:center;font-size:64px">${quiz.a} ${OPS[quiz.op]} ${quiz.b}</div></div>
-    <div class="row"><button class="btn pri" style="flex:1;padding:0 4px" data-act="quiz-write">✎ 직접 풀기</button>
-    <button class="btn pri" style="flex:1;padding:0 4px" data-act="quiz-follow">따라 풀기 ${STAR(18, '#FFD54A')}</button></div>
-    <div class="row"><button class="btn soft" style="flex:1" data-act="quiz-explain">풀이 먼저 보기</button><button class="btn line" style="flex:1" data-act="quiz-new">${quiz.mode === 'weak' ? '다음 약한 문제' : '다른 문제'}</button></div>`;
+    <div class="row"><button class="btn pri" style="flex:1" data-act="quiz-explain">풀이 보기</button><button class="btn line" style="flex:1" data-act="quiz-new">${quiz.mode === 'weak' ? '다음 약한 문제' : '다른 문제'}</button></div>`;
   let body;
   if (quiz.mode === 'weak') {
     const w = P.weak[quiz.kind];
@@ -2042,7 +2061,7 @@ function vQuiz() {
     ${weakList().some(x => x.lv === quiz.lv) ? `<div class="muted" style="font-size:13px;text-align:center">이 단계에서 자꾸 틀리는 종류가 10문제 중 4문제꼴로 더 자주 나와요</div>` : ''}`;
   }
   return `${header()}<div class="scroll">
-    <div class="seg activity-links"><button data-act="tab" data-v="ideas">생각하는 문제</button><button data-act="practice">자유 연습장</button><button data-act="journal">수학 공책</button></div>
+    ${activityLinks()}
     <div class="seg qtabs">${tab('level', '단계별 문제')}${tab('weak', `자꾸 틀리는 문제${ws.length ? ` <span class="badge">${ws.length}</span>` : ''}`)}</div>
     ${body}
   </div>${tabs()}`;
@@ -2178,10 +2197,9 @@ app.addEventListener('click', e => {
     journal: openJournal,
     idea: () => startIdea(Number(d.i)),
     'idea-next': () => startIdea(lastReward.ex.type,lastReward.ex),
-    'quiz-write': () => startNotebook(explain(quiz.a, quiz.op, quiz.b)),
     'sheet-write': () => startNotebook(sheet.ex),
     'review-writing': () => { view = 'notebook'; compareNote(0); },
-    tab: () => go(d.v),
+    tab: () => { if(d.v==='ideas') ideasBack=view; go(d.v); },
     me: () => go('me'),
     digit: () => { SFX.tap(); keyDigit(d.k); render(); },
     op: () => { SFX.tap(); keyOp(d.k); render(); },
@@ -2196,7 +2214,7 @@ app.addEventListener('click', e => {
     'sheet-close': () => { hush(); sheet = null; render(); },
     'sheet-bg': () => { hush(); sheet = null; render(); },
     'sheet-next': () => { sheet.i++; render(); speak(sheet.ex.steps[sheet.i].text); },
-    'sheet-first': () => { sheet.i = 0; render(); speak(sheet.ex.steps[0].text); },
+    'sheet-first': () => { sheet.choosing=false; sheet.i = 0; render(); speak(sheet.ex.steps[0].text); },
     'sheet-say': () => speak(sheet.ex.steps[sheet.i].text, true),
     follow: () => startFollow(sheet.ex),
     fdigit: () => { if (!FO.lock && FO.input.length < 4) FO.input += d.k; SFX.tap(); render(); },
@@ -2216,7 +2234,6 @@ app.addEventListener('click', e => {
     'quiz-mode': () => { quiz = newQuiz({ mode: d.v, lv: quiz?.lv }); render(); },
     'weak-pick': () => { quiz = newQuiz({ mode: 'weak', lv: quiz.lv, kind: d.k }); render(); },
     'quiz-new': () => { quiz = newQuiz(quiz); render(); },
-    'quiz-follow': () => { startFollow(explain(quiz.a, quiz.op, quiz.b)); },
     'quiz-explain': () => { openExplain(quiz.a, quiz.op, quiz.b, true); },
     'quiz-next': () => { quiz.done = true; go('quiz'); },
     who: () => go('who'),
@@ -2448,23 +2465,7 @@ function offApp() {
 // 처음 열 때: 설치 앱은 바로 고정, 인터넷 창은 '시작하기'를 눌러야 전체 화면과 고정이 함께 됨
 // 열 때마다 시작 화면. 브라우저에서 방향 고정이면 '시작하기'를 눌러야 넘어감(이 누름으로 전체 화면·고정),
 // 그 밖에는 점 세 개를 보여 주고 1초 뒤 저절로 넘어감 (누르면 바로)
-// 버전 = GitHub에 올라간 시각. 열 때 index.html의 올라간 시각(Last-Modified)을 읽어 vYY.MM.DD.HH.MM(한국 시각)으로 보여 줌.
-// 인터넷이 없으면 마지막으로 확인한 값, 그것도 없으면 묶을 때 넣은 VERSION
-let shownVer = store.get('ver', VERSION);
-const credit = () => `${shownVer} · 만든이 kkakvibe`;
-function fmtVer(d) {
-  if (isNaN(d)) return '';
-  const p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', year: '2-digit', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(d).forEach(x => { p[x.type] = x.value; });
-  return `v${p.year}.${p.month}.${p.day}.${p.hour === '24' ? '00' : p.hour}.${p.minute}`;
-}
-async function checkVer() {
-  if (!/^https?:$/.test(location.protocol)) return;
-  try {
-    const r = await fetch('index.html', { method: 'HEAD', cache: 'no-store' }); // HEAD는 서비스워커 저장본을 거치지 않음
-    const v = fmtVer(new Date(r.headers.get('last-modified')));
-    if (r.ok && v && v !== shownVer) { shownVer = v; store.set('ver', v); document.querySelectorAll('[data-ver]').forEach(e => { e.textContent = credit(); }); }
-  } catch (e) { /* 인터넷이 없으면 마지막 값 그대로 */ }
-}
+const credit = () => `${VERSION} · 만든이 kkakvibe`;
 function startSplash() {
   const needTap = !isApp() && G.orient !== 'auto' && !document.fullscreenElement && /^https?:$/.test(location.protocol);
   if (isApp() && G.orient !== 'auto') applyOrient(true);
@@ -2503,9 +2504,9 @@ addEventListener('resize', fitScreen);
 if (R.profiles.length > 1) view = 'who';
 render();
 startSplash();
-checkVer();
+
 if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
-  try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+  try { navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).catch(() => {}); } catch (e) {}
 }
 </script>
 </body>

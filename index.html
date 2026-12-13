@@ -249,14 +249,16 @@ h2{font-size:17px;margin:4px 0 0}
 .task-picture .vis{min-width:min-content}
 .note-guide .big{margin-bottom:5px;overflow-wrap:anywhere}
 .note-scroll:has(.journal-item) .journal-item{flex-shrink:0}
-.notebook-badges{grid-template-columns:repeat(5,minmax(0,1fr))}
-.notebook-badges .bdg{min-width:0}
-.notebook-badges svg{max-width:100%;height:auto}
-.notebook-badges .bdg span{word-break:keep-all}
-.notebook-badges .bdg:not(.on){opacity:1}
-.notebook-badges .bdg small{color:var(--muted);font-size:12px}
-.notebook-badges .bdg.on small{color:var(--pri);font-weight:800}
-@media(max-width:370px){.notebook-badges{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.badge-list .bdg{min-width:0;opacity:1}
+.badge-list .bdg span{word-break:keep-all;color:var(--ink)}
+.badge-list .bdg small{color:var(--muted);font-size:12px}
+.badge-list .bdg.on small{color:var(--pri);font-weight:800}
+.badge-list .bgrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.badge-list .bdg svg{max-width:100%;height:auto}
+@media(max-width:390px){.badge-list .bgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.badge-detail{width:min(92%,380px);max-height:85%;overflow:auto;color:var(--ink);background:#fff;border:3px solid var(--pri);border-radius:22px;padding:20px}
+.badge-detail::backdrop{background:rgba(20,50,35,.45)}
+.badge-detail .btn,.badge-detail .say{width:100%}
 .calc{overflow:auto}
 @media (orientation:portrait),(max-width:759px){
   .calc .cl{min-height:246px}
@@ -277,7 +279,7 @@ h2{font-size:17px;margin:4px 0 0}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.13.20.34';
+const VERSION = 'v26.12.13.20.40';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -892,11 +894,11 @@ function migrateBook(p) {
 const kd = k => P => !!P.kindsDone[k];
 const kdAny = (...ks) => P => ks.some(k => P.kindsDone[k]);
 const BADGES = [
-  ['수학 공책','pen-first','첫 손글씨','✎','#3E7A57','손글씨로 한 문제 끝내기',p=>p.penSolves>=1],
-  ['수학 공책','pen-30','손글씨 계산왕','30','#E8833A','손글씨로 30문제 끝내기',p=>p.penSolves>=30],
-  ['수학 공책','paper-first','꼬마 작가','1','#5C7CFA','자유 연습장에 쓰고 저장하기',p=>p.practicePages>=1],
-  ['수학 공책','free-correct','내 식 첫 정답','=','#2F9387','자유 연습장에서 내 식을 채점해 처음 맞히기',p=>p.practiceCorrect],
-  ['수학 공책','idea-eight','생각 박사','8','#8E6CCF','생각하는 문제 여덟 종류 풀기',p=>range(8,i=>p.ideaDone[i]).every(Boolean)],
+  ['첫걸음','pen-first','첫 손글씨','✎','#3E7A57','손글씨로 한 문제 끝내기',p=>p.penSolves>=1],
+  ['첫걸음','pen-30','손글씨 계산왕','30','#E8833A','손글씨로 30문제 끝내기',p=>p.penSolves>=30],
+  ['첫걸음','paper-first','꼬마 작가','1','#5C7CFA','자유 연습장에 쓰고 저장하기',p=>p.practicePages>=1],
+  ['첫걸음','free-correct','내 식 첫 정답','=','#2F9387','자유 연습장에서 내 식을 채점해 처음 맞히기',p=>p.practiceCorrect],
+  ['첫걸음','idea-eight','생각 박사','8','#8E6CCF','생각하는 문제 여덟 종류 풀기',p=>range(8,i=>p.ideaDone[i]).every(Boolean)],
   ['첫걸음', 'first', '첫 문제 풀기', '1', '#3E7A57', '문제를 끝까지 풀기', P => P.solvedTotal >= 1],
   ['첫걸음', 'stamp1', '첫 도장', '★', '#F5B700', '도장 1개 받기', P => P.stamps.length >= 1],
   ['첫걸음', 'perfect', '스스로 정답', '○', '#E8615A', '한 번도 안 틀리고 끝까지 풀기', P => P.perfectTotal >= 1],
@@ -948,7 +950,7 @@ function dayStreak(P) {
   for (;;) { const k = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; if (!(P.log[k] && P.log[k].n)) break; n++; d.setDate(d.getDate() - 1); }
   return n;
 }
-const notebookBadges=BADGES.filter(b=>b.group==='수학 공책');
+const notebookBadges=BADGES.filter(b=>['pen-first','pen-30','paper-first','free-correct','idea-eight'].includes(b.id));
 function checkBadges(list=BADGES) {
   const got = [];
   list.forEach(b => { if (P.badges[b.id]) return; let ok = false; try { ok = !!b.test(P); } catch (e) {} if (ok) { P.badges[b.id] = today(); got.push(b); } });
@@ -2215,15 +2217,33 @@ function vReward() {
       `<button class="btn line" style="flex:1" data-act="${r.back === 'quiz' ? 'quiz-next' : 'tab'}" data-v="calc">${r.back === 'quiz' ? '다음 문제' : '계산기로'}</button>`}
       <button class="btn soft" style="flex:1" data-act="tab" data-v="stamps">도장판 보기</button></div></div>`;
 }
-function notebookBadgeCard(){
-  const got=notebookBadges.filter(b=>P.badges[b.id]).length;
-  const progress={'pen-30':Math.min(30,P.penSolves)+' / 30','idea-eight':range(8,i=>P.ideaDone[i]).filter(Boolean).length+' / 8'};
-  return `<div class="card"><div class="row"><b style="flex:1;font-size:17px">수학 공책 배지</b><b class="muted">${got} / ${notebookBadges.length}</b></div>
-  <div class="muted" style="font-size:12px;margin:4px 0">배지를 누르면 받는 방법을 볼 수 있어요.</div>
-  <div class="bgrid notebook-badges">${notebookBadges.map(b=>{
-    const on=!!P.badges[b.id], state=on?'받았어요':progress[b.id] || '도전 중';
-    return `<button class="bdg${on?' on':''}" data-act="badge-info" data-id="${b.id}" aria-label="${esc(b.name)} 배지, ${state}">${medal(b,48)}<span>${esc(b.name)}</span><small>${state}</small></button>`;
-  }).join('')}</div></div>`;
+function badgeState(b){
+  if(P.badges[b.id])return '받았어요';
+  if(b.id==='pen-30')return Math.min(30,P.penSolves)+' / 30';
+  if(b.id==='idea-eight')return range(8,i=>P.ideaDone[i]).filter(Boolean).length+' / 8';
+  return '도전 중';
+}
+function badgeList(){
+  const groups=[...new Set(BADGES.map(b=>b.group))];
+  return `<div class="card badge-list" id="all-badges" tabindex="-1">
+    <div class="row"><b style="flex:1;font-size:17px">전체 배지</b><b class="muted">${BADGES.filter(b=>P.badges[b.id]).length} / ${BADGES.length}</b></div>
+    <div class="muted" style="font-size:14px;margin:5px 0 8px">배지를 누르면 받는 방법을 볼 수 있어요.</div>
+    ${groups.map(group=>`<div style="font-size:14px;font-weight:800;color:var(--pri);margin:10px 0 4px">${group}</div>
+    <div class="bgrid">${BADGES.filter(b=>b.group===group).map(b=>`<button class="bdg${P.badges[b.id]?' on':''}" data-act="badge-info" data-id="${b.id}" aria-haspopup="dialog" aria-label="${esc(b.name)} 배지, ${badgeState(b)}">
+      ${medal(b,48)}<span>${esc(b.name)}</span><small>${badgeState(b)}</small></button>`).join('')}</div>`).join('')}
+  </div><dialog id="badge-detail" class="badge-detail" aria-labelledby="badge-name"></dialog>`;
+}
+function showBadge(id){
+  const b=BADGES.find(x=>x.id===id), dialog=document.getElementById('badge-detail');
+  if(!b || !dialog)return;
+  const date=P.badges[id];
+  dialog.innerHTML=`<div class="center">${medal(b,72)}
+    <b id="badge-name" style="font-size:22px">${esc(b.name)}</b>
+    <div class="muted">${date?'받은 날 · '+esc(date):badgeState(b)}</div>
+    <div class="say"><b>받는 방법</b><br>${esc(b.desc)}</div>
+    <button class="btn pri" data-act="badge-close" autofocus>닫기</button></div>`;
+  if(typeof dialog.showModal==='function')dialog.showModal();
+  else toast(esc(b.name)+' · '+esc(b.desc)+(date?' · '+esc(date):''),6000);
 }
 function vStamps() {
   if(checkBadges().length)saveP();
@@ -2233,7 +2253,7 @@ function vStamps() {
     <div class="card"><div class="row"><b style="flex:1;font-size:17px">별 지갑</b><span class="muted" style="font-size:14px">별 ${STARS_PER_STAMP}개 = 도장 1개</span></div>
       <div class="star-row" style="margin-top:8px">${range(STARS_PER_STAMP, i => STAR(30, i < P.wallet ? '#F5B700' : '#E3DDCC')).join('')}</div>
       <div class="muted" style="font-size:13px;margin-top:6px">오늘 받은 별 ${daily().stars}${P.dailyCap ? ' / ' + P.dailyCap : ''} · 문제를 끝까지 풀면 별을 받아요</div></div>
-    ${notebookBadgeCard()}
+    <button class="btn line" style="flex:none" data-act="badge-jump">전체 배지 보기</button>
     <div class="card"><div class="row" style="margin-bottom:10px"><b style="flex:1;font-size:17px">${esc(cur().name)}의 도장판</b><span class="pill">${P.stamps.length}개</span></div>
       <div class="sgrid">${range(slots, i => { const s = P.stamps[i]; return s ? `<button class="stamp" style="transform:rotate(${(i * 37) % 21 - 10}deg)" data-act="stamp-info" data-i="${i}" aria-label="${i + 1}번째 도장, ${numName(s.f[0], s.f[1])}, ${esc(s.e)}">${numSVG(s.f[0], 40, s.f[1])}</button>` : '<div class="empty"></div>'; }).join('')}</div>
       <div class="muted" style="font-size:13px;margin-top:10px">${next !== undefined ? `다음 칭호 <b>${TITLES[t + 1].name}</b>까지 도장 ${next - P.stamps.length}개` : '가장 높은 칭호를 받았어요!'}${FRIENDS.some(f => !met(f)) ? ` · 도장 ${FRIENDS.find(f => !met(f)).meet}개가 되면 새 친구를 만나요` : ''}</div></div>
@@ -2241,9 +2261,7 @@ function vStamps() {
       <div class="book">${(P.book.round ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 0]).map(n => { const v = P.book.round * 10 + n; return P.book.got.includes(n) ? `<div>${numSVG(n, 44, P.book.round, numName(n, P.book.round))}${v} ${numRead(n, P.book.round)}</div>` : `<div><span class="no" aria-label="아직 못 만난 숫자 ${v}">?</span>${v}</div>`; }).join('')}</div>
       ${P.book.inf.length ? `<div class="row" style="margin-top:10px;gap:4px;flex-wrap:wrap"><b style="font-size:14px;margin-right:4px">무한 친구 ${P.book.inf.length}명</b>${P.book.inf.slice(-8).map(r => numSVG('inf', 40, r, numName('inf', r))).join('')}</div>` : ''}
       <div class="muted" style="font-size:12px;margin-top:8px">도장을 받을 때마다 아직 못 만난 숫자 친구가 찍혀요. 10명을 다 모으면 무한 친구도 와요</div></div>
-    <div class="card"><div class="row"><b style="flex:1;font-size:17px">전체 배지</b><b class="muted">${BADGES.filter(b => P.badges[b.id]).length} / ${BADGES.length}</b></div>
-      <div class="muted" style="font-size:12px;margin:2px 0 6px">위의 수학 공책 배지도 전체 개수에 포함돼요.</div>
-      ${[...new Set(BADGES.filter(b=>b.group!=='수학 공책').map(b => b.group))].map(g => `<div style="font-size:13px;font-weight:800;color:var(--pri);margin:8px 0 4px">${g}</div><div class="bgrid">${BADGES.filter(b => b.group === g).map(b => `<button class="bdg${P.badges[b.id] ? ' on' : ''}" data-act="badge-info" data-id="${b.id}" aria-label="${esc(b.name)} 배지${P.badges[b.id] ? '' : ', 아직 못 얻음'}">${medal(b)}<span>${esc(b.name)}</span></button>`).join('')}</div>`).join('')}</div>
+    ${badgeList()}
   </div>${tabs()}`;
 }
 
@@ -2458,7 +2476,9 @@ app.addEventListener('click', e => {
     fsay: () => speak(FO.ex.tasks[FO.t].prompt + ' ' + (FO.ex.tasks[FO.t].eq || ''), true),
     fquit: () => { const b = FO.back; FO = null; go(b); },
     'stamp-info': () => { const s = P.stamps[d.i]; toast(`${Number(d.i) + 1}번째 도장 · ${numName(s.f[0], s.f[1])} · ${s.d} · ${esc(s.e)}`); },
-    'badge-info': () => { const b = BADGES.find(x => x.id === d.id); toast(P.badges[b.id] ? `<b>${esc(b.name)}</b> · ${b.desc} (${P.badges[b.id]})` : `<b>${esc(b.name)}</b> 얻는 방법: ${b.desc}`, 3400); },
+    'badge-jump': () => { const list=document.getElementById('all-badges'); list.focus({preventScroll:true}); list.scrollIntoView({block:'start'}); },
+    'badge-info': () => showBadge(d.id),
+    'badge-close': () => document.getElementById('badge-detail').close(),
     'hist-open': () => { histOpen = true; render(); },
     'hist-close': () => { histOpen = false; render(); },
     'hist-clear': () => { if (!confirm('계산 기록을 모두 지울까요?')) return; P.hist = []; saveP(); render(); },

@@ -267,7 +267,7 @@ h2{font-size:17px;margin:4px 0 0}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.13.19.51';
+const VERSION = 'v26.12.13.20.16';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -626,6 +626,15 @@ function kindOf(a, op, b) {
 }
 // 같은 종류의 새 문제 (그 단계 문제를 만들어 보며 종류가 같은 것을 고름)
 function makeOfKind(kind, rnd = Math.random, avoid = '') {
+  // 계산기에서 만난 0단과 1단도 같은 종류로 복습한다.
+  if (/^L4-[01]$/.test(kind.key) || kind.key==='L5-1') {
+    const n=Number(kind.key.slice(3)), mul=kind.lv===4;
+    let k=2+Math.floor(rnd()*8);
+    const make=()=>mul?{a:n,op:'*',b:k}:{a:n*k,op:'/',b:n};
+    const q=make();
+    if(q.a+q.op+q.b===avoid)k=k===9?2:k+1;
+    return make();
+  }
   let any = null;
   for (let i = 0; i < 400; i++) {
     const q = makeProblem(kind.lv, rnd), kd = kindOf(q.a, q.op, q.b);
@@ -1015,15 +1024,16 @@ const chainOf = () => (C.pre && C.pre.length ? C.pre : null);
 const chainTxt = () => [C.pre[0].a, ...C.pre.map(x => x.b), C.b].join(` ${OPS[C.op]} `).trim();
 const eqTxt = () => (chainOf() ? chainTxt() : `${C.a} ${OPS[C.op]} ${C.b}`);
 function nextPre(op) {
-  const st = { a: Number(C.a), op: C.op, b: Number(C.b), v: C.res.v };
+  const st = { ...calcState(), op:C.op, v:C.res.v };
   return op === C.op ? (C.pre || []).concat(st) : [];
 }
 function calcState() {
-  const a = C.a === '' ? null : Number(C.a), b = C.b === '' ? null : Number(C.b);
+  const parse = x => x==='' ? null : Number.isSafeInteger(Number(x)) ? Number(x) : x;
+  const a=parse(C.a), b=parse(C.b);
   return { a, b };
 }
 // 계산판 숫자에 쉼표 (1,000,000). 풀이 세로셈은 자릿값이 보이게 쉼표 없이 둠
-const comma = t => String(t).replace(/\d+/g, m => Number(m).toLocaleString('en-US'));
+const comma = t => String(t).replace(/\d+/g, m => m.replace(/\B(?=(\d{3})+(?!\d))/g, ','));
 function vCalc() {
   const L = unlocked(), nextL = LEVELS[L + 1];
   const left = nextL ? `도장 ${lvNeed(L + 1) - P.stamps.length}개 더!` : '모든 단계 열림';
@@ -1032,7 +1042,7 @@ function vCalc() {
   const cls = resTxt.length > 9 ? 'xs' : resTxt.length > 5 ? 's' : '';
   let help = '';
   if (C.res && !C.res.err) {
-    const { a, b } = calcState(), lv = levelOf(a, C.op, b);
+    const { a, b } = calcState(), lv = levelOf(Number(a), C.op, Number(b));
     if (lv > 0 && lv <= L) help = `<button class="btn soft" style="flex:1" data-act="explain">왜 ${esc(comma(C.res.text).replace('…', '나머지'))}일까? 풀이 보기</button>`;
     else help = `<button class="btn dis" style="flex:1" data-act="why-not" data-lv="${lv}">${lv > 0 ? `풀이는 ${lv}단계에서 열려요` : lv === -3 ? '0보다 작은 수는 아직 안 배워요' : lv === -1 ? '작은 수에서 큰 수는 아직 못 빼요' : lv === -2 ? '0으로는 나눌 수 없어요' : '수가 커서 답만 알려 줄게요'}</button>`;
   } else help = `<button class="btn dis" style="flex:1" data-act="hint-eq">계산하고 = 을 눌러 보세요</button>`;
@@ -1077,7 +1087,15 @@ function keyOp(op) {
 }
 function keyEquals(fromHist) {
   if (!C.op || C.b === '') { toast('두 수와 계산 기호를 넣어 주세요'); return; }
-  const { a, b } = calcState(), r = compute(a, C.op, b);
+  const { a, b } = calcState();
+  let r=compute(Number(a),C.op,Number(b));
+  // 긴 이어 계산에서는 정수로 계산하고 기록에는 문자열로 보관한다.
+  if(!r.err && (![a,b,r.v].every(Number.isSafeInteger))) {
+    const x=BigInt(a), y=BigInt(b);
+    const value=C.op==='+'?x+y:C.op==='-'?x-y:C.op==='*'?x*y:x/y;
+    r={v:Number.isSafeInteger(Number(value))?Number(value):String(value)};
+    if(C.op==='/')r.r=Number(x%y);
+  }
   C.res = r.err ? { err: r.err, text: '?' } : Object.assign(r, { text: C.op === '/' && r.r ? `${r.v} … ${r.r}` : String(r.v) });
   if (r.err) toast(r.err);
   else if (!fromHist) addHist(a, C.op, b, C.res.text, chainOf());
@@ -1296,13 +1314,14 @@ function compactInk(strokes) {
     return out;
   });
 }
+function hasWork(n) { return hasInk(n) || Boolean(n.submitted && (n.ex.blank || n.ex.copy)); }
 function savePage(n, status) {
-  if (!hasInk(n)) return false;
+  if (!hasWork(n)) return false;
   const {a,op,b,type,question,prompt,task,answer,level}=n.ex;
   const page={time:Date.now(), status, mode:n.mode, plain:n.plain, submitted:n.submitted,
     ex:{a,op,b,type,question,prompt,task,answer,level,blank:n.ex.blank,source:n.ex.source},
     free:compactInk(n.pages.free), column:compactInk(n.pages.column)};
-  const signature=JSON.stringify([page.free,page.column,page.plain,page.status,page.submitted]);
+  const signature=JSON.stringify([page.free,page.column,page.mode,page.plain,page.status,page.submitted]);
   if (n.signature===signature) { n.clean=true; return true; }
   const all=savedPages();
   if (all.length && all[0].time>=page.time) page.time=all[0].time+1;
@@ -1365,7 +1384,7 @@ function journalAction(act,d) {
     journal.index=+d.i;
     const saved=journal.entries[journal.index];
     journal.paper=restorePage(saved);
-    if (!saved[saved.mode].length) journal.paper.mode=saved.free.length?'free':'column';
+    if (!saved[saved.mode].length && (saved.free.length || saved.column.length)) journal.paper.mode=saved.free.length?'free':'column';
   } else if (act==='journal-delete' && page && journal.parent) {
     if (!confirm('이 필기를 지울까요?')) return;
     const items=savedPages().filter(item=>item.time!==page.time);
@@ -1374,23 +1393,125 @@ function journalAction(act,d) {
     journal.index=-1;
   } else if (act==='journal-copy' && page && !journal.parent) {
     const copy=journal.paper;
+    copy.submitted=page.submitted;
+    const back=view;
     journal=null;
-    startNotebook({...copy.ex,copy:true,level:1},'quiz',copy);
+    startNotebook({...copy.ex,copy:true},back,copy);
     return;
   } else if (act==='journal-column' || act==='journal-free') {
     journal.paper.mode=act==='journal-column'?'column':'free';
   }
   render();
 }
+// 마지막 등호와 같은 줄에서, 가로로 떨어진 글자만 묶어 읽는다.
+// 인식은 초안만 만든다. 기호와 숫자는 아이가 확인한 뒤 채점한다.
+function readPracticeLine(strokes) {
+  if (!strokes.length || strokes.length>600) return null;
+  const marks=[];
+  for(const p of strokes){
+    if(!p.length)continue;
+    if(p.length>12000)return null;
+    const xs=p.map(a=>a[0]), ys=p.map(a=>a[1]);
+    const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys);
+    marks.push({p,l,r,t,b,w:r-l,h:b-t,x:(l+r)/2,y:(t+b)/2});
+  }
+  const bar=m=>m.w>=8 && m.h<=m.w*.32;
+  const bars=marks.filter(bar).sort((a,b)=>b.y-a.y);
+  for(const low of bars){
+    const high=bars.find(m=>m.y<low.y-2 && low.y-m.y<low.w && Math.abs(m.x-low.x)<low.w*.32 && m.w/low.w>.55 && m.w/low.w<1.8);
+    if(!high)continue;
+    const mid=(low.y+high.y)/2, radius=Math.max(13,low.w*.95);
+    if(marks.some(m=>m.y>mid+radius && m.h>=10))return null;
+    const row=marks.filter(m=>Math.abs(m.y-mid)<radius && m.h<radius*4).sort((a,b)=>a.l-b.l);
+    const groups=[];
+    for(const m of row){
+      let g=groups.at(-1);
+      if(!g || m.l>g.r+0.5)groups.push(g={r:m.r,parts:[]});
+      g.r=Math.max(g.r,m.r);g.parts.push(m);
+    }
+    const eq=groups.findIndex(g=>g.parts.includes(low)&&g.parts.includes(high));
+    if(eq<3 || eq>7 || groups.length>14)return null;
+    function symbol(parts){
+      const line=parts.find(bar);
+      if(line){
+        if(parts.length===1)return '-';
+        if(parts.length===2 && parts.some(m=>m.h>line.w*.5 && m.w<m.h*.42))return '+';
+        if(parts.length===3 && parts.filter(m=>m!==line).every(m=>Math.max(m.w,m.h)<line.w*.42))return '/';
+      }
+      if(parts.length===2 && parts.every(m=>m.w>=7 && m.h>=7 && m.w/m.h>.38 && m.w/m.h<2)){
+        const slopes=parts.map(({p})=>(p.at(-1)[1]-p[0][1])*(p.at(-1)[0]-p[0][0]));
+        if(slopes[0]*slopes[1]<0)return '*';
+      }
+      return '';
+    }
+    const k=groups.findIndex((g,i)=>i>0 && i<eq-1 && symbol(g.parts));
+    if(k<1)return null;
+    function digits(from,to,max){
+      const seq=groups.slice(from,to);
+      if(seq.length>max)return '';
+      const str=seq.map(g=>readDigit(g.parts.flatMap(m=>m.p))).join('');
+      return /^\d+$/.test(str)?str:'';
+    }
+    return {op:symbol(groups[k].parts),values:[digits(0,k,3),digits(k+1,eq,3),digits(eq+1,groups.length,6),'0']};
+  }
+  return null;
+}
+function openPracticeGrade(){
+  const n=notebook;
+  const prior=n.submitted?.match(/^(\d+) ([+−×÷]) (\d+) = (\d+)(?: 나머지 (\d+))?/);
+  const guess=prior ? {values:[prior[1],prior[3],prior[4],prior[5]||'0'],op:Object.keys(OPS).find(k=>OPS[k]===prior[2])} : readPracticeLine(n.pages[n.mode]);
+  const values=guess?.values || ['','','','0'];
+  n.draft={practice:true,values,op:guess?.op||'+',selected:Math.max(0,values.indexOf('')),replace:true,
+    info:guess?'읽은 식과 답을 확인해요. 틀린 칸은 눌러서 고쳐요.':'식과 답을 직접 넣어 주세요. 각 칸을 눌러 숫자를 써요.'};
+  hush();render();
+}
+function practiceDialog(d){
+  const field=(i,label)=>`<button class="${d.selected===i?'on':''}" data-act="note-field" data-i="${i}"><small>${label}</small><br>${d.values[i]||'?'}</button>`;
+  return `<div class="dim"><section class="sheet note-dialog" role="dialog" aria-modal="true" aria-label="연습장 채점">
+    <b role="status">${esc(d.info)}</b>
+    ${d.op==='/' && !d.steps?'<small>나머지는 아래 칸에 넣어요. 딱 나누어지면 0이에요.</small>':''}
+    ${d.steps?'<button class="btn soft" data-act="note-why">'+(d.step<0?'풀이 보기':d.step===d.steps.length-1?'처음부터':'다음 설명')+'</button>':''}
+    ${d.steps && d.step>=0?'<div class="say">'+d.steps[d.step].text+'</div>'+drawVis(d.steps[d.step].vis):''}
+    <div class="seg" style="align-items:center">${field(0,'첫 수')}${OPS[d.op]}${field(1,'둘째 수')} = ${field(2,d.op==='/'?'몫':'내 답')}</div>
+    ${d.op==='/'?'<div class="seg">'+field(3,'나머지')+'</div>':''}
+    <div class="seg">${Object.keys(OPS).map(op=>`<button class="${d.op===op?'on':''}" data-act="note-sign" data-k="${op}">${OPS[op]}</button>`).join('')}</div>
+    <div class="pad">${'1234567890'.split('').map(k=>`<button class="key" data-act="note-digit" data-k="${k}">${k}</button>`).join('')}
+    <button class="key op" data-act="note-delete" aria-label="한 칸 지우기">←</button><button class="key op" data-act="note-clear">C</button></div>
+    <div class="row"><button class="btn line" data-act="note-close">연습장으로</button>
+    <button class="btn pri" data-act="note-submit">채점하기</button></div>
+  </section></div>`;
+}
+function gradePractice(d){
+  const div=d.op==='/';
+  const missing=d.values.slice(0,div?4:3).indexOf('');
+  const [a,b,v,r]=d.values.map(Number);
+  const result=compute(a,d.op,b);
+  if(missing>=0){d.selected=missing;d.info='물음표 칸에 숫자를 넣어 주세요.';}
+  else if(result.err)d.info=result.err;
+  else if(result.v<0)d.info='큰 수에서 작은 수를 빼 보세요.';
+  else{
+    const correct=v===result.v && (!div || r===result.r);
+    d.info=correct?'맞았어요! 참 잘했어요.':div && v===result.v?'몫이 맞아요. 나머지를 다시 살펴봐요.':
+      ({'+':'다시 해 봐요. 일의 자리부터 더해요.','-':'다시 해 봐요. 일의 자리부터 빼요.','*':'다시 해 봐요. 같은 수를 여러 번 더해 봐요.','/':'다시 해 봐요. 몫에 나누는 수를 곱해 봐요.'})[d.op];
+    d.selected=div && v===result.v?3:2;d.replace=true;
+    const lv=levelOf(a,d.op,b);
+    d.steps=lv>0 && lv<=unlocked()?explain(a,d.op,b).steps:null;d.step=-1;
+    notebook.submitted=a+' '+OPS[d.op]+' '+b+' = '+v+(div?' 나머지 '+r:'')+(correct?' (정답)':' (다시 보기)');
+    notebook.message=notebook.submitted;notebook.clean=false;
+    if(correct)SFX.ok();else SFX.bad();
+  }
+  render();speak(d.info);
+}
+
 function blankActions() {
   return `<div class="seg"><button data-act="note-grid" class="${notebook.plain?'':'on'}">모눈</button>
     <button data-act="note-plain" class="${notebook.plain?'on':''}">무지</button></div>`;
 }
 function savePractice() {
   const n=notebook;
-  if (!hasInk(n)) return toast('먼저 공책에 써 보세요.');
+  if (!hasWork(n)) return toast('먼저 공책에 써 보세요.');
   if (!savePage(n,'연습')) return;
-  if (!n.counted) {
+  if (!n.counted && hasInk(n)) {
     n.counted=true;
     P.practicePages++;
     const badges=checkBadges();
@@ -1402,7 +1523,7 @@ function savePractice() {
 
 let notebook = null;
 function startNotebook(ex, back=view, copy=null) {
-  if (!ex || ex.level > unlocked()) return;
+  if (!ex || (!ex.copy && ex.level > unlocked())) return;
   const origin = sheet;
   sheet = null;
   notebook = {
@@ -1413,6 +1534,8 @@ function startNotebook(ex, back=view, copy=null) {
     notebook.pages=copy.pages;
     notebook.mode=copy.mode;
     notebook.plain=copy.plain;
+    notebook.submitted=copy.submitted;
+    notebook.message=copy.submitted || '';
     notebook.clean=true;
   }
   go('notebook');
@@ -1438,8 +1561,8 @@ function answerBoxes(ex) {
 const noteCanvas = '<canvas width="800" height="760" class="note-paper" aria-label="손글씨 공책"></canvas>';
 function noteGuide() {
   const { mode, ex } = notebook;
-  if (ex.blank) return '마음껏 써 보세요. 다 쓰면 공책에 저장해요.';
-  if (ex.copy) return '원본은 공책에 있어요. 이어 쓴 내용은 새 장으로 저장돼요.';
+  if (ex.blank) return '마지막 줄에 28 + 17 = 45처럼 한 줄로 띄어 써요.';
+  if (ex.copy) return (ex.prompt ? esc(ex.prompt)+'<br>' : '')+'원본은 그대로 남아요. 답을 확인하고 새 장으로 저장해요.';
   if (ex.prompt) return esc(ex.prompt);
   if (mode === 'column') return ex.op === '+'
     ? '받아올림은 숫자 위에, 답은 아래 칸에 써요.'
@@ -1450,7 +1573,7 @@ function noteGuide() {
 function vNotebook() {
   const n = notebook, ex = n.ex;
   const practice=ex.blank || ex.copy;
-  const title=ex.copy?'이어 쓰기':ex.blank?'수학 공책':ex.task?'따라 풀기':ex.type!=null?ideas[ex.type]:'직접 풀기';
+  const title=ex.copy?'이어 쓰기':ex.blank?'내 식 채점':ex.task?'따라 풀기':ex.type!=null?ideas[ex.type]:'직접 풀기';
   const header = `<div class="hd" ${n.draft ? 'inert' : ''}><button class="btn line sq" data-act="note-back" aria-label="돌아가기">${BACK}</button>
     <div class="ttl">${(ex.task || ex.type!=null) && n.step<0 ? title : `<small>${n.step >= 0 ? '풀이 비교' : title}</small><br>${noteQuestion()}`}</div>
     <button class="btn soft sq" data-act="note-say" aria-label="다시 듣기">${SPK}</button></div>`;
@@ -1472,11 +1595,13 @@ function vNotebook() {
     </div>` : '<h2>자유 연습장</h2>'}
     <div class="note-guide" role="status">${ex.type!=null || ex.task ? `<div class="big">${noteQuestion()}</div>` : ''}${noteGuide()}${n.message ? '<div class="say">'+esc(n.message)+'</div>' : ''}</div>
     ${ex.vis ? `<div class="task-picture">${drawVis(ex.vis)}</div>` : ''}
+    ${ex.blank ? '<button class="btn pri" data-act="note-grade">내 식 채점하기</button>' : ''}
     ${noteCanvas}
     <div class="seg"><button data-act="note-pen"  aria-pressed="${!n.erasing}" class="${n.erasing ? '' : 'on'}">연필</button>
     <button data-act="note-erase" aria-pressed="${n.erasing}" class="${n.erasing ? 'on' : ''}">지우개</button>
     <button data-act="note-undo">되돌리기</button></div>
-    ${practice ? `<button class="btn pri" data-act="note-save">수학 공책에 저장</button>
+    ${practice ? `${ex.copy && !ex.blank ? '<button class="btn pri" data-act="note-read">답 확인하기</button>' : ''}
+      <button class="btn pri" data-act="note-save">수학 공책에 저장</button>
       <button class="btn line" data-act="note-fresh">새 종이</button>` : `
     ${column ? '<button class="btn line" data-act="note-inspect">윗칸 살펴보기</button>' : ''}
     ${n.miss ? '<button class="btn line" data-act="note-compare">내 풀이와 비교하기</button>' : ''}
@@ -1574,6 +1699,8 @@ function bindNotebook() {
   }
   canvas.onpointerdown = e => {
     if (pointer !== null || e.button !== 0) return;
+    if(n.ex.blank || n.ex.copy){n.message='';n.submitted=undefined;
+      app.querySelector('.note-guide .say')?.remove?.();}
     n.clean=false;
     pointer = e.pointerId;
     canvas.setPointerCapture(pointer);
@@ -1686,6 +1813,7 @@ function readAnswers(n) {
   const digits = answerBoxes(n.ex).map(box => readDigit(points.filter(([x]) => x >= box.x-box.width/2 && x < box.x+box.width/2)));
   if (n.ex.type===4) return [digits.slice(0,2),digits.slice(2)].map(pair=>pair.includes('?')?'':pair.join(''));
   const remainder = n.ex.op === '/' ? digits.pop() : null;
+  if(digits.join(' ').trim().includes('  '))return ['',remainder==='?'?'':remainder];
   const text = digits.join('').replace(/^0+(?=\d)/,'');
   return [text.includes('?') ? '' : text, remainder === '?' ? '' : remainder];
 }
@@ -1697,6 +1825,7 @@ function enterAnswer(read) {
   render();
 }
 function noteDialog() {
+  if(notebook.draft.practice)return practiceDialog(notebook.draft);
   const {values, selected} = notebook.draft;
   const names = fieldNames(notebook.ex);
   const fields = values.map((value,i) => value === null ? '' :
@@ -1716,11 +1845,15 @@ function noteDialog() {
 function editAnswer(key) {
   const d = notebook.draft;
   const i = d.selected;
+  if(d.practice){d.steps=null;d.info='식과 답이 맞으면 채점하기를 눌러요.';}
   if (key === 'delete') d.values[i] = d.values[i].slice(0,-1);
   else if (key === 'clear') d.values[i] = '';
   else {
     const value = d.replace ? '' : d.values[i];
-    if (value.length < (notebook.ex.type===4 ? 2 : i ? 1 : 4)) d.values[i] = (value + key).replace(/^0+(?=\d)/, '');
+    if(value.length >= (d.practice ? (i===2?6:3) : notebook.ex.type===4 ? 2 : i ? 1 : 4)){
+      toast('이 칸에 숫자를 더 넣을 수 없어요.');return;
+    }
+    d.values[i] = (value + key).replace(/^0+(?=\d)/, '');
   }
   d.replace = false;
   render();
@@ -1738,12 +1871,24 @@ function notebookHint() {
   return `${b}에 몇을 곱해야 ${a}${josa(a, '을')} 넘지 않고 가장 가까울까요? 남은 수는 ${b}보다 작아요.`;
 }
 function submitNotebook() {
+  if(notebook.draft?.practice)return gradePractice(notebook.draft);
   const n = notebook;
   if (!n.draft || n.done || n.draft.values.includes('')) return;
   const [answer, rest] = n.draft.values;
   const ex=n.ex;
   n.submitted=answer+(rest===null?'':(ex.type===4?' + ':' 나머지 ')+rest);
   n.draft=null;
+  if(ex.copy){
+    const result=ex.op?compute(ex.a,ex.op,ex.b):null;
+    const ok=ex.type===4 ? Number(answer)+Number(rest)===Number(ex.answer)
+      : ex.task || ex.type!=null ? Number(answer)===Number(ex.answer)
+      : !!result && Number(answer)===result.v && (ex.op!=='/' || Number(rest)===result.r);
+    n.submitted+=ok?' (정답)':' (다시 보기)';
+    n.message=ok?'맞았어요! '+n.submitted:'다시 살펴봐요. '+n.submitted;
+    n.clean=false;
+    if(ok)SFX.ok();else SFX.bad();
+    render();speak(n.message);return;
+  }
   if (ex.task) {
     if (hasInk(n)) {
       FO.hasWriting=true;
@@ -1771,6 +1916,7 @@ function submitNotebook() {
     n.origin=null;
     if (ex.type===4) {
       ex.answerText=n.submitted;
+      ex.steps[1].vis=[{k:'eq',t:n.submitted+' = '+ex.answer}];
       ex.steps[1].text=n.submitted+' = '+ex.answer+' · 또 다른 답도 찾아볼까요?';
     }
     finishSolve(n);
@@ -1795,20 +1941,33 @@ function leaveNote() {
   const n = notebook;
   if (n.done) { n.step = -1; go('reward'); return; }
   if (n.step >= 0) { n.step = -1; hush(); render(); return; }
-  if (hasInk(n) && !n.clean && !confirm('저장하지 않은 필기가 사라져요. 나갈까요?')) return;
+  if (hasWork(n) && !n.clean && !confirm('저장하지 않은 풀이가 사라져요. 나갈까요?')) return;
   sheet = n.origin;
   notebook = null;
   go(n.back);
 }
 function noteAction(act, data) {
   const n = notebook;
+  if(n.draft?.practice){
+    const d=n.draft;
+    if(act==='note-sign' && Object.prototype.hasOwnProperty.call(OPS,data.k)){
+      d.op=data.k;d.selected=1;d.replace=true;d.steps=null;d.info='둘째 수와 답을 확인해요.';
+      if(d.op!=='/')d.values[3]='0';
+      return render();
+    }
+    if(act==='note-why' && d.steps){
+      d.step=(d.step+1)%d.steps.length;
+      render();speak(d.steps[d.step].text);return;
+    }
+  }
+  if(!n.draft && n.ex.blank && act==='note-grade')return openPracticeGrade();
   if (n.draft && !['note-field','note-delete','note-clear','note-digit','note-submit','note-close'].includes(act)) return;
   if (act === 'note-back') return leaveNote();
   if (act==='note-save') return savePractice();
   if (act==='note-fresh') {
-    if (hasInk(n) && !n.clean && !confirm('저장하지 않은 필기가 사라져요. 새 종이를 열까요?')) return;
+    if (hasWork(n) && !n.clean && !confirm('저장하지 않은 풀이가 사라져요. 새 종이를 열까요?')) return;
     const plain=n.plain;
-    startNotebook({blank:true,level:1},'quiz',{pages:{free:[],column:[]},mode:'free',plain});
+    startNotebook({blank:true,level:1},n.back,{pages:{free:[],column:[]},mode:'free',plain});
     return;
   }
   if (act==='note-plain' || act==='note-grid') { n.plain=act==='note-plain'; n.clean=false; }
@@ -1831,6 +1990,8 @@ function noteAction(act, data) {
   }
   if (act === 'note-pen' || act === 'note-erase') n.erasing = act === 'note-erase';
   if (act === 'note-undo') {
+    if(n.ex.blank || n.ex.copy){n.message='';n.submitted=undefined;
+      app.querySelector('.note-guide .say')?.remove?.();}
     n.clean=false;
     const previous = n.undo[n.mode].pop();
     if (previous) n.pages[n.mode] = previous;
@@ -1902,7 +2063,11 @@ function moveBead() {
   const tk = FO.ex.tasks[FO.t];
   if (FO.beads.moved >= tk.need) { SFX.bad(); toast('상자가 꽉 찼어요! 10이 됐어요'); return; }
   FO.beads.moved++; SFX.tap(); render();
-  if (FO.beads.moved === tk.need) { SFX.ok(); speak('10이 됐어요!'); setTimeout(nextTask, 900); }
+  if (FO.beads.moved === tk.need) {
+    const current=FO;
+    SFX.ok(); speak('10이 됐어요!');
+    setTimeout(()=>{if(FO===current && FO.ex.tasks[FO.t]===tk)nextTask();},900);
+  }
 }
 function bindBeads() {
   const tray = app.querySelector('.tray'); if (!tray) return;
@@ -2036,7 +2201,8 @@ function newQuiz(q) {
 function activityLinks() { return `<div class="seg activity-links"><button data-act="tab" data-v="ideas">생각하는 문제</button><button data-act="practice">자유 연습장</button><button data-act="journal">수학 공책</button></div>`; }
 function vQuiz() {
   const L = unlocked(), ws = weakList();
-  if (!quiz || quiz.done || (quiz.mode === 'weak' && quiz.kind && !P.weak[quiz.kind])) quiz = newQuiz(quiz);
+  if (!quiz || quiz.done || quiz.lv>L ||
+      (quiz.mode==='weak' && (quiz.kind ? !ws.some(w=>w.key===quiz.kind) : ws.length>0))) quiz=newQuiz(quiz);
   const tab = (m, t) => `<button class="${quiz.mode === m ? 'on' : ''}" data-act="quiz-mode" data-v="${m}">${t}</button>`;
   const board = (title) => `<div class="board" style="margin-top:2px"><div class="ex" style="text-align:center">${title}</div>
       <div class="res" style="text-align:center;font-size:64px">${quiz.a} ${OPS[quiz.op]} ${quiz.b}</div></div>
@@ -2094,6 +2260,10 @@ function vWho() {
     ${R.profiles.length < MAX_PROFILES ? `<button class="who-card add" data-act="add"><span class="av" style="background:none"><span class="qm" style="background:var(--soft);color:var(--pri);font-size:40px">+</span></span><b style="font-size:18px">새 친구 추가</b><small class="muted">캐릭터를 골라요</small></button>` : ''}</div>
   </div>`;
 }
+function clearLesson() {
+  C={a:'',op:null,b:'',res:null}; quiz=null; sheet=null; FO=null;
+  lastReward=null; notebook=null; journal=null; histOpen=false; lastGrad='';
+}
 function startEdit(id) {
   const p = id ? R.profiles.find(x => x.id === id) : null;
   editId = id; edit = { name: p ? p.name : '', animal: p ? p.animal : 'frog', bg: p ? p.bg : BGS[0][0], startLv: id ? loadP(id).startLv : 1 }; view = 'pedit';
@@ -2119,7 +2289,7 @@ function vEdit() {
 function saveEdit() {
   const name = (document.getElementById('pname')?.value || '').trim().slice(0, 10);
   if (!name) { toast('이름을 써 주세요'); document.getElementById('pname')?.focus(); return; }
-  if (editId) { Object.assign(R.profiles.find(x => x.id === editId), { name, animal: edit.animal, bg: edit.bg }); const d = loadP(editId); d.startLv = edit.startLv; store.set('p.' + editId, d); if (editId === R.current) P = d; }
+  if (editId) { Object.assign(R.profiles.find(x => x.id === editId), { name, animal: edit.animal, bg: edit.bg }); const d = loadP(editId); d.startLv = edit.startLv; store.set('p.' + editId, d); if (editId === R.current) { if(P.startLv!==d.startLv)clearLesson(); P = d; } }
   else {
     const id = 'p' + Date.now().toString(36);
     R.profiles.push({ id, name, animal: edit.animal, bg: edit.bg }); R.current = id; P = Object.assign(newProfileData(), { startLv: edit.startLv }); store.set('p.' + id, P);
@@ -2265,16 +2435,16 @@ app.addEventListener('click', e => {
     orient: () => { orientPaused = false; G.orient = d.v; store.set('global', G); orientOpen = false; orientLocked = ''; const run = applyOrient(); render(); run.then(ok => { if (ok) toast(`화면 방향: ${ORIENT_NAME[G.orient]}`); }); },
     pace: () => { P.pace = d.v; P.titleMax = Math.max(P.titleMax || 0, tierOf()); saveP(); render(); },
     cap: () => { P.dailyCap = Number(d.v); saveP(); render(); },
-    startlv: () => { P.startLv = Number(d.v); saveP(); quiz = null; C = { a: '', op: null, b: '', res: null }; render(); },
-    'pp-edit': () => { if (d.id !== R.current) { R.current = d.id; saveR(); P = loadP(d.id); } startEdit(d.id); render(); },
+    startlv: () => { P.startLv = Number(d.v); saveP(); clearLesson(); render(); },
+    'pp-edit': () => { if (d.id !== R.current) { clearLesson(); R.current = d.id; saveR(); P = loadP(d.id); } startEdit(d.id); render(); },
     'pp-del': () => {
       const x = R.profiles.find(p => p.id === d.id);
       if (!confirm(`${x.name}을(를) 지울까요? 별과 도장, 수학 공책도 모두 지워져요.`)) return;
       R.profiles = R.profiles.filter(p => p.id !== d.id); store.del('p.' + d.id); store.del('notes.'+d.id);
-      if (R.current === d.id) { R.current = R.profiles[0]?.id || null; P = R.current ? loadP(R.current) : null; }
+      if (R.current === d.id) { clearLesson(); R.current = R.profiles[0]?.id || null; P = R.current ? loadP(R.current) : null; }
       saveR(); render();
     },
-    reset: () => { if (!confirm(`${cur().name}의 별, 도장, 칭호를 모두 지울까요?`)) return; const keep = { pace: P.pace, dailyCap: P.dailyCap, startLv: P.startLv }; P = Object.assign(newProfileData(), keep); saveP(); toast('기록을 지웠어요'); render(); },
+    reset: () => { if (!confirm(`${cur().name}의 별, 도장, 칭호를 모두 지울까요?`)) return; clearLesson(); const keep = { pace: P.pace, dailyCap: P.dailyCap, startLv: P.startLv }; P = Object.assign(newProfileData(), keep); saveP(); toast('기록을 지웠어요'); render(); },
     install: () => { installEvt.prompt(); installEvt = null; render(); },
   };
   (A[act] || (() => {}))();

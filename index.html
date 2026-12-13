@@ -246,10 +246,17 @@ h2{font-size:17px;margin:4px 0 0}
 .task-picture .vis{min-width:min-content}
 .note-guide .big{margin-bottom:5px;overflow-wrap:anywhere}
 .note-scroll:has(.journal-item) .journal-item{flex-shrink:0}
-.cl>.activity-links{flex:none;margin-bottom:10px}
+.notebook-badges{grid-template-columns:repeat(5,minmax(0,1fr))}
+.notebook-badges .bdg{min-width:0}
+.notebook-badges svg{max-width:100%;height:auto}
+.notebook-badges .bdg span{word-break:keep-all}
+.notebook-badges .bdg:not(.on){opacity:1}
+.notebook-badges .bdg small{color:var(--muted);font-size:12px}
+.notebook-badges .bdg.on small{color:var(--pri);font-weight:800}
+@media(max-width:370px){.notebook-badges{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .calc{overflow:auto}
 @media (orientation:portrait),(max-width:759px){
-  .calc .cl{min-height:300px}
+  .calc .cl{min-height:246px}
   .calc .keys{--kh:clamp(46px,calc((var(--H) - 560px) / 5),116px)}
   @media(max-height:830px){.calc .keys{gap:6px;padding:8px 0}}
 }
@@ -267,7 +274,7 @@ h2{font-size:17px;margin:4px 0 0}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.13.20.16';
+const VERSION = 'v26.12.13.20.27';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -583,7 +590,7 @@ function longDiv(ex, a, b, step, task) {
   step(`몫은 <b>${q}</b>${r ? `, 나머지는 <b>${r}</b>` : '이고 나머지는 없어요'}. ${a} ÷ ${b} = ${q}${r ? ' … ' + r : ''}${r ? ` (확인: ${b} × ${q} + ${r} = ${a})` : ''}`, [V({})]);
 }
 
-// 문제 놀이용 문제 만들기
+// 계산 놀이용 문제 만들기
 function makeProblem(L, rnd = Math.random) {
   const ri = (lo, hi) => lo + Math.floor(rnd() * (hi - lo + 1));
   const sw = (x, y) => (rnd() < .5 ? [x, y] : [y, x]);
@@ -667,8 +674,13 @@ const BGS = [['#FFE7A3', '노랑'], ['#FFE0C7', '살구'], ['#FAD4DA', '분홍']
 
 let R = store.get('root', { profiles: [], current: null });
 let G = Object.assign({ voice: true, sfx: true, orient: 'portrait' }, store.get('global', {}));
-const newProfileData = () => ({ penSolves: 0, practicePages: 0, ideaDone: {}, book: { round: 0, got: [] }, badges: {}, kindsDone: {}, solvedTotal: 0, perfectTotal: 0, gradTotal: 0, remDone: false, hist: [], weak: {}, weakDone: [], log: {}, tlOn: false, tlMin: 30, tlMode: 'rest', tlRun: null, wallet: 0, starsTotal: 0, stamps: [], titleMax: 0, pace: 'normal', dailyCap: 5, startLv: 1, daily: { d: '', stars: 0, done: [] } });
-const loadP = id => { const raw = store.get('p.' + id, {}), d = Object.assign(newProfileData(), raw); if (!raw.book) { d.book = null; migrateBook(d); } if (!d.book.inf) d.book.inf = range(d.book.round, i => i); if (typeof d.levelMode === 'number') { d.startLv = Math.max(d.startLv || 1, d.levelMode); delete d.levelMode; } return d; };
+const newProfileData = () => ({ penSolves: 0, practicePages: 0, practiceCorrect: false, ideaDone: {}, book: { round: 0, got: [], inf: [] }, badges: {}, kindsDone: {}, solvedTotal: 0, perfectTotal: 0, gradTotal: 0, remDone: false, hist: [], weak: {}, weakDone: [], log: {}, tlOn: false, tlMin: 30, tlMode: 'rest', tlRun: null, wallet: 0, starsTotal: 0, stamps: [], titleMax: 0, pace: 'normal', dailyCap: 5, startLv: 1, daily: { d: '', stars: 0, done: [] } });
+const loadP = id => { const raw = store.get('p.' + id, {}), d = Object.assign(newProfileData(), raw);
+  if (!Object.prototype.hasOwnProperty.call(raw,'practiceCorrect') && raw.badges) {
+    const pages=store.get('notes.'+id,[]);
+    d.practiceCorrect=Array.isArray(pages) && pages.some(page=>page?.ex?.blank && page.submitted?.endsWith(' (정답)'));
+  }
+  if (!raw.book) { d.book = null; migrateBook(d); } if (!d.book.inf) d.book.inf = range(d.book.round, i => i); if (typeof d.levelMode === 'number') { d.startLv = Math.max(d.startLv || 1, d.levelMode); delete d.levelMode; } return d; };
 let P = R.current ? loadP(R.current) : null;
 const saveP = () => R.current && store.set('p.' + R.current, P);
 const saveR = () => store.set('root', R);
@@ -880,7 +892,8 @@ const BADGES = [
   ['수학 공책','pen-first','첫 손글씨','✎','#3E7A57','손글씨로 한 문제 끝내기',p=>p.penSolves>=1],
   ['수학 공책','pen-30','손글씨 계산왕','30','#E8833A','손글씨로 30문제 끝내기',p=>p.penSolves>=30],
   ['수학 공책','paper-first','꼬마 작가','1','#5C7CFA','자유 연습장에 쓰고 저장하기',p=>p.practicePages>=1],
-  ['수학 공책','idea-eight','생각 박사','8','#8E6CCF','생각하는 문제 여덟 종류 풀기',p=>Object.keys(p.ideaDone).length===8],
+  ['수학 공책','free-correct','내 식 첫 정답','=','#2F9387','자유 연습장에서 내 식을 채점해 처음 맞히기',p=>p.practiceCorrect],
+  ['수학 공책','idea-eight','생각 박사','8','#8E6CCF','생각하는 문제 여덟 종류 풀기',p=>range(8,i=>p.ideaDone[i]).every(Boolean)],
   ['첫걸음', 'first', '첫 문제 풀기', '1', '#3E7A57', '문제를 끝까지 풀기', P => P.solvedTotal >= 1],
   ['첫걸음', 'stamp1', '첫 도장', '★', '#F5B700', '도장 1개 받기', P => P.stamps.length >= 1],
   ['첫걸음', 'perfect', '스스로 정답', '○', '#E8615A', '한 번도 안 틀리고 끝까지 풀기', P => P.perfectTotal >= 1],
@@ -894,7 +907,7 @@ const BADGES = [
   ['계산 성공', 'three', '세 자리 계산', '100', '#F08A5D', '세 자리 덧셈이나 뺄셈 문제 풀기', P => Object.keys(P.kindsDone).some(k => k.startsWith('L6'))],
   ['계산 성공', 'div', '첫 나눗셈', '÷', '#2FB5A3', '나눗셈 문제 풀기', P => Object.keys(P.kindsDone).some(k => k.startsWith('L5') || k === 'L8')],
   ['계산 성공', 'rem', '나머지 나눗셈', '…', '#2FB5A3', '나머지가 있는 나눗셈 문제 풀기', P => P.remDone],
-  ['계산 성공', 'mul1', '두 자리 × 한 자리', '×1', '#F6A04D', '두 자리 × 한 자리 곱셈 문제 풀기 (예: 81 × 9)', kdAny('L7-2', 'L7')],
+  ['계산 성공', 'mul1', '두 자리 × 한 자리', '×1', '#F6A04D', '두 자리 × 한 자리 곱셈 문제 풀기 (예: 81 × 9)', kd('L7-2')],
   ['계산 성공', 'mul3', '세 자리 × 한 자리', '×1', '#F08A5D', '세 자리 × 한 자리 곱셈 문제 풀기 (예: 123 × 4)', kd('L7-3')],
   ['계산 성공', 'ldiv', '나눗셈 세로식', ')', '#F6A04D', '몫이 두 자리인 나눗셈 문제 풀기', kd('L8')],
   ['계산 성공', 'mul2', '두 자리 × 두 자리', '××', '#F6A04D', '두 자리 × 두 자리 곱셈 문제 풀기 (예: 23 × 14)', kd('L9')],
@@ -918,7 +931,7 @@ const BADGES = [
   ['단계·칭호', 'lv9', '9단계 열기', '9', '#3E7A57', '9단계까지 열기', P => unlocked(P) >= 9],
   ['숫자 친구', 'book1', '첫 판 완성', '10명', '#F5B700', '숫자 친구 10명을 다 모으기', P => P.book.round >= 1],
   ['숫자 친구', 'inf', '무한 친구', '∞', '#9A6CD6', '한 판(10명)을 다 모으고 무한 친구 만나기', P => (P.book.inf || []).length >= 1],
-  ['숫자 친구', 'book-pat', '무늬 친구', '무늬', '#F5B700', '색을 다 돌고 무늬 친구 만나기 (80번대 친구)', P => P.book.round >= 8],
+  ['숫자 친구', 'book-pat', '무늬 친구', '무늬', '#F5B700', '색을 다 돌고 무늬 친구 만나기 (80번대 친구)', P => P.book.round > 8 || (P.book.round === 8 && P.book.got.length > 0)],
   ['숫자 친구', 'stamp10', '도장 10개', '10', '#D7263D', '도장 10개 모으기', P => P.stamps.length >= 10],
   ['숫자 친구', 'stamp30', '도장 30개', '30', '#D7263D', '도장 30개 모으기', P => P.stamps.length >= 30],
   ['숫자 친구', 'stamp50', '도장 50개', '50', '#D7263D', '도장 50개 모으기', P => P.stamps.length >= 50],
@@ -932,9 +945,10 @@ function dayStreak(P) {
   for (;;) { const k = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; if (!(P.log[k] && P.log[k].n)) break; n++; d.setDate(d.getDate() - 1); }
   return n;
 }
-function checkBadges() {
+const notebookBadges=BADGES.filter(b=>b.group==='수학 공책');
+function checkBadges(list=BADGES) {
   const got = [];
-  BADGES.forEach(b => { if (P.badges[b.id]) return; let ok = false; try { ok = !!b.test(P); } catch (e) {} if (ok) { P.badges[b.id] = today(); got.push(b); } });
+  list.forEach(b => { if (P.badges[b.id]) return; let ok = false; try { ok = !!b.test(P); } catch (e) {} if (ok) { P.badges[b.id] = today(); got.push(b); } });
   return got;
 }
 function medal(b, size = 56) {
@@ -997,7 +1011,7 @@ function header() {
   <span class="pill st" aria-label="도장 ${P.stamps.length}개"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#FF9AA6" stroke-width="2.5"/><circle cx="12" cy="12" r="4" fill="#FF9AA6"/></svg>${P.stamps.length}</span></div>`;
 }
 function tabs() {
-  const t = [['calc', '계산기'], ['quiz', '문제 놀이'], ['stamps', '도장판'], ['parent', '부모님']];
+  const t = [['calc', '계산기'], ['quiz', '계산 놀이'], ['stamps', '도장판'], ['parent', '부모님']];
   return `<nav class="tabs" aria-label="메뉴">${t.map(([k, n]) => `<button class="${view === k ? 'on' : ''}" data-act="tab" data-v="${k}" ${view === k ? 'aria-current="page"' : ''}>${n}</button>`).join('')}<button class="off" data-act="off-ask" aria-label="끄기">${POWER_SVG}<span>끄기</span></button></nav>`;
 }
 
@@ -1050,7 +1064,6 @@ function vCalc() {
   const opKey = (op, sym, need, nm) => L >= need ? k(sym, 'op', 'op', nm).replace(`data-k="${sym}"`, `data-k="${op}"`) : `<button class="key lock" data-act="locked" data-lv="${need}" aria-label="${nm} 잠김">${sym}${LOCK}</button>`;
   return `${header()}
   <div class="calc"><div class="cl">
-  ${activityLinks()}
   <div class="board" aria-label="계산판">
     <div class="lv"><span>${L}단계 · ${LEVELS[L].name}</span><span style="margin-left:auto">${left}</span><button class="histbtn" data-act="hist-open" aria-label="계산 기록">${CLOCK}</button></div>
     <div class="ex">${esc(exTxt)}</div>
@@ -1201,10 +1214,9 @@ function ideaProblem(type, level = unlocked(), random = Math.random) {
     }
   }
 }
-let ideasBack='quiz';
 function vIdeas() {
   return `${header()}<div class="scroll note-scroll">
-    <button class="btn line" data-act="tab" data-v="${ideasBack}">${ideasBack==="calc"?"계산기로":"문제 놀이로"} 돌아가기</button>
+    <button class="btn line" data-act="tab" data-v="quiz">계산 놀이로 돌아가기</button>
     <h2>생각하는 문제</h2>
     ${ideas.map((name,i)=>`<button class="btn ${i===2 && unlocked()<4 ? 'dis' : 'pri'}" data-act="idea" data-i="${i}" ${i===2 && unlocked()<4 ? 'disabled' : ''}>${name}${i===2 && unlocked()<4 ? ' · 4단계부터' : ''}</button>`).join('')}
     </div>${tabs()}`;
@@ -1498,6 +1510,12 @@ function gradePractice(d){
     d.steps=lv>0 && lv<=unlocked()?explain(a,d.op,b).steps:null;d.step=-1;
     notebook.submitted=a+' '+OPS[d.op]+' '+b+' = '+v+(div?' 나머지 '+r:'')+(correct?' (정답)':' (다시 보기)');
     notebook.message=notebook.submitted;notebook.clean=false;
+    if(correct && !P.practiceCorrect){
+      P.practiceCorrect=true;
+      const earned=checkBadges(notebookBadges);
+      saveP();
+      if(earned.length)d.info+=' 새 배지 · '+earned.map(b=>b.name).join(', ');
+    }
     if(correct)SFX.ok();else SFX.bad();
   }
   render();speak(d.info);
@@ -1511,7 +1529,7 @@ function savePractice() {
   const n=notebook;
   if (!hasWork(n)) return toast('먼저 공책에 써 보세요.');
   if (!savePage(n,'연습')) return;
-  if (!n.counted && hasInk(n)) {
+  if (n.ex.blank && !n.counted && n.pages.free.some(stroke=>stroke.length && !n.originalInk?.has(stroke))) {
     n.counted=true;
     P.practicePages++;
     const badges=checkBadges();
@@ -1532,6 +1550,7 @@ function startNotebook(ex, back=view, copy=null) {
   };
   if (copy) {
     notebook.pages=copy.pages;
+    if(ex.blank)notebook.originalInk=new Set(copy.pages.free);
     notebook.mode=copy.mode;
     notebook.plain=copy.plain;
     notebook.submitted=copy.submitted;
@@ -2164,13 +2183,25 @@ function vReward() {
       `<button class="btn line" style="flex:1" data-act="${r.back === 'quiz' ? 'quiz-next' : 'tab'}" data-v="calc">${r.back === 'quiz' ? '다음 문제' : '계산기로'}</button>`}
       <button class="btn soft" style="flex:1" data-act="tab" data-v="stamps">도장판 보기</button></div></div>`;
 }
+function notebookBadgeCard(){
+  const got=notebookBadges.filter(b=>P.badges[b.id]).length;
+  const progress={'pen-30':Math.min(30,P.penSolves)+' / 30','idea-eight':range(8,i=>P.ideaDone[i]).filter(Boolean).length+' / 8'};
+  return `<div class="card"><div class="row"><b style="flex:1;font-size:17px">수학 공책 배지</b><b class="muted">${got} / ${notebookBadges.length}</b></div>
+  <div class="muted" style="font-size:12px;margin:4px 0">배지를 누르면 받는 방법을 볼 수 있어요.</div>
+  <div class="bgrid notebook-badges">${notebookBadges.map(b=>{
+    const on=!!P.badges[b.id], state=on?'받았어요':progress[b.id] || '도전 중';
+    return `<button class="bdg${on?' on':''}" data-act="badge-info" data-id="${b.id}" aria-label="${esc(b.name)} 배지, ${state}">${medal(b,48)}<span>${esc(b.name)}</span><small>${state}</small></button>`;
+  }).join('')}</div></div>`;
+}
 function vStamps() {
+  if(checkBadges().length)saveP();
   const slots = Math.max(30, Math.ceil((P.stamps.length + 1) / 6) * 6);
   const th = PACES[P.pace] || PACES.normal, t = tierOf(), next = th[t + 1];
   return `${header()}<div class="scroll">
     <div class="card"><div class="row"><b style="flex:1;font-size:17px">별 지갑</b><span class="muted" style="font-size:14px">별 ${STARS_PER_STAMP}개 = 도장 1개</span></div>
       <div class="star-row" style="margin-top:8px">${range(STARS_PER_STAMP, i => STAR(30, i < P.wallet ? '#F5B700' : '#E3DDCC')).join('')}</div>
       <div class="muted" style="font-size:13px;margin-top:6px">오늘 받은 별 ${daily().stars}${P.dailyCap ? ' / ' + P.dailyCap : ''} · 문제를 끝까지 풀면 별을 받아요</div></div>
+    ${notebookBadgeCard()}
     <div class="card"><div class="row" style="margin-bottom:10px"><b style="flex:1;font-size:17px">${esc(cur().name)}의 도장판</b><span class="pill">${P.stamps.length}개</span></div>
       <div class="sgrid">${range(slots, i => { const s = P.stamps[i]; return s ? `<button class="stamp" style="transform:rotate(${(i * 37) % 21 - 10}deg)" data-act="stamp-info" data-i="${i}" aria-label="${i + 1}번째 도장, ${numName(s.f[0], s.f[1])}, ${esc(s.e)}">${numSVG(s.f[0], 40, s.f[1])}</button>` : '<div class="empty"></div>'; }).join('')}</div>
       <div class="muted" style="font-size:13px;margin-top:10px">${next !== undefined ? `다음 칭호 <b>${TITLES[t + 1].name}</b>까지 도장 ${next - P.stamps.length}개` : '가장 높은 칭호를 받았어요!'}${FRIENDS.some(f => !met(f)) ? ` · 도장 ${FRIENDS.find(f => !met(f)).meet}개가 되면 새 친구를 만나요` : ''}</div></div>
@@ -2178,13 +2209,13 @@ function vStamps() {
       <div class="book">${(P.book.round ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 0]).map(n => { const v = P.book.round * 10 + n; return P.book.got.includes(n) ? `<div>${numSVG(n, 44, P.book.round, numName(n, P.book.round))}${v} ${numRead(n, P.book.round)}</div>` : `<div><span class="no" aria-label="아직 못 만난 숫자 ${v}">?</span>${v}</div>`; }).join('')}</div>
       ${P.book.inf.length ? `<div class="row" style="margin-top:10px;gap:4px;flex-wrap:wrap"><b style="font-size:14px;margin-right:4px">무한 친구 ${P.book.inf.length}명</b>${P.book.inf.slice(-8).map(r => numSVG('inf', 40, r, numName('inf', r))).join('')}</div>` : ''}
       <div class="muted" style="font-size:12px;margin-top:8px">도장을 받을 때마다 아직 못 만난 숫자 친구가 찍혀요. 10명을 다 모으면 무한 친구도 와요</div></div>
-    <div class="card"><div class="row"><b style="flex:1;font-size:17px">배지</b><b class="muted">${BADGES.filter(b => P.badges[b.id]).length} / ${BADGES.length}</b></div>
-      <div class="muted" style="font-size:12px;margin:2px 0 6px">흐린 배지를 누르면 얻는 방법이 나와요</div>
-      ${[...new Set(BADGES.map(b => b.group))].map(g => `<div style="font-size:13px;font-weight:800;color:var(--pri);margin:8px 0 4px">${g}</div><div class="bgrid">${BADGES.filter(b => b.group === g).map(b => `<button class="bdg${P.badges[b.id] ? ' on' : ''}" data-act="badge-info" data-id="${b.id}" aria-label="${esc(b.name)} 배지${P.badges[b.id] ? '' : ', 아직 못 얻음'}">${medal(b)}<span>${esc(b.name)}</span></button>`).join('')}</div>`).join('')}</div>
+    <div class="card"><div class="row"><b style="flex:1;font-size:17px">전체 배지</b><b class="muted">${BADGES.filter(b => P.badges[b.id]).length} / ${BADGES.length}</b></div>
+      <div class="muted" style="font-size:12px;margin:2px 0 6px">위의 수학 공책 배지도 전체 개수에 포함돼요.</div>
+      ${[...new Set(BADGES.filter(b=>b.group!=='수학 공책').map(b => b.group))].map(g => `<div style="font-size:13px;font-weight:800;color:var(--pri);margin:8px 0 4px">${g}</div><div class="bgrid">${BADGES.filter(b => b.group === g).map(b => `<button class="bdg${P.badges[b.id] ? ' on' : ''}" data-act="badge-info" data-id="${b.id}" aria-label="${esc(b.name)} 배지${P.badges[b.id] ? '' : ', 아직 못 얻음'}">${medal(b)}<span>${esc(b.name)}</span></button>`).join('')}</div>`).join('')}</div>
   </div>${tabs()}`;
 }
 
-/* --- 문제 놀이 (단계별 / 자꾸 틀리는 문제) --- */
+/* --- 계산 놀이 (단계별 / 자꾸 틀리는 문제) --- */
 const weakList = () => Object.entries(P.weak).map(([key, w]) => Object.assign({ key }, w)).filter(w => w.lv <= unlocked()).sort((x, y) => y.n - x.n);
 const WEAK_RATE = 0.4; // 단계별 문제에서 약한 종류를 내는 비율 (10문제 중 4문제꼴)
 function newQuiz(q) {
@@ -2369,7 +2400,7 @@ app.addEventListener('click', e => {
     'idea-next': () => startIdea(lastReward.ex.type,lastReward.ex),
     'sheet-write': () => startNotebook(sheet.ex),
     'review-writing': () => { view = 'notebook'; compareNote(0); },
-    tab: () => { if(d.v==='ideas') ideasBack=view; go(d.v); },
+    tab: () => go(d.v),
     me: () => go('me'),
     digit: () => { SFX.tap(); keyDigit(d.k); render(); },
     op: () => { SFX.tap(); keyOp(d.k); render(); },

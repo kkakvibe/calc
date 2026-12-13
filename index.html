@@ -213,6 +213,30 @@ h2{font-size:17px;margin:4px 0 0}
 @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
 .credit{flex:none;text-align:center;color:#8A846F;font-size:12px;font-weight:600;padding:0 0 6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* 직접 풀기 */
+.note-paper{display:block;width:min(100%,max(286px,calc((var(--H) - 355px)*1.05)));height:auto;align-self:center;touch-action:none;user-select:none;border-radius:16px;box-shadow:0 0 0 2px var(--line);cursor:crosshair}
+.note-scroll>*,.note-dialog>*{flex-shrink:0}
+.note-scroll .row button,.note-dialog .row button{flex:1;white-space:nowrap;padding:0 6px}
+.note-guide{font-size:16px;font-weight:700;line-height:1.5;color:var(--deep);text-align:center}
+.note-dialog button:disabled,.note-scroll button:disabled{opacity:.45}
+.note-dialog .seg button{font-size:22px;min-height:56px}
+.note-dialog .pad{gap:6px}
+.note-dialog .pad button{font-size:22px}
+.note-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;text-align:center}
+.note-compare>div{min-width:0;overflow:auto;background:#fff;padding:10px;border:2px solid var(--line);border-radius:16px}
+.note-compare .note-paper{width:100%;max-width:320px;margin:8px auto;cursor:default;touch-action:auto}
+.note-compare .vis{min-width:min-content}
+.note-compare .vis>*{flex:none}
+.note-compare h2{margin:0 0 12px}
+.note-compare .big{font-size:19px}
+.note-scroll .seg button{min-width:0;padding-inline:4px}
+.note-shortcut{padding:0 8px;min-width:48px}
+@media (orientation:landscape) and (min-width:760px){
+  #app.v-notebook{max-width:1000px}
+  .note-edit{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);grid-template-rows:repeat(6,auto);align-content:start;align-items:center;column-gap:20px;padding:4px 4px 16px}
+  .note-edit .note-paper{grid-column:1;grid-row:1/7;width:min(100%,max(300px,calc(var(--H) - 100px)));justify-self:center}
+  .note-edit>:not(canvas){grid-column:2}
+}
 </style>
 </head>
 <body>
@@ -220,7 +244,7 @@ h2{font-size:17px;margin:4px 0 0}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.10.13.18';
+const VERSION = 'v26.12.13.19.20';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -821,35 +845,35 @@ function migrateBook(p) {
 const kd = k => P => !!P.kindsDone[k];
 const kdAny = (...ks) => P => ks.some(k => P.kindsDone[k]);
 const BADGES = [
-  ['첫걸음', 'first', '첫 따라 풀기', '1', '#3E7A57', '따라 풀기를 끝까지 하기', P => P.solvedTotal >= 1],
+  ['첫걸음', 'first', '첫 문제 풀기', '1', '#3E7A57', '문제를 끝까지 풀기', P => P.solvedTotal >= 1],
   ['첫걸음', 'stamp1', '첫 도장', '★', '#F5B700', '도장 1개 받기', P => P.stamps.length >= 1],
-  ['첫걸음', 'perfect', '스스로 정답', '○', '#E8615A', '한 번도 안 틀리고 따라 풀기 끝내기', P => P.perfectTotal >= 1],
-  ['계산 성공', 'add1', '한 자리 덧셈', '+', '#3FA7D6', '10까지 덧셈 따라 풀기', kd('L1+')],
-  ['계산 성공', 'sub1', '한 자리 뺄셈', '−', '#3FA7D6', '10까지 뺄셈 따라 풀기', kd('L1-')],
-  ['계산 성공', 'ten', '10 만들기', '10', '#6BBF59', '10을 만들어 더하는 덧셈 따라 풀기', kd('L2+')],
-  ['계산 성공', 'tensub', '10에서 빼기', '-10', '#6BBF59', '10에서 빼는 뺄셈 따라 풀기', kd('L2-b')],
-  ['계산 성공', 'carry', '받아올림', '+1', '#E8615A', '받아올림 덧셈 따라 풀기', kdAny('L3+c', 'L6+c')],
-  ['계산 성공', 'borrow', '받아내림', '-1', '#8E6CCF', '받아내림 뺄셈 따라 풀기', kdAny('L3-b', 'L6-b', 'L6-z')],
-  ['계산 성공', 'zero', '0에서 받아내림', '0', '#8E6CCF', '0에서 받아내리는 뺄셈 따라 풀기', kd('L6-z')],
-  ['계산 성공', 'three', '세 자리 계산', '100', '#F08A5D', '세 자리 덧셈이나 뺄셈 따라 풀기', P => Object.keys(P.kindsDone).some(k => k.startsWith('L6'))],
-  ['계산 성공', 'div', '첫 나눗셈', '÷', '#2FB5A3', '나눗셈 따라 풀기', P => Object.keys(P.kindsDone).some(k => k.startsWith('L5') || k === 'L8')],
-  ['계산 성공', 'rem', '나머지 나눗셈', '…', '#2FB5A3', '나머지가 있는 나눗셈 따라 풀기', P => P.remDone],
-  ['계산 성공', 'mul1', '두 자리 × 한 자리', '×1', '#F6A04D', '두 자리 × 한 자리 곱셈 따라 풀기 (예: 81 × 9)', kdAny('L7-2', 'L7')],
-  ['계산 성공', 'mul3', '세 자리 × 한 자리', '×1', '#F08A5D', '세 자리 × 한 자리 곱셈 따라 풀기 (예: 123 × 4)', kd('L7-3')],
-  ['계산 성공', 'ldiv', '나눗셈 세로식', ')', '#F6A04D', '몫이 두 자리인 나눗셈 따라 풀기', kd('L8')],
-  ['계산 성공', 'mul2', '두 자리 × 두 자리', '××', '#F6A04D', '두 자리 × 두 자리 곱셈 따라 풀기 (예: 23 × 14)', kd('L9')],
-  ...range(8, i => ['구구단', `gugu${i + 2}`, `${i + 2}단`, `${i + 2}×`, '#E86FA6', `${i + 2}단 곱셈 따라 풀기`, kd(`L4-${i + 2}`)]),
-  ['계산 성공', 'chain', '이어 계산', '×××', '#3FA7D6', '9 × 9 × 9처럼 이어서 계산하고 따라 풀기', P => P.chainDone],
+  ['첫걸음', 'perfect', '스스로 정답', '○', '#E8615A', '한 번도 안 틀리고 끝까지 풀기', P => P.perfectTotal >= 1],
+  ['계산 성공', 'add1', '한 자리 덧셈', '+', '#3FA7D6', '10까지 덧셈 문제 풀기', kd('L1+')],
+  ['계산 성공', 'sub1', '한 자리 뺄셈', '−', '#3FA7D6', '10까지 뺄셈 문제 풀기', kd('L1-')],
+  ['계산 성공', 'ten', '10 만들기', '10', '#6BBF59', '10을 만들어 더하는 덧셈 문제 풀기', kd('L2+')],
+  ['계산 성공', 'tensub', '10에서 빼기', '-10', '#6BBF59', '10에서 빼는 뺄셈 문제 풀기', kd('L2-b')],
+  ['계산 성공', 'carry', '받아올림', '+1', '#E8615A', '받아올림 덧셈 문제 풀기', kdAny('L3+c', 'L6+c')],
+  ['계산 성공', 'borrow', '받아내림', '-1', '#8E6CCF', '받아내림 뺄셈 문제 풀기', kdAny('L3-b', 'L6-b', 'L6-z')],
+  ['계산 성공', 'zero', '0에서 받아내림', '0', '#8E6CCF', '0에서 받아내리는 뺄셈 문제 풀기', kd('L6-z')],
+  ['계산 성공', 'three', '세 자리 계산', '100', '#F08A5D', '세 자리 덧셈이나 뺄셈 문제 풀기', P => Object.keys(P.kindsDone).some(k => k.startsWith('L6'))],
+  ['계산 성공', 'div', '첫 나눗셈', '÷', '#2FB5A3', '나눗셈 문제 풀기', P => Object.keys(P.kindsDone).some(k => k.startsWith('L5') || k === 'L8')],
+  ['계산 성공', 'rem', '나머지 나눗셈', '…', '#2FB5A3', '나머지가 있는 나눗셈 문제 풀기', P => P.remDone],
+  ['계산 성공', 'mul1', '두 자리 × 한 자리', '×1', '#F6A04D', '두 자리 × 한 자리 곱셈 문제 풀기 (예: 81 × 9)', kdAny('L7-2', 'L7')],
+  ['계산 성공', 'mul3', '세 자리 × 한 자리', '×1', '#F08A5D', '세 자리 × 한 자리 곱셈 문제 풀기 (예: 123 × 4)', kd('L7-3')],
+  ['계산 성공', 'ldiv', '나눗셈 세로식', ')', '#F6A04D', '몫이 두 자리인 나눗셈 문제 풀기', kd('L8')],
+  ['계산 성공', 'mul2', '두 자리 × 두 자리', '××', '#F6A04D', '두 자리 × 두 자리 곱셈 문제 풀기 (예: 23 × 14)', kd('L9')],
+  ...range(8, i => ['구구단', `gugu${i + 2}`, `${i + 2}단`, `${i + 2}×`, '#E86FA6', `${i + 2}단 곱셈 문제 풀기`, kd(`L4-${i + 2}`)]),
+  ['계산 성공', 'chain', '이어 계산', '×××', '#3FA7D6', '9 × 9 × 9처럼 이어서 계산하고 문제 풀기', P => P.chainDone],
   ['구구단', 'gugu-all', '구구단 박사', '구구', '#E86FA6', '2단부터 9단까지 곱셈 배지 다 받기', P => range(8, i => P.kindsDone[`L4-${i + 2}`]).every(Boolean)],
-  ['구구단', 'div-all', '나눗셈 박사', '÷9', '#2FB5A3', '2단부터 9단까지 나눗셈 다 따라 풀기', P => range(8, i => P.kindsDone[`L5-${i + 2}`]).every(Boolean)],
-  ['꾸준함', 'days3', '3일 연속', '3일', '#5C7CFA', '3일 연속으로 따라 풀기', P => dayStreak(P) >= 3],
-  ['꾸준함', 'days7', '7일 연속', '7일', '#5C7CFA', '7일 연속으로 따라 풀기', P => dayStreak(P) >= 7],
-  ['꾸준함', 'days14', '14일 연속', '14일', '#5C7CFA', '14일 연속으로 따라 풀기', P => dayStreak(P) >= 14],
-  ['꾸준함', 'days30', '30일 연속', '30일', '#5C7CFA', '30일 연속으로 따라 풀기', P => dayStreak(P) >= 30],
-  ['꾸준함', 'solve50', '따라 풀기 50번', '50', '#5C7CFA', '따라 풀기를 모두 50번 끝내기', P => P.solvedTotal >= 50],
-  ['꾸준함', 'solve100', '따라 풀기 100번', '100', '#5C7CFA', '따라 풀기를 모두 100번 끝내기', P => P.solvedTotal >= 100],
-  ['꾸준함', 'perfect10', '스스로 정답 10번', '○10', '#E8615A', '한 번도 안 틀리고 따라 풀기 10번 끝내기', P => P.perfectTotal >= 10],
-  ['꾸준함', 'ten-a-day', '하루 10문제', '10문', '#5C7CFA', '하루에 따라 풀기 10번', P => Object.values(P.log).some(x => x.n >= 10)],
+  ['구구단', 'div-all', '나눗셈 박사', '÷9', '#2FB5A3', '2단부터 9단까지 나눗셈 문제를 모두 풀기', P => range(8, i => P.kindsDone[`L5-${i + 2}`]).every(Boolean)],
+  ['꾸준함', 'days3', '3일 연속', '3일', '#5C7CFA', '3일 연속으로 문제 풀기', P => dayStreak(P) >= 3],
+  ['꾸준함', 'days7', '7일 연속', '7일', '#5C7CFA', '7일 연속으로 문제 풀기', P => dayStreak(P) >= 7],
+  ['꾸준함', 'days14', '14일 연속', '14일', '#5C7CFA', '14일 연속으로 문제 풀기', P => dayStreak(P) >= 14],
+  ['꾸준함', 'days30', '30일 연속', '30일', '#5C7CFA', '30일 연속으로 문제 풀기', P => dayStreak(P) >= 30],
+  ['꾸준함', 'solve50', '문제 풀기 50번', '50', '#5C7CFA', '50문제 풀기', P => P.solvedTotal >= 50],
+  ['꾸준함', 'solve100', '문제 풀기 100번', '100', '#5C7CFA', '100문제 풀기', P => P.solvedTotal >= 100],
+  ['꾸준함', 'perfect10', '스스로 정답 10번', '○10', '#E8615A', '한 번에 맞힌 문제 10개 모으기', P => P.perfectTotal >= 10],
+  ['꾸준함', 'ten-a-day', '하루 10문제', '10문', '#5C7CFA', '하루에 10문제 풀기', P => Object.values(P.log).some(x => x.n >= 10)],
   ['극복', 'grad1', '첫 졸업', '졸', '#B05F22', '자꾸 틀리는 문제 하나 졸업하기', P => P.gradTotal >= 1],
   ['극복', 'grad5', '졸업 5번', '졸5', '#B05F22', '자꾸 틀리는 문제 5번 졸업하기', P => P.gradTotal >= 5],
   ['단계·칭호', 'tier1', TITLES[1].name, '칭1', '#3E7A57', `${TITLES[1].name} 칭호 받기`, P => P.titleMax >= 1],
@@ -889,7 +913,7 @@ function addHist(a, op, b, text, pre) {
 }
 function markHist(a, op, b, m) {
   const h = P.hist.find(x => x.a === a && x.op === op && x.b === b);
-  if (h && (m === 'fo' || !h.m)) { h.m = m; saveP(); }
+  if (h && (m === 'fo' || m === 'written' || !h.m)) { h.m = m; saveP(); }
 }
 function vHist() {
   const now = new Date(), dk = t => { const d = new Date(t); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
@@ -899,7 +923,7 @@ function vHist() {
   let last = '', rows = '';
   P.hist.forEach((h, i) => {
     const g = label(h.t); if (g !== last) { rows += `<div class="hgrp">${g}</div>`; last = g; }
-    const tag = h.m === 'fo' ? '<span class="htag fo">★ 따라 풀기</span>' : h.m === 'ex' ? '<span class="htag ex">풀이 봄</span>' : '';
+    const tag = h.m === 'written' ? '<span class="htag fo">★ 직접 풀기</span>' : h.m === 'fo' ? '<span class="htag fo">★ 따라 풀기</span>' : h.m === 'ex' ? '<span class="htag ex">풀이 봄</span>' : '';
     rows += `<button class="hrow" data-act="hist-pick" data-i="${i}"><span class="he">${esc(comma(`${h.pre ? [h.pre[0].a, ...h.pre.map(x => x.b), h.b].join(` ${OPS[h.op]} `) : `${h.a} ${OPS[h.op]} ${h.b}`} = ${h.text}`))}</span><span class="ht">${tm(h.t)}</span>${tag}</button>`;
   });
   return `<div class="dim" data-act="hist-close"><section class="sheet anim" role="dialog" aria-modal="true" aria-label="계산 기록">
@@ -923,7 +947,9 @@ function toast(msg, ms = 2800) {
   const t = document.getElementById('toast'); t.innerHTML = msg; t.hidden = false;
   clearTimeout(toast.h); toast.h = setTimeout(() => { t.hidden = true; }, ms);
 }
-function go(v) { hush(); view = v; render(); try { app.querySelector('.scroll')?.scrollTo(0, 0); } catch (e) {} }
+function go(v) {
+  if (view === 'reward' && v !== 'notebook') notebook = null;
+  hush(); view = v; render(); try { app.querySelector('.scroll')?.scrollTo(0, 0); } catch (e) {} }
 
 function header() {
   const p = cur();
@@ -941,7 +967,7 @@ function tabs() {
 function render() {
   if (!R.profiles.length) { if (view !== 'pedit') startEdit(null); }
   else if (!cur()) { R.current = R.profiles[0].id; saveR(); P = loadP(R.current); }
-  const V = { who: vWho, pedit: vEdit, calc: vCalc, quiz: vQuiz, stamps: vStamps, parent: vParent, me: vMe, follow: vFollow, reward: vReward }[view] || vCalc;
+  const V = { who: vWho, pedit: vEdit, calc: vCalc, quiz: vQuiz, stamps: vStamps, parent: vParent, me: vMe, follow: vFollow, notebook: vNotebook, reward: vReward }[view] || vCalc;
   app.className = 'v-' + view;
   app.innerHTML = V();
   if (sheet) app.insertAdjacentHTML('beforeend', vSheet());
@@ -950,6 +976,7 @@ function render() {
   if (histOpen && view === 'calc') app.insertAdjacentHTML('beforeend', vHist());
   if (tlUpOpen) app.insertAdjacentHTML('beforeend', vTlUp());
   if (view === 'follow') bindBeads();
+  if (view === 'notebook') bindNotebook();
 }
 
 /* --- 계산기 --- */
@@ -979,6 +1006,8 @@ function vCalc() {
     if (lv > 0 && lv <= L) help = `<button class="btn soft" style="flex:1" data-act="explain">왜 ${esc(comma(C.res.text).replace('…', '나머지'))}일까? 풀이 보기</button>`;
     else help = `<button class="btn dis" style="flex:1" data-act="why-not" data-lv="${lv}">${lv > 0 ? `풀이는 ${lv}단계에서 열려요` : lv === -3 ? '0보다 작은 수는 아직 안 배워요' : lv === -1 ? '작은 수에서 큰 수는 아직 못 빼요' : lv === -2 ? '0으로는 나눌 수 없어요' : '수가 커서 답만 알려 줄게요'}</button>`;
   } else help = `<button class="btn dis" style="flex:1" data-act="hint-eq">계산하고 = 을 눌러 보세요</button>`;
+  const noteLevel = C.op && C.b && !chainOf() ? levelOf(Number(C.a), C.op, Number(C.b)) : 0;
+  const write = noteLevel > 0 && noteLevel <= L ? '<button class="btn line note-shortcut" title="직접 풀기" data-act="calc-write" aria-label="직접 풀기">✎</button>' : '';
   const k = (label, cls2, act, aria) => `<button class="key ${cls2}" data-act="${act}" data-k="${esc(label)}" aria-label="${aria || label}">${label}</button>`;
   const opKey = (op, sym, need, nm) => L >= need ? k(sym, 'op', 'op', nm).replace(`data-k="${sym}"`, `data-k="${op}"`) : `<button class="key lock" data-act="locked" data-lv="${need}" aria-label="${nm} 잠김">${sym}${LOCK}</button>`;
   return `${header()}
@@ -988,7 +1017,7 @@ function vCalc() {
     <div class="ex">${esc(exTxt)}</div>
     <div class="res ${cls}" aria-live="polite">${esc(resTxt)}</div>
   </div>
-  <div class="row" style="margin-top:14px;flex:none">${help}<button class="btn pri sq" data-act="say-eq" aria-label="소리로 듣기">${SPK}</button></div>
+  <div class="row" style="margin-top:14px;flex:none">${help}${write}<button class="btn pri sq" data-act="say-eq" aria-label="소리로 듣기">${SPK}</button></div>
   </div><div class="keys">
     ${k('C', 'op', 'clear', '모두 지우기')}${k('←', 'op', 'back', '한 칸 지우기')}${opKey('*', '×', 4, '곱하기')}${opKey('/', '÷', 5, '나누기')}
     ${['7', '8', '9'].map(d => k(d, '', 'digit')).join('')}${k('−', 'op', 'op', '빼기').replace('data-k="−"', 'data-k="-"')}
@@ -1054,6 +1083,340 @@ function vSheet() {
     </div></section></div>`;
 }
 
+/* 직접 풀기 — 종이와 필기 좌표를 400 × 380으로 고정해 화면 회전에도 획을 보존한다. */
+let notebook = null;
+function startNotebook(a, op, b) {
+  const ex = explain(a, op, b);
+  if (!ex || ex.level > unlocked()) return;
+  notebook = {
+    ex, back: view, miss: 0, mode: [3, 6].includes(ex.level) ? 'column' : 'free',
+    pages: { column: [], free: [] }, undo: { column: [], free: [] }, erasing: false, draft: null, message: '', step: -1
+  };
+  go('notebook');
+  speak(noteQuestion());
+}
+function noteQuestion() {
+  const { a, op, b } = notebook.ex;
+  return `${a} ${OPS[op]} ${b} = ?`;
+}
+function answerBoxes(ex) {
+  const division = ex.op === '/';
+  const digits = Math.max(String(ex.a).length, String(ex.b).length);
+  let count = digits;
+  if (ex.op === '+') count++;
+  if (ex.op === '*') count = String(ex.a).length + String(ex.b).length;
+  if (division) count = ex.level === 5 ? 1 : digits;
+  const total = count + Number(division);
+  const width = Math.min(104, 332 / total);
+  const left = (400 - total * width) / 2 + (division ? 0 : 14);
+  return range(total, i => ({ x: left + width * (i + .5), width, rem: i === count }));
+}
+const noteCanvas = '<canvas width="800" height="760" class="note-paper" aria-label="손글씨 공책"></canvas>';
+function vNotebook() {
+  const n = notebook, ex = n.ex;
+  const header = `<div class="hd" ${n.draft ? 'inert' : ''}><button class="btn line sq" data-act="note-back" aria-label="돌아가기">${BACK}</button>
+    <div class="ttl"><small>${n.step >= 0 ? '풀이 비교' : '직접 풀기'}</small><br>${noteQuestion()}</div>
+    <button class="btn soft sq" data-act="note-say" aria-label="다시 듣기">${SPK}</button></div>`;
+  if (n.step >= 0) {
+    const step = ex.steps[n.step];
+    return header + `<div class="scroll note-scroll">
+      <div class="note-compare"><div><h2>내 풀이</h2>${noteCanvas}<div class="big">내 답 · ${n.submitted}</div></div>
+      <div><h2>함께 풀기 · ${n.step + 1} / ${ex.steps.length}</h2>${drawVis(step.vis)}</div></div>
+      <div class="say">${step.text}</div>
+      <div class="row"><button class="btn line" data-act="note-prev" ${n.step ? '' : 'disabled'}>이전</button>
+      <button class="btn soft" data-act="note-next">${n.step + 1 === ex.steps.length ? '처음부터' : '다음 설명'}</button></div>
+      <button class="btn pri" data-act="note-back">${n.done ? '결과로 돌아가기' : '다시 풀기'}</button></div>`;
+  }
+  const column = n.mode === 'column';
+  return header + `<div class="scroll note-scroll note-edit">
+    ${[3,6].includes(ex.level) ? `<div class="seg"><button data-act="note-column" class="${column ? 'on' : ''}">세로셈</button>
+    <button data-act="note-free" class="${column ? '' : 'on'}">자유롭게 풀기</button></div>` : ''}
+    <div class="note-guide" role="status">${n.message || (ex.op === '/' ? '몫과 나머지를 써요. 딱 나누어지면 나머지는 0이에요.' : '일의 자리는 맨 오른쪽 칸에 써요.')}</div>
+    ${noteCanvas}
+    <div class="seg"><button data-act="note-pen" aria-pressed="${!n.erasing}" class="${n.erasing ? '' : 'on'}">연필</button>
+    <button data-act="note-erase" aria-pressed="${n.erasing}" class="${n.erasing ? 'on' : ''}">지우개</button>
+    <button data-act="note-undo">되돌리기</button></div>
+    ${n.miss ? '<button class="btn line" data-act="note-compare">내 풀이와 비교하기</button>' : ''}
+    <div class="row"><button class="btn soft" data-act="note-hint">힌트</button>
+    <button class="btn pri" style="flex:2" data-act="note-read">답 확인하기</button></div>
+    <button class="btn line" data-act="note-type">숫자판으로 답 입력</button>
+    </div>${n.draft ? noteDialog() : ''}`;
+}
+function drawPaper(canvas) {
+  const ctx = canvas.getContext('2d');
+  const { ex, mode, pages } = notebook;
+  const boxes = answerBoxes(ex);
+  ctx.setTransform(2, 0, 0, 2, 0, 0);
+  ctx.fillStyle = '#FFFDF6';
+  ctx.fillRect(0, 0, 400, 380);
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = '#EBE7DA';
+  ctx.beginPath();
+  for (let x = 0; x <= 400; x += 25) {
+    ctx.moveTo(x, 0); ctx.lineTo(x, 380);
+    ctx.moveTo(0, x); ctx.lineTo(400, x);
+  }
+  ctx.stroke();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#22302A';
+  if (mode === 'column') {
+    ctx.font = 'bold 54px sans-serif';
+    for (const [num, y] of [[ex.a, 145], [ex.b, 220]]) {
+      const digits = String(num).padStart(boxes.length);
+      boxes.forEach((box, i) => ctx.fillText(digits[i], box.x, y));
+    }
+    ctx.fillText(OPS[ex.op], 30, 220);
+    ctx.fillRect(16, 238, 368, 4);
+  }
+  boxes.forEach(({ x, width, rem }, i) => {
+    ctx.font = 'bold 16px sans-serif';
+    const place = NM[boxes.length - i - 1];
+    if (mode === 'column') ctx.fillText(place + '의 자리', x, 26);
+    else if (rem) ctx.fillText('나머지', x, 254);
+    else if (!i) ctx.fillText(ex.op === '/' ? '몫' : '내 답', x, 254);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(x - width/2 + 4, 266, width - 8, 100);
+    ctx.strokeStyle = '#74A788';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x - width/2 + 4, 266, width - 8, 100);
+    ctx.fillStyle = '#22302A';
+  });
+  ctx.lineCap = ctx.lineJoin = 'round';
+  ctx.lineWidth = 4.4;
+  ctx.strokeStyle = '#2359BD';
+  for (const stroke of pages[mode]) {
+    ctx.beginPath();
+    ctx.moveTo(...stroke[0]);
+    for (const point of stroke) ctx.lineTo(...point);
+    ctx.stroke();
+  }
+}
+function bindNotebook() {
+  const n = notebook;
+  const canvas = app.querySelector('.note-paper');
+  drawPaper(canvas);
+  if (n.draft) {
+    app.querySelector('.note-scroll').setAttribute('inert', '');
+    return;
+  }
+  if (n.step >= 0) return;
+  let pointer = null, stroke;
+  const page = n.pages[n.mode];
+  function addPoint(e) {
+    const rect = canvas.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * 400 / rect.width;
+    const y = (e.clientY - rect.top) * 380 / rect.height;
+    if (n.erasing) {
+      for (let i = page.length - 1; i >= 0; i--) {
+        if (page[i].some(([a,b]) => Math.hypot(a-x,b-y) < 13)) page.splice(i, 1);
+      }
+    } else {
+      const prev = stroke.at(-1);
+      if (prev) {
+        const steps = Math.ceil(Math.hypot(x-prev[0], y-prev[1]) / 4);
+        for (let i = 1; i < steps; i++) stroke.push([prev[0]+(x-prev[0])*i/steps, prev[1]+(y-prev[1])*i/steps]);
+      }
+      stroke.push([x,y]);
+    }
+    drawPaper(canvas);
+  }
+  canvas.onpointerdown = e => {
+    if (pointer !== null || e.button !== 0) return;
+    pointer = e.pointerId;
+    canvas.setPointerCapture(pointer);
+    const undo = n.undo[n.mode];
+    undo.push(page.slice());
+    if (undo.length > 50) undo.shift();
+    stroke = [];
+    if (!n.erasing) page.push(stroke);
+    addPoint(e);
+  };
+  canvas.onpointermove = e => { if (pointer === e.pointerId) addPoint(e); };
+  canvas.onpointerup = e => {
+    if (pointer !== e.pointerId) return;
+    addPoint(e);
+    pointer = null;
+  };
+  canvas.onpointercancel = canvas.onlostpointercapture = e => {
+    if (pointer === e.pointerId) pointer = null;
+  };
+}
+// 오프라인에서 숫자별 획의 모양을 비교한다. 채점할 정답은 인식에 사용하지 않는다.
+const digitShapes = [
+  ['40 20 02 05 18 39 58 66 63 51 40'],
+  ['20 29','02 20 29','03 30 39 09 69'],
+  ['02 11 30 51 62 54 07 09 69','02 10 40 61 63 09 69'],
+  ['01 20 50 61 53 34 55 67 59 19 08','00 60 24 54 66 58 39 18 07'],
+  ['40 06 66 46 40 49','00 06 66 46 41 49','20 05 65 45 40 49'],
+  ['60 10 04 23 43 65 67 49 19 08','60 00 04 44 65 68 49 09'],
+  ['50 21 03 07 19 49 68 65 44 24 06','61 40 10 03 07 29 58 67 55 24 05'],
+  ['00 60 19','02 00 60 39','00 60 25 05 55 25 19'],
+  ['34 12 11 30 51 52 34 05 07 19 49 67 65 34','34 03 01 20 50 61 63 34 15 06 18 39 58 66 55 34'],
+  ['64 44 24 03 01 20 50 62 66 49 19','60 20 01 03 24 44 62 69']
+];
+function normalizeInk(points) {
+  let xmin = Infinity, xmax = -Infinity, ymin = Infinity, ymax = -Infinity;
+  for (const [x,y] of points) {
+    xmin = Math.min(xmin,x); xmax = Math.max(xmax,x);
+    ymin = Math.min(ymin,y); ymax = Math.max(ymax,y);
+  }
+  const w = xmax-xmin, h = ymax-ymin;
+  const scale = Math.max(w, h, 1);
+  const unique = new Map();
+  for (const [x,y] of points) {
+    const col = Math.round(20 * (x-xmin-w/2) / scale);
+    const row = Math.round(20 * (y-ymin-h/2) / scale);
+    unique.set(32*col+row, [col,row]);
+  }
+  return [...unique.values()];
+}
+const digitSamples = digitShapes.map(group => group.map(shape => {
+  const corners = shape.split(' ').map(s => [+s[0], +s[1]]);
+  const points = [];
+  for (let i = 1; i < corners.length; i++) {
+    const [x,y] = corners[i-1], [u,v] = corners[i];
+    for (let j = 0; j <= 20; j++) points.push([x+(u-x)*j/20, y+(v-y)*j/20]);
+  }
+  return normalizeInk(points);
+}));
+function inkDistance(source, target) {
+  let sum = 0;
+  for (const [x,y] of source) {
+    let best = Infinity;
+    for (const [u,v] of target) best = Math.min(best, (x-u)**2 + (y-v)**2);
+    sum += best;
+  }
+  return sum / source.length;
+}
+function readDigit(points) {
+  if (!points.length) return '';
+  if (points.length > 12000) return '?';
+  const ys = points.map(p => p[1]);
+  if (Math.max(...ys)-Math.min(...ys) < 10) return '?';
+  const ink = normalizeInk(points);
+  let digit = '?', best = 18;
+  digitSamples.forEach((samples, d) => {
+    for (const sample of samples) {
+      const score = inkDistance(ink, sample) + inkDistance(sample, ink);
+      if (score < best) { best = score; digit = String(d); }
+    }
+  });
+  return digit;
+}
+function readAnswers(n) {
+  const points = n.pages[n.mode].flat().filter(([,y]) => y >= 260 && y <= 375);
+  const digits = answerBoxes(n.ex).map(box => readDigit(points.filter(([x]) => x >= box.x-box.width/2 && x < box.x+box.width/2)));
+  const remainder = n.ex.op === '/' ? digits.pop() : null;
+  const text = digits.join('');
+  return [text.includes('?') ? '' : text, remainder === '?' ? '' : remainder];
+}
+function enterAnswer(read) {
+  const n = notebook;
+  hush();
+  const values = read ? readAnswers(n) : ['', n.ex.op === '/' ? '' : null];
+  n.draft = { values, selected: values[0] && values[1] === '' ? 1 : 0, replace: true };
+  render();
+}
+function noteDialog() {
+  const {values, selected} = notebook.draft;
+  const division = values[1] !== null;
+  const fields = values.map((value,i) => value === null ? '' :
+    `<button class="${i === selected ? 'on' : ''}" data-act="note-field" data-i="${i}">${division ? (i ? '나머지' : '몫') : '내 답'} · ${value || '?'}</button>`).join('');
+  return `<div class="dim"><section class="sheet note-dialog" role="dialog" aria-modal="true" aria-label="내 답 확인">
+    <div class="big">${noteQuestion()}</div>
+    <b>내 답이 맞게 적혔나요?</b>
+    <div class="seg">${fields}</div>
+    <div class="muted">바꿀 칸을 누르고 숫자를 다시 입력해요.</div>
+    <div class="pad">${'1234567890'.split('').map(d => `<button class="key" data-act="note-digit" data-k="${d}">${d}</button>`).join('')}
+    <button class="key op" data-act="note-delete" aria-label="한 칸 지우기">←</button><button class="key op" data-act="note-clear">C</button></div>
+    <div class="row"><button class="btn line" data-act="note-close">다시 쓰기</button>
+    <button class="btn pri" data-act="note-submit" ${values.includes('') ? 'disabled' : ''}>채점하기</button></div>
+  </section></div>`;
+}
+function editAnswer(key) {
+  const d = notebook.draft;
+  const i = d.selected;
+  if (key === 'delete') d.values[i] = d.values[i].slice(0,-1);
+  else if (key === 'clear') d.values[i] = '';
+  else {
+    const value = d.replace ? '' : d.values[i];
+    if (value.length < (i ? 1 : 4)) d.values[i] = (value + key).replace(/^0+(?=\d)/, '');
+  }
+  d.replace = false;
+  render();
+}
+function notebookHint() {
+  const {a,op,b,level} = notebook.ex;
+  if (op === '+') {
+    if (level === 1) return `${a}부터 ${b}칸 더 세어 봐요.`;
+    if (level === 2) return `${Math.max(a,b)}에 몇 개를 더하면 10일까요?`;
+    return a%10 + b%10 >= 10 ? '일의 자리에서 10이 모이면 십의 자리에 1을 올려요.' : '오른쪽부터 같은 자리끼리 더해 봐요. 10이 모인 자리가 있나요?';
+  }
+  if (op === '-') return a%10 < b%10 && level > 1 ? '십의 자리 하나를 낱개 10개로 바꿔 봐요.' : `${a}에서 ${b}만큼 덜어 봐요.`;
+  if (op === '*') return level === 4 ? `${a}씩 ${b}묶음을 그려 볼까요?` : '큰 수를 자릿값에 따라 가르고 따로 곱해 봐요.';
+  return `${b}에 몇을 곱해야 ${a}${josa(a, '을')} 넘지 않고 가장 가까울까요? 남은 수는 ${b}보다 작아요.`;
+}
+function submitNotebook() {
+  const n = notebook;
+  if (!n.draft || n.done || n.draft.values.includes('')) return;
+  const [answer, rest] = n.draft.values;
+  const {a,op,b} = n.ex, result = compute(a,op,b);
+  n.submitted = answer + (rest === null ? '' : ' 나머지 ' + rest);
+  n.draft = null;
+  if (+answer === result.v && (rest === null || +rest === result.r)) {
+    n.done = true;
+    if (n.back === 'calc' && !C.res) keyEquals();
+    finishSolve(n);
+    return;
+  }
+  n.miss++;
+  SFX.bad();
+  n.message = '다시 살펴봐요. ' + notebookHint();
+  render();
+  speak(n.message);
+}
+function compareNote(step) {
+  const n = notebook;
+  n.step = (step + n.ex.steps.length) % n.ex.steps.length;
+  render();
+  speak(n.ex.steps[n.step].text);
+}
+function leaveNote() {
+  const n = notebook;
+  if (n.done) { n.step = -1; go('reward'); return; }
+  if (n.step >= 0) { n.step = -1; hush(); render(); return; }
+  if ((n.pages.free.length || n.pages.column.length) && !confirm('나가면 지금 쓴 내용이 사라져요. 나갈까요?')) return;
+  notebook = null;
+  go(n.back);
+}
+function noteAction(act, data) {
+  const n = notebook;
+  if (n.draft && !['note-field','note-delete','note-clear','note-digit','note-submit','note-close'].includes(act)) return;
+  if (act === 'note-back') return leaveNote();
+  if (act === 'note-say') return speak(n.step >= 0 ? n.ex.steps[n.step].text : noteQuestion() + ' ' + n.message, true);
+  if (act === 'note-compare') return compareNote(0);
+  if (act === 'note-prev') return compareNote(n.step-1);
+  if (act === 'note-next') return compareNote(n.step+1);
+  if (act === 'note-read' || act === 'note-type') return enterAnswer(act === 'note-read');
+  if (act === 'note-digit') return editAnswer(data.k);
+  if (act === 'note-delete') return editAnswer('delete');
+  if (act === 'note-clear') return editAnswer('clear');
+  if (act === 'note-submit') return submitNotebook();
+  if (act === 'note-close') n.draft = null;
+  if (act === 'note-field') { n.draft.selected = +data.i; n.draft.replace = true; }
+  if (act === 'note-column' || act === 'note-free') n.mode = data.act.slice(5);
+  if (act === 'note-pen' || act === 'note-erase') n.erasing = act === 'note-erase';
+  if (act === 'note-undo') {
+    const previous = n.undo[n.mode].pop();
+    if (previous) n.pages[n.mode] = previous;
+    else n.pages[n.mode].pop();
+  }
+  if (act === 'note-hint') { n.message = notebookHint(); speak(n.message, true); }
+  const top = act === 'note-hint' ? 0 : app.querySelector('.scroll').scrollTop;
+  render();
+  app.querySelector('.scroll').scrollTop = top;
+}
+
 /* --- 따라 풀기 --- */
 function startFollow(ex) {
   hush(); sheet = null;
@@ -1106,7 +1469,7 @@ function checkAnswer() {
 function nextTask() {
   if (view !== 'follow') return;
   FO.t++;
-  if (FO.t >= FO.ex.tasks.length) { finishFollow(); return; }
+  if (FO.t >= FO.ex.tasks.length) { finishSolve(FO); return; }
   setupTask(); render(); speakTask();
 }
 function moveBead() {
@@ -1160,9 +1523,9 @@ function recordSolve(ex, miss) {
   else if (w && ++w.streak >= 3) { delete P.weak[kd.key]; P.weakDone = [{ name: kd.name, d: today() }].concat(P.weakDone.filter(x => x.name !== kd.name)).slice(0, 5); lastGrad = kd.name; P.gradTotal++; }
 }
 let lastGrad = '';
-function finishFollow() {
-  const ex = FO.ex, key = `${ex.a}${ex.op}${ex.b}`, dy = daily(), cap = P.dailyCap || 0;
-  const earned = FO.miss === 0 ? 3 : FO.miss <= 2 ? 2 : 1;
+function finishSolve(session) {
+  const ex = session.ex, key = `${ex.a}${ex.op}${ex.b}`, dy = daily(), cap = P.dailyCap || 0;
+  const earned = session.miss === 0 ? 3 : session.miss <= 2 ? 2 : 1;
   let give = earned, why = '';
   if (dy.done.includes(key)) { give = 0; why = '이 계산은 오늘 벌써 별을 받았어요. 다른 계산으로 해 볼까요?'; }
   else if (cap && dy.stars + give > cap) { give = Math.max(0, cap - dy.stars); if (!give) why = '오늘 받을 수 있는 별을 다 받았어요. 내일 또 만나요!'; }
@@ -1172,21 +1535,21 @@ function finishFollow() {
     dy.done.push(key); dy.stars += give; P.starsTotal += give; P.wallet += give;
     while (P.wallet >= STARS_PER_STAMP) { P.wallet -= STARS_PER_STAMP; const fr = drawFriend(); P.stamps.push({ d: today(), e: `${ex.a} ${OPS[ex.op]} ${ex.b}`, f: [fr.d, fr.r] }); newFriends.push(fr); newStamp++; }
   }
-  recordSolve(ex, FO.miss);
+  recordSolve(ex, session.miss);
   P.titleMax = Math.max(P.titleMax || 0, tierOf());
   const newBadges = checkBadges();
   saveP();
-  if (FO.back === 'calc') markHist(ex.a, ex.op, ex.b, 'fo');
-  lastReward = { back: FO.back, ex, earned, give, why, newStamp, tierUp: tierOf() > tierBefore ? TITLES[tierOf()].name : '', lvUp: unlocked() > lvBefore ? unlocked() : 0, grad: lastGrad, newFriends, newBadges, friend: FRIENDS.filter(met).length > metBefore ? FRIENDS.filter(met).slice(-1)[0].name : '' };
+  if (session.back === 'calc') markHist(ex.a, ex.op, ex.b, session === notebook ? 'written' : 'fo');
+  lastReward = { written: session === notebook, back: session.back, ex, earned, give, why, newStamp, tierUp: tierOf() > tierBefore ? TITLES[tierOf()].name : '', lvUp: unlocked() > lvBefore ? unlocked() : 0, grad: lastGrad, newFriends, newBadges, friend: FRIENDS.filter(met).length > metBefore ? FRIENDS.filter(met).slice(-1)[0].name : '' };
   lastGrad = '';
-  if (FO.back === 'quiz' && quiz) quiz.done = true;
+  if (session.back === 'quiz' && quiz) quiz.done = true;
   view = 'reward'; render(); SFX.win();
   speak((give ? `딩동댕! 별 ${give}개를 받았어요.${newStamp ? ' 도장을 받았어요!' : ''}` : '다 풀었어요! ' + why) + (newBadges.length ? ` 새 배지 ${newBadges.map(b => b.name).join(', ')}!` : ''));
 }
 function vReward() {
   const r = lastReward, cap = P.dailyCap || 0;
   return `<div class="reward" style="overflow:auto">
-    <div style="color:#FFD54A;font-size:15px;font-weight:700">${r.ex.a} ${OPS[r.ex.op]} ${r.ex.b} = ${esc(r.ex.answerText)} · 따라 풀기 끝!</div>
+    <div style="color:#FFD54A;font-size:15px;font-weight:700">${r.ex.a} ${OPS[r.ex.op]} ${r.ex.b} = ${esc(r.ex.answerText)} · ${r.written ? '직접' : '따라'} 풀기 끝!</div>
     <div style="font-size:30px;font-weight:900">${r.give ? `딩동댕! 별 ${r.give}개` : '다 풀었어요!'}</div>
     <div class="star-row" style="align-items:flex-end">${range(3, i => STAR(i === 1 ? 64 : 50, i < r.give ? '#FFD54A' : '#4E6B5A')).join('')}</div>
     ${r.why ? `<div class="card" style="color:var(--ink);text-align:center;font-weight:700">${r.why}</div>` : ''}
@@ -1196,6 +1559,7 @@ function vReward() {
       <div class="star-row" aria-label="별 지갑 ${P.wallet} / ${STARS_PER_STAMP}">${range(STARS_PER_STAMP, i => STAR(26, i < P.wallet ? '#F5B700' : '#E3DDCC')).join('')}</div>
       <div class="muted" style="font-size:13px">도장 ${P.stamps.length}개 · 오늘 받은 별 ${daily().stars}${cap ? ' / ' + cap : ''}</div>
     </div>
+    ${r.written ? '<button class="btn line" style="width:100%" data-act="review-writing">내 풀이와 비교하기</button>' : ''}
     ${r.tierUp ? `<div class="card" style="width:100%;color:var(--ink);text-align:center;font-weight:900">새 칭호를 받았어요: ${r.tierUp}</div>` : ''}
     ${r.newBadges.map(b => `<div class="card row" style="width:100%;color:var(--ink)">${medal(b, 48)}<div style="flex:1"><b>새 배지: ${esc(b.name)}</b><div class="muted" style="font-size:13px">${esc(b.desc)}</div></div></div>`).join('')}
     ${r.grad ? `<div class="card" style="width:100%;color:var(--ink);text-align:center;font-weight:900">3번 연속 맞혔어요! <b>${esc(r.grad)}</b> 졸업!</div>` : ''}
@@ -1211,7 +1575,7 @@ function vStamps() {
   return `${header()}<div class="scroll">
     <div class="card"><div class="row"><b style="flex:1;font-size:17px">별 지갑</b><span class="muted" style="font-size:14px">별 ${STARS_PER_STAMP}개 = 도장 1개</span></div>
       <div class="star-row" style="margin-top:8px">${range(STARS_PER_STAMP, i => STAR(30, i < P.wallet ? '#F5B700' : '#E3DDCC')).join('')}</div>
-      <div class="muted" style="font-size:13px;margin-top:6px">오늘 받은 별 ${daily().stars}${P.dailyCap ? ' / ' + P.dailyCap : ''} · 별은 따라 풀기를 끝까지 하면 받아요</div></div>
+      <div class="muted" style="font-size:13px;margin-top:6px">오늘 받은 별 ${daily().stars}${P.dailyCap ? ' / ' + P.dailyCap : ''} · 문제를 끝까지 풀면 별을 받아요</div></div>
     <div class="card"><div class="row" style="margin-bottom:10px"><b style="flex:1;font-size:17px">${esc(cur().name)}의 도장판</b><span class="pill">${P.stamps.length}개</span></div>
       <div class="sgrid">${range(slots, i => { const s = P.stamps[i]; return s ? `<button class="stamp" style="transform:rotate(${(i * 37) % 21 - 10}deg)" data-act="stamp-info" data-i="${i}" aria-label="${i + 1}번째 도장, ${numName(s.f[0], s.f[1])}, ${esc(s.e)}">${numSVG(s.f[0], 40, s.f[1])}</button>` : '<div class="empty"></div>'; }).join('')}</div>
       <div class="muted" style="font-size:13px;margin-top:10px">${next !== undefined ? `다음 칭호 <b>${TITLES[t + 1].name}</b>까지 도장 ${next - P.stamps.length}개` : '가장 높은 칭호를 받았어요!'}${FRIENDS.some(f => !met(f)) ? ` · 도장 ${FRIENDS.find(f => !met(f)).meet}개가 되면 새 친구를 만나요` : ''}</div></div>
@@ -1245,12 +1609,13 @@ function vQuiz() {
   const tab = (m, t) => `<button class="${quiz.mode === m ? 'on' : ''}" data-act="quiz-mode" data-v="${m}">${t}</button>`;
   const board = (title) => `<div class="board" style="margin-top:2px"><div class="ex" style="text-align:center">${title}</div>
       <div class="res" style="text-align:center;font-size:64px">${quiz.a} ${OPS[quiz.op]} ${quiz.b}</div></div>
-    <button class="btn pri" data-act="quiz-follow">바로 따라 풀기 ${STAR(18, '#FFD54A')}</button>
+    <div class="row"><button class="btn pri" style="flex:1;padding:0 4px" data-act="quiz-write">✎ 직접 풀기</button>
+    <button class="btn pri" style="flex:1;padding:0 4px" data-act="quiz-follow">따라 풀기 ${STAR(18, '#FFD54A')}</button></div>
     <div class="row"><button class="btn soft" style="flex:1" data-act="quiz-explain">풀이 먼저 보기</button><button class="btn line" style="flex:1" data-act="quiz-new">${quiz.mode === 'weak' ? '다음 약한 문제' : '다른 문제'}</button></div>`;
   let body;
   if (quiz.mode === 'weak') {
     const w = P.weak[quiz.kind];
-    body = !w ? `<div class="card center"><b style="font-size:20px">자꾸 틀리는 문제가 없어요!</b><div class="muted">따라 풀기에서 틀린 계산이 생기면 여기에 모여요.</div></div>`
+    body = !w ? `<div class="card center"><b style="font-size:20px">자꾸 틀리는 문제가 없어요!</b><div class="muted">문제를 풀다가 틀린 계산이 생기면 여기에 모여요.</div></div>`
       : `<div class="say" style="background:var(--soft);font-size:15px"><b style="color:var(--ink)">${esc(w.name)}</b>${josa(w.name, '을')} 자주 헷갈렸어요. 3번 연속 맞히면 목록에서 빠져요.
           <div class="row" style="margin-top:6px;gap:6px">${range(3, i => `<span style="width:22px;height:22px;border-radius:50%;box-sizing:border-box;${i < w.streak ? 'background:var(--pri)' : 'border:2.5px dashed #C9A21E'}"></span>`).join('')}<b class="muted" style="margin-left:4px">${w.streak} / 3 연속 맞힘</b></div></div>
         ${board('다시 도전!')}
@@ -1380,11 +1745,11 @@ function vReport() {
   const top = Object.values(P.weak).sort((x, y) => y.n - x.n).slice(0, 3);
   const stat = (v, t) => `<div style="flex:1;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 4px;text-align:center"><div style="font-size:22px;font-weight:900">${v}</div><div class="muted" style="font-size:12px">${t}</div></div>`;
   return `<div class="row"><b style="font-size:20px;flex:1">${esc(cur().name)}의 기록</b><span class="muted" style="font-size:13px">최근 7일</span></div>
-    <div class="row" style="gap:8px">${stat(n, '따라 푼 문제')}${stat(n ? Math.round(100 * first / n) + '%' : '-', '한 번에 맞힘')}${stat(time, '논 시간')}</div>
-    <div class="card" style="padding:12px"><b>날짜별 따라 푼 문제</b>
-      <div style="display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:8px" role="img" aria-label="날짜별 따라 푼 문제 ${lg.map(x => x.w + ' ' + x.n).join(', ')}">${lg.map(x => `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span class="muted" style="font-size:11px">${x.n}</span><div style="width:22px;height:${Math.max(3, Math.round(x.n / mx * 80))}px;background:${x.n ? 'var(--pri)' : 'var(--lock)'};border-radius:6px 6px 2px 2px"></div><b style="font-size:12px">${x.w}</b></div>`).join('')}</div></div>
+    <div class="row" style="gap:8px">${stat(n, '푼 문제')}${stat(n ? Math.round(100 * first / n) + '%' : '-', '한 번에 맞힘')}${stat(time, '논 시간')}</div>
+    <div class="card" style="padding:12px"><b>날짜별 푼 문제</b>
+      <div style="display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:8px" role="img" aria-label="날짜별 푼 문제 ${lg.map(x => x.w + ' ' + x.n).join(', ')}">${lg.map(x => `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span class="muted" style="font-size:11px">${x.n}</span><div style="width:22px;height:${Math.max(3, Math.round(x.n / mx * 80))}px;background:${x.n ? 'var(--pri)' : 'var(--lock)'};border-radius:6px 6px 2px 2px"></div><b style="font-size:12px">${x.w}</b></div>`).join('')}</div></div>
     <div class="card" style="padding:12px;display:flex;flex-direction:column;gap:8px"><b>단계별 한 번에 맞힌 비율</b>
-      ${Object.keys(lvs).length ? Object.entries(lvs).sort((x, y) => x[0] - y[0]).map(([L, [t, f]]) => { const pc = Math.round(100 * f / t); return `<div class="row" style="gap:8px;font-size:14px"><span style="width:120px;flex:none">${L}단계 <span class="muted">(${t}문제)</span></span><div style="flex:1;height:12px;background:var(--lock);border-radius:6px;overflow:hidden"><div style="width:${pc}%;height:100%;background:${pc >= 80 ? 'var(--pri)' : 'var(--eq)'}"></div></div><b style="width:42px;text-align:right">${pc}%</b></div>`; }).join('') : '<span class="muted" style="font-size:14px">아직 따라 푼 문제가 없어요</span>'}</div>
+      ${Object.keys(lvs).length ? Object.entries(lvs).sort((x, y) => x[0] - y[0]).map(([L, [t, f]]) => { const pc = Math.round(100 * f / t); return `<div class="row" style="gap:8px;font-size:14px"><span style="width:120px;flex:none">${L}단계 <span class="muted">(${t}문제)</span></span><div style="flex:1;height:12px;background:var(--lock);border-radius:6px;overflow:hidden"><div style="width:${pc}%;height:100%;background:${pc >= 80 ? 'var(--pri)' : 'var(--eq)'}"></div></div><b style="width:42px;text-align:right">${pc}%</b></div>`; }).join('') : '<span class="muted" style="font-size:14px">아직 푼 문제가 없어요</span>'}</div>
     <div class="say" style="background:var(--soft);font-size:14px"><b style="color:var(--ink)">자꾸 틀리는 종류 TOP 3</b><br>${top.length ? top.map((w, i) => `${'①②③'[i]} ${esc(w.name)} (${w.n}번)`).join(' ') : '없어요. 잘하고 있어요!'}</div>
     <h2>설정</h2>`;
 }
@@ -1394,7 +1759,11 @@ app.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
   const act = el.dataset.act, d = el.dataset;
   if (el.classList.contains('dim') && e.target !== el) return;
+  if (act.startsWith('note-') && view === 'notebook') return noteAction(act, d);
   const A = {
+    'quiz-write': () => startNotebook(quiz.a, quiz.op, quiz.b),
+    'calc-write': () => startNotebook(Number(C.a), C.op, Number(C.b)),
+    'review-writing': () => { view = 'notebook'; compareNote(0); },
     tab: () => go(d.v),
     me: () => go('me'),
     digit: () => { SFX.tap(); keyDigit(d.k); render(); },
@@ -1498,7 +1867,7 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instal
 
 /* ========== 놀이 시간 정하기 (한자랑 놀자와 같은 타이머) ==========
    한 번에 놀 시간을 정함. 앱을 끄고 30분 안에 다시 켜면 이어서 재고, 그보다 오래 쉬면 새로 잼.
-   화면이 꺼져 있거나 다른 앱을 보는 동안에는 재지 않음. 따라 풀기 중이면 끝날 때까지 기다림 */
+   화면이 꺼져 있거나 다른 앱을 보는 동안에는 재지 않음. 문제를 푸는 중이면 끝날 때까지 기다림 */
 const TL_GAP = 30 * 60e3;
 let tlUpOpen = false, tlGate = null;
 const tlLeft = () => P.tlMin * 60e3 + (P.tlRun ? P.tlRun.extra - P.tlRun.used : 0);
@@ -1536,7 +1905,7 @@ function tlSection() {
       <div class="tlinfo"><div class="tlbig">한 번에 <b id="tlMinTx">${m}분</b></div>
         <small>빨간 판을 손가락으로 돌려서 정해요. 5분씩 맞춰져요 (5분 ~ 60분).</small>
         <div class="tlchips">${[15, 30, 45, 60].map(v => `<button class="${v === m ? 'on' : ''}" data-act="tl-min" data-tlm="${v}">${v}분</button>`).join('')}</div></div>
-      <div class="tlmode"><b>시간이 다 되면</b><small>따라 풀기 중이면 끝날 때까지 기다려 줘요</small>
+      <div class="tlmode"><b>시간이 다 되면</b><small>문제를 푸는 중이면 끝날 때까지 기다려 줘요</small>
         <div class="seg">${[['tell', '알려 주기만'], ['rest', '쉬게 하기']].map(([k, v]) => `<button class="${P.tlMode === k ? 'on' : ''}" data-act="tl-mode" data-v="${k}">${v}</button>`).join('')}</div></div>
     </div></div>`;
 }
@@ -1587,7 +1956,7 @@ setInterval(() => {
   const r = P.tlRun; r.used += dt; r.at = Date.now();
   if (now - tlSaved > 15000) { tlSaved = now; saveP(); }
   const el = document.getElementById('tlMini'); if (el) el.innerHTML = tlMiniHTML();
-  if (tlLeft() > 0 || view === 'follow' || tlUpOpen) return;
+  if (tlLeft() > 0 || view === 'follow' || (view === 'notebook' && !notebook.done) || tlUpOpen) return;
   if (P.tlMode === 'tell') { if (!r.told) { r.told = true; saveP(); hush(); toast(`놀이 시간이 다 됐어요. ${P.tlMin}분 동안 열심히 했어요. 이제 쉬어 볼까요?`, 6000); } return; }
   hush(); sheet = null; orientOpen = false; offStep = ''; tlUpOpen = true; saveP(); render();
 }, 1000);

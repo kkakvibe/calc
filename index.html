@@ -531,10 +531,12 @@ h2{font-size:17px;margin:4px 0 0}
 .free-sheet .pen-tools{display:grid;grid-template-columns:1fr 1fr 1.12fr 1.42fr;gap:4px}
 .free-sheet .pen-tools button{padding-inline:0;letter-spacing:-.5px}
 .summary-page .final-body .cheer:has(+.award-strip){margin-bottom:0}
-@media(orientation:portrait){
-.free-sheet .sheet-space{max-height:calc((min(var(--W),640px) - 36px)*.95 + 24px)}
-.free-sheet [data-act="note-grade"],.free-sheet .paper-buttons{margin-top:auto}
-}
+.free-sheet .sheet-space{display:flex;align-items:center;justify-content:center}
+.free-sheet .sheet-space .paper-area{flex:none;width:min(calc(100cqw - 4px),calc((100cqh - 6px)*var(--sheet-ratio,1.05263)))}
+.free-sheet .note-guide{min-height:48px}
+.free-sheet .note-guide .say{width:100%;background:transparent;font-size:17px}
+.free-sheet .paper-buttons{flex:none}
+
 @media(orientation:landscape) and (max-width:800px){
 .free-sheet .pen-tools button{font-size:13px}
 .free-sheet .paper-buttons button{font-size:15px;padding-inline:2px}
@@ -557,7 +559,7 @@ h2{font-size:17px;margin:4px 0 0}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.14.14.00';
+const VERSION = 'v26.12.14.14.12';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -1404,6 +1406,7 @@ function tabs() {
 }
 
 function render() {
+  freeSheetObserver?.disconnect();freeSheetObserver=null;
   closeInk();
   if (!R.profiles.length) { if (view !== 'pedit') startEdit(null); }
   else if (!cur()) { R.current = R.profiles[0].id; saveR(); P = loadP(R.current); }
@@ -1570,7 +1573,7 @@ function vSheet() {
     </div></section></div>`;
 }
 
-/* 직접 풀기 — 종이와 필기 좌표를 400 × 380으로 고정해 화면 회전에도 획을 보존한다. */
+/* 직접 풀기 — 기본 좌표는 400 × 380. 자유 연습장은 종이 높이도 함께 기록한다. */
 /* 생각하는 문제: 각 유형은 화면에 보이는 식, 허용 답, 힌트, 풀이를 함께 만든다. */
 const ideas = ['거꾸로 계산하기','사라진 숫자','곱셈과 나눗셈','틀린 계산 고치기','답 만들기','같은 답 찾기','이야기 문제','규칙 찾기'];
 function ideaProblem(type, level = unlocked(), random = Math.random) {
@@ -1741,7 +1744,7 @@ function hasWork(n) { return hasInk(n) || Boolean(n.submitted && (n.ex.blank || 
 function savePage(n, status) {
   if (!hasWork(n)) return false;
   const {a,op,b,type,question,prompt,task,answer,level}=n.ex;
-  const page={time:Date.now(), status, mode:n.mode, plain:n.plain, submitted:n.submitted,
+  const page={time:Date.now(), status, mode:n.mode, plain:n.plain, sheetH:n.ex.blank?paperHeight(n):undefined, submitted:n.submitted,
     ex:{a,op,b,type,question,prompt,task,answer,level,blank:n.ex.blank,source:n.ex.source},
     free:compactInk(n.pages.free), column:compactInk(n.pages.column)};
   for(const key of ['free','column']){
@@ -1774,7 +1777,7 @@ function restorePage(page) {
       for(const i of extras||[])if(strokes[i])extraInk.set(strokes[i],choice.parts[0]);
     }
   }
-  return {ex:page.ex,mode:page.mode,plain:page.plain,pages};
+  return {ex:page.ex,mode:page.mode,plain:page.plain,sheetH:paperHeight(page),pages};
 }
 function pageTitle(ex) {
   if (ex.blank) return '자유 연습장';
@@ -2327,6 +2330,7 @@ function startNotebook(ex, back=view, copy=null) {
     if(ex.blank)notebook.originalInk=new Set(copy.pages.free);
     notebook.mode=copy.mode;
     notebook.plain=!!copy.plain;
+    notebook.sheetH=paperHeight(copy);
     notebook.submitted=copy.submitted;
     notebook.message=copy.submitted || '';
     notebook.clean=true;
@@ -2406,18 +2410,43 @@ function vNotebook() {
     <button class="btn line" data-act="note-type">숫자판으로 답 입력</button>`}
     </div>${n.draft ? noteDialog() : ''}`;
 }
+// 첫 획을 쓰기 전까지는 화면에 맞추고 이후에는 저장과 회전에도 같은 좌표계를 쓴다.
+let freeSheetObserver;
+function paperHeight(n){
+  return n.ex.blank && Number.isFinite(n.sheetH) && n.sheetH>=160 && n.sheetH<=1400?n.sheetH:380;
+}
+function sizeFreeSheet(canvas,n){
+  const area=canvas.closest?.('.paper-area'),space=area?.closest('.sheet-space');
+  if(!space)return;
+  const resize=()=>{
+    if(!canvas.isConnected || n!==notebook)return;
+    if(!n.pages.free.length && !n.undo.free.length && !n.draft && !n.ex.copy){
+      const w=space.clientWidth-4,h=space.clientHeight-6;
+      if(w>0 && h>0)n.sheetH=Math.max(160,Math.min(1400,Math.floor(400*h/w)));
+    }
+    area.style.setProperty('--sheet-ratio',400/paperHeight(n));
+    if(canvas.height!==paperHeight(n)*2)drawPaper(canvas,n);
+  };
+  resize();
+  if(typeof ResizeObserver!=='undefined'){
+    freeSheetObserver=new ResizeObserver(resize);
+    freeSheetObserver.observe(space);
+  }
+}
 function drawPaper(canvas, paper=notebook) {
+  const h=paperHeight(paper);
+  if(canvas.height!==2*h)canvas.height=2*h;
   const ctx = canvas.getContext('2d');
   const { ex, mode, pages } = paper;
   const boxes = answerBoxes(ex);
   ctx.setTransform(2, 0, 0, 2, 0, 0);
   ctx.fillStyle = '#FFFDF6';
-  ctx.fillRect(0, 0, 400, 380);
+  ctx.fillRect(0, 0, 400, h);
   ctx.lineWidth = 1;
   ctx.strokeStyle = '#EBE7DA';
   ctx.beginPath();
-  for (let x = 0; !paper.plain && x <= 400; x += 25) {
-    ctx.moveTo(x, 0); ctx.lineTo(x, 380);
+  for (let x = 0; !paper.plain && x <= Math.max(h,400); x += 25) {
+    ctx.moveTo(x, 0); ctx.lineTo(x, h);
     ctx.moveTo(0, x); ctx.lineTo(400, x);
   }
   ctx.stroke();
@@ -2749,7 +2778,7 @@ function paintInk(all){
     (n.ex.blank?'<div class="ink-nums all signs">'+['+','-','*','/','='].map(v=>btn(v,OPS[v]||v,current===v)).join('')+'</div>':'')+
     '<div class="ink-tools">'+btn(all?'few':'more',all?'후보 보기':'다른 숫자')+btn('redo','다시 쓰기')+'</div>';
   const z=Number(document.documentElement.style.zoom)||1;
-  const r=canvas.getBoundingClientRect(),x=(r.left+r.width*m.x/400)/z,top=(r.top+r.height*m.t/380)/z,bottom=(r.top+r.height*m.b/380)/z;
+  const r=canvas.getBoundingClientRect(),x=(r.left+r.width*m.x/400)/z,top=(r.top+r.height*m.t/paperHeight(n))/z,bottom=(r.top+r.height*m.b/paperHeight(n))/z;
   const vw=innerWidth/z,vh=innerHeight/z;
   el.style.maxHeight='';el.style.overflowY='';
   const w=el.offsetWidth,h=el.offsetHeight;
@@ -2811,6 +2840,7 @@ function bindNotebook() {
   const n = notebook;
   warmPersonal();
   const canvas = app.querySelector('.note-paper');
+  if(n.ex.blank)sizeFreeSheet(canvas,n);
   drawPaper(canvas);
   if (n.draft) {
     app.querySelector('.note-scroll').setAttribute('inert', '');
@@ -2823,7 +2853,7 @@ function bindNotebook() {
   function addPoint(e, rect) {
     if (!Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return;
     const x = (e.clientX - rect.left) * 400 / rect.width;
-    const y = (e.clientY - rect.top) * 380 / rect.height;
+    const y = (e.clientY - rect.top) * paperHeight(n) / rect.height;
     if (n.erasing) {
       for (let i = page.length - 1; i >= 0; i--) {
         if (page[i].some(([a,b]) => Math.hypot(a-x,b-y) < 13)) page.splice(i, 1);

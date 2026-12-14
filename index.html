@@ -311,6 +311,17 @@ h2{font-size:17px;margin:4px 0 0}
 .sample-list small{display:block;font-size:12px}
 .sample-list button[aria-pressed=true]{background:var(--pri);color:white;border-color:var(--pri)}
 #sample-pen{width:min(100%,300px,42vh);height:auto;flex:none;align-self:center;background:linear-gradient(to right,transparent 49.8%,#ebe7da 50%,transparent 50.4%),linear-gradient(transparent 49.8%,#ebe7da 50%,transparent 50.4%),white;touch-action:none;border-radius:18px;box-shadow:0 0 0 2px #74a788}
+.ink-shelf>*{flex-shrink:0}
+.ink-shelf h2{font-size:17px;margin:4px 0 0}
+.ink-shelf small{font-size:13px;line-height:1.5;color:#52635c}
+.ink-shelf .sample-list button[aria-pressed=true] small{color:white}
+.ink-pairs{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0;font-size:14px}
+.ink-pairs button{background:var(--soft);color:var(--deep);border-radius:12px;padding:10px;font-weight:800}
+.ink-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.ink-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 8px;gap:5px;background:white;border:2px solid var(--line);border-radius:17px}
+.ink-card svg{width:100%;height:90px;background:#fffdf5;border-radius:10px}
+.ink-card b{font-size:14px;color:var(--deep)}
+.ink-card .btn{min-height:40px;height:40px;width:100%;margin-top:auto;font-size:15px}
 </style>
 </head>
 <body>
@@ -319,7 +330,7 @@ h2{font-size:17px;margin:4px 0 0}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.14.09.25';
+const VERSION = 'v26.12.14.10.05';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -1182,7 +1193,7 @@ function render() {
   if (view === 'follow') bindBeads();
   if (view === 'notebook') bindNotebook();
   if (view==='parent' && parentOk && penSetup && !journal)bindSamples();
-  if (view!=='parent' || !parentOk)penSetup=null;
+  if (view!=='parent' || !parentOk){penSetup=null;inkShelf=null;}
 }
 
 /* --- 계산기 --- */
@@ -2453,6 +2464,7 @@ function openDoubleCurve(points){
   return upper-waist>.36 && lower>.67 && lower-path.at(-1)[0]>.32;
 }
 // 획을 이동 거리 기준으로 다시 나눠 펜 속도와 글자 크기의 영향을 줄인다.
+const sourceStroke=new WeakMap();
 function penShape(parts){
   const all=parts.flat();
   if(!all.length || all.length>12000 || parts.length>4)return null;
@@ -2475,6 +2487,7 @@ function penShape(parts){
       }
     }
   }
+  sourceStroke.set(shape,parts[0]);
   return shape;
 }
 // 이동 순서를 유지하며 대응점이 앞뒤로 세 자리까지 달라지는 것을 허용한다.
@@ -2515,7 +2528,7 @@ for(const top of [[[0,20],[50,0]],[[0,0],[50,0]]]){
 function penMemory(){
   if(typeof store==='undefined' || typeof R==='undefined' || !R?.current)return [];
   const list=store.get('pen.'+R.current,[]);
-  return Array.isArray(list)?list.filter(e=>e && /^\d$/.test(e.d) && Array.isArray(e.p) && e.p.length<=192 && e.p.every(Number.isFinite)).slice(0,80):[];
+  return Array.isArray(list)?list.filter(e=>e && /^\d$/.test(e.d) && Array.isArray(e.p) && [48,96,144,192].includes(e.p.length) && e.p.every(Number.isFinite)).slice(0,80):[];
 }
 function pathVote(shape,examples,limit,margin){
   let best=Infinity,second=Infinity,digit='';
@@ -2697,19 +2710,26 @@ function shapeFeature(p){
 function personalBank(){
   return penMemory().concat(typeof registeredInk==='function'?registeredInk():[]);
 }
-function personalVote(shape,bank){
+// 같은 프로필에서 같은 오인을 반복해서 고친 경우에만 유사 글씨의 순위를 조정한다.
+function personalVote(shape,bank,from){
   const q=bank.length?shapeFeature(shape):null;
   if(!q)return {};
-  const best={};
+  const best={},support={};
   for(const e of bank){
     const v=shapeFeature(e.p);
     if(!v)continue;
     let s=0;for(let i=0;i<v.length;i++)s+=q[i]*v[i];
     if(!(best[e.d]>=s))best[e.d]=s;
+    const count=correctionCount(e,from);
+    if(count && s>=INK_NEAR && e.d!==from)support[e.d]=(support[e.d]||0)+count;
   }
   const [[digit,top]=[],[,next]=[]]=Object.entries(best).sort((a,b)=>b[1]-a[1]);
   if(!digit)return {};
-  return {near:top>=INK_NEAR?digit:'',sure:top>=INK_SAME && top-(next??0)>=INK_GAP?digit:'',top};
+  const count=support[digit]||0;
+  const boost=count>=2?Math.min(.075,.035+.01*(count-2)):0;
+  const clear=top-(next??0)>=INK_GAP;
+  return {near:top>=INK_NEAR?digit:'',sure:clear && top+boost>=INK_SAME?digit:'',top,
+    promoted:clear && top<INK_SAME && top+boost>=INK_SAME};
 }
 function penResult(parts){
   const features=penFeatures(parts);
@@ -2723,8 +2743,8 @@ function penResult(parts){
   const shape=penShape(parts);
   const personal=typeof registeredInk==='function'?registeredInk():[];
   const bank=penMemory().concat(personal);
-  const mine=personalVote(shape,bank);
-  const known=pathVote(shape,bank,7,1.5)||pathVote(shape,personal,10,2)||mine.sure||'';
+  const mine=personalVote(shape,bank,String(first));
+  const known=pathVote(shape,personal,7,1.5)||pathVote(shape,bank,7,1.5)||pathVote(shape,personal,10,2)||mine.sure||'';
   const curve=first===7 && parts.length===1 && openDoubleCurve(parts[0])?'3':'';
   // If the pen briefly lifts on a continuous stroke, also compare the joined path.
   const joined=[];
@@ -2740,7 +2760,7 @@ function penResult(parts){
   // 확신: 세 모델 중 둘 이상과 CNN이 같은 답을 높게 보거나, CNN의 답이 아이가 확인해 준 글씨와 같을 때.
   const models=combined[first]>=.9 && votes.length===3 && votes.filter(d=>d===first).length>=2 && (!mine.near || mine.near===String(first));
   const mineAgrees=mine.sure===String(first) && net && rank(net.p)[0]===first;
-  const sure=choices[0]===String(first) && Boolean(net) && rank(net.p)[0]===first && (models || mineAgrees) && (!alt || alt===String(first));
+  const sure=!mine.promoted && choices[0]===String(first) && Boolean(net) && rank(net.p)[0]===first && (models || mineAgrees) && (!alt || alt===String(first));
   return {choices,sure,top:known?1:combined[first]};
 }
 const penChoices=new WeakMap();
@@ -2890,7 +2910,7 @@ function changedInk(d){
     const text=d.values[i],old=d.initial[i];
     if(!text || text.length!==row.length || old?.length!==row.length)return;
     row.forEach((p,j)=>{
-      if(p && text[j]!==old[j])list.push({d:text[j],p});
+      if(p && text[j]!==old[j])list.push({d:text[j],p,from:old[j],source:'key'});
     });
   });
   return list;
@@ -2900,15 +2920,40 @@ function memoryOption(d){
   if(!changes.length)return '';
   return `<button class="btn line" data-act="note-remember" aria-pressed="${!!d.remember}">${d.remember?'☑':'☐'} 맞으면 고친 글씨 ${changes.map(e=>e.d).join(', ')} 기억하기</button>`;
 }
+// 같은 종이에 같은 글씨를 여러 번 채점해도 학습 횟수는 한 번만 올린다.
+const learnedStrokes=new WeakSet();
+function correctionCount(item,from){
+  const v=item.fixes?.[from];
+  return Number.isSafeInteger(v) && v>0 ? Math.min(999,v):0;
+}
+function rememberedStrength(item){
+  return range(10,i=>correctionCount(item,String(i))).reduce((a,b)=>a+b,0);
+}
 function rememberInk(items){
   if(!items.length)return true;
-  let list=penMemory();
+  const list=penMemory(),added=[];
   for(const item of items){
-    list=list.filter(e=>penDistance(item.p,e.p)>1);
-    if(list.filter(e=>e.d===item.d).length>=8)list.splice(list.map(e=>e.d).lastIndexOf(item.d),1);
-    list.unshift({d:item.d,p:item.p});
+    const key=sourceStroke.get(item.p);
+    if(!item.p || !/^\d$/.test(item.d) || (key && (learnedStrokes.has(key)||added.includes(key))))continue;
+    const from=item.from;
+    const corrected=/^\d$/.test(from) && from!==item.d;
+    const same=list.findIndex(e=>e.d===item.d && penDistance(e.p,item.p)<=1);
+    const old=same>=0?list[same]:null;
+    if(same>=0)list.splice(same,1);
+    const fixes={...old?.fixes};
+    if(corrected)fixes[from]=Math.min(999,correctionCount(old||{},from)+1);
+    // 비슷한 모양의 다른 숫자 자료를 임의로 지우지 않는다.
+    const retained=list.filter(e=>e.d===item.d);
+    if(retained.length>=8){
+      const weakest=retained.reduce((a,b)=>rememberedStrength(b)<=rememberedStrength(a)?b:a);
+      list.splice(list.indexOf(weakest),1);
+    }
+    list.unshift({d:item.d,p:item.p,fixes,source:item.source});
+    if(key)added.push(key);
   }
-  return store.set('pen.'+R.current,list.slice(0,80));
+  if(!store.set('pen.'+R.current,list.slice(0,80)))return false;
+  for(const p of added)learnedStrokes.add(p);
+  return true;
 }
 function learnCorrection(d){
   if(!d.remember)return;
@@ -2919,24 +2964,22 @@ function learnCorrection(d){
     d.initial=d.values.slice();
   }
 }
-// 정답으로 채점된 답과 식에서, 풍선창으로 아이가 직접 고른 글씨를 자동으로 기억한다.
-// 모델이 틀렸던 글씨는 늘 기억하고, 처음부터 맞게 읽은 글씨는 숫자마다 3개까지만 모은다.
 function learnConfirmed(d){
   const n=notebook;
-  if(!d?.shapes || !n)return;
+  if(!d?.shapes || !n || P.inkAutoLearn===false)return;
   const page=n.pages[n.mode];
-  const picks=selectedMarks(page).filter(c=>/^\d$/.test(c.value)).map(c=>({c,p:penShape(c.parts)})).filter(x=>x.p);
-  if(!picks.length)return;
   const bank=penMemory(),items=[];
   d.shapes.forEach((row,i)=>{
     const text=d.values[i];
     if(!text || text.length!==row.length)return;
     row.forEach((p,j)=>{
-      const pick=p && picks.find(x=>x.c.value===text[j] && penDistance(x.p,p)===0);
-      if(!pick)return;
-      const fixed=pick.c.original && pick.c.original!==pick.c.value;
+      const stroke=p && sourceStroke.get(p);
+      if(!stroke || learnedStrokes.has(stroke) || n.originalInk?.has(stroke))return;
+      const c=penChoices.get(stroke);
+      if(!completeMark(c,page) || c.value!==text[j])return;
+      const fixed=c.original && c.original!==c.value;
       const have=bank.filter(e=>e.d===text[j]).length+items.filter(e=>e.d===text[j]).length;
-      if(fixed || have<3)items.push({d:text[j],p});
+      if(fixed || have<3)items.push({d:text[j],p,from:c.original,source:'pick'});
     });
   });
   rememberInk(items);
@@ -3523,6 +3566,73 @@ function saveEdit() {
 }
 
 /* --- 부모님 --- */
+let inkShelf=null;
+function inkPicture(item){
+  const lines=shapeStrokes(item.p).map(path=>'<polyline points="'+path.map(([x,y])=>x+','+y).join(' ')+'"/>').join('');
+  return '<svg viewBox="-92 -12 184 124" role="img" aria-label="숫자 '+Number(item.d)+' 필체" fill="none" stroke="#2359BD" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">'+lines+'</svg>';
+}
+function inkSummary(){
+  const edges=new Map();
+  for(const e of penMemory())for(let i=0;i<10;i++){
+    const count=correctionCount(e,i),pair=i+' → '+e.d;
+    if(count)edges.set(pair,(edges.get(pair)||0)+count);
+  }
+  return [...edges].sort((a,b)=>b[1]-a[1]);
+}
+function shelfScreen(){
+  const digit=inkShelf.d,bank=penMemory(),samples=registeredInk(),edges=inkSummary();
+  const filters=range(10,i=>{
+    const count=bank.concat(samples).filter(e=>e.d===String(i)).length;
+    return '<button data-act="shelf-digit" data-v="'+i+'" aria-pressed="'+(digit===String(i))+'">'+i+'<small>'+count+'개</small></button>';
+  }).join('');
+  function group(items,type,title){
+    const cards=[];
+    items.forEach((e,i)=>{
+      if(e.d!==digit)return;
+      const fixes=range(10,k=>correctionCount(e,k)?k+' → '+digit+' · '+correctionCount(e,k)+'회':'').filter(Boolean);
+      const tag=type==='sample'?'직접 등록':e.source==='key'?'숫자판 교정':e.source==='pick'?'풍선창 선택':'이전 기록';
+      cards.push(`<div class="ink-card">${inkPicture(e)}<small>${tag}</small>${fixes.length?'<b>'+fixes.join('<br>')+'</b>':''}<button class="btn line" data-act="shelf-remove" data-type="${type}" data-i="${i}" aria-label="${title} ${digit}의 ${cards.length+1}번째 글씨 삭제">삭제</button></div>`);
+    });
+    if(!cards.length)return '';
+    return '<h2>'+title+' · '+cards.length+'개</h2><div class="ink-cards">'+cards.join('')+'</div>';
+  }
+  const groups=group(samples,'sample','직접 등록한 글씨')+group(bank,'learn','학습한 글씨');
+  return `<div class="hd"><button class="btn line sq" data-act="shelf-back" aria-label="돌아가기">${BACK}</button><div class="ttl">손글씨 관리</div></div>
+    <div class="scroll ink-shelf">
+      <div class="card"><b>${esc(cur().name)}의 교정 기록</b>
+      <div class="ink-pairs">${edges.length?edges.slice(0,3).map(([pair,count])=>'<button data-act="shelf-digit" data-v="'+pair.at(-1)+'">'+pair+' · '+count+'회</button>').join(''):'아직 교정 기록이 없어요.'}</div>
+      <small>저장된 글씨에서 처음 읽은 숫자 → 확인한 숫자 순으로 보여 줘요. 예시를 삭제하면 해당 횟수도 빠져요.</small></div>
+      <div class="sample-list">${filters}</div>
+      <div class="muted">숫자 ${digit}의 글씨가 맞는지 확인해 주세요.</div>
+      ${groups||'<div class="say">이 숫자에 저장된 글씨가 없어요.</div>'}
+      <button class="btn soft" data-act="shelf-add">숫자 ${digit} 등록 화면 열기</button>
+      <small>미리보기는 저장된 획을 같은 크기로 맞춘 모습이에요. 글씨를 지워도 수학 공책과 학습 기록은 유지돼요.</small>
+    </div>`;
+}
+function shelfAction(act,d){
+  if(!parentOk || view!=='parent' || !R.current)return;
+  if(act==='shelf-open'){
+    const first=inkSummary()[0]?.[0].at(-1)||penMemory()[0]?.d||registeredInk()[0]?.d||'0';
+    inkShelf={d:first,owner:R.current};
+  }else if(!inkShelf || inkShelf.owner!==R.current)return;
+  else if(act==='shelf-back')inkShelf=null;
+  else if(act==='shelf-digit' && /^[0-9]$/.test(d.v))inkShelf.d=d.v;
+  else if(act==='shelf-add'){
+    penSetup={owner:R.current,d:inkShelf.d,parts:[]};inkShelf=null;
+  }else if(act==='shelf-remove'){
+    if(!['sample','learn'].includes(d.type))return;
+    const sample=d.type==='sample',items=sample?registeredInk():penMemory(),i=Number(d.i);
+    if(!Number.isInteger(i)||items[i]?.d!==inkShelf.d)return;
+    if(!confirm('선택한 숫자 '+inkShelf.d+'의 글씨 한 개를 지울까요?'))return;
+    const [removed]=items.splice(i,1);
+    if(!store.set((sample?'samples.':'pen.')+R.current,items))return;
+    shapeFeatureCache.delete(removed.p.join(','));
+  }
+  const top=act==='shelf-remove'?app.querySelector('.ink-shelf')?.scrollTop:0;
+  render();
+  if(top)app.querySelector('.ink-shelf').scrollTop=top;
+}
+
 let penSetup=null;
 function registeredInk(){
   if(typeof store==='undefined'||typeof R==='undefined'||!R?.current)return [];
@@ -3598,6 +3708,7 @@ function sampleAction(act,v){
 
 let gate = null;
 function vParent() {
+  if(parentOk && inkShelf && inkShelf.owner===R.current)return shelfScreen();
   if(parentOk && penSetup?.owner===R.current && penSetup)return sampleScreen();
   if (!parentOk) {
     gate = gate || { a: 12 + Math.floor(Math.random() * 8), b: 3 + Math.floor(Math.random() * 6) };
@@ -3613,8 +3724,10 @@ function vParent() {
     <div class="set"><div class="row"><div style="flex:1"><b>읽어 주기</b><br><small>풀이와 문제를 소리로 읽어 줘요${canSpeak ? '' : ' (이 기기에서는 쓸 수 없어요)'}</small></div>${tg('t-voice', G.voice, '읽어 주기')}</div></div>
     <div class="set"><div class="row"><div style="flex:1"><b>효과음</b><br><small>버튼, 정답, 도장 소리</small></div>${tg('t-sfx', G.sfx, '효과음')}</div></div>
     <div class="set"><b>내 글씨 등록 · ${registeredInk().length} / 30</b><small>아이의 숫자를 직접 등록하면 비슷한 글씨를 읽을 때 먼저 참고해요.</small><button class="btn soft" data-act="sample-open">내 글씨 등록하기</button></div>
-    <div class="set"><b>기억한 손글씨 · ${penMemory().length}개</b><small>풍선창에서 고른 글씨는 답이 맞으면 자동으로 기억해요. 숫자판으로 고친 글씨는 기억하기를 선택했을 때만 저장해요. 이 기기에만 저장해요.</small>
-    ${penMemory().length?'<button class="btn line" data-act="pen-reset">기억한 글씨 지우기</button>':''}</div>
+    <div class="set"><div class="row"><div style="flex:1"><b>손글씨 자동 학습</b><br><small>풍선창에서 고른 숫자는 답이 맞을 때만 기억해요. 꺼도 이전 글씨와 직접 등록한 글씨는 그대로 사용해요.</small></div>${tg('ink-learn',P.inkAutoLearn!==false,'손글씨 자동 학습')}</div>
+      <small>숫자판으로 고친 글씨는 기억하기를 선택하고 맞혔을 때만 저장해요. 모든 글씨는 이 기기에만 남아요.</small>
+      <button class="btn soft" data-act="shelf-open">손글씨 관리 · ${penMemory().length+registeredInk().length}개</button>
+      ${penMemory().length?'<button class="btn line" data-act="pen-reset">학습한 글씨만 모두 지우기</button>':''}</div>
     <div class="set"><b>손글씨 확인</b><small>항상 확인은 글씨를 쓰고 잠시 쉬면 후보가 떠요. 스마트 확인은 세 모델이 같은 숫자로 확신하지 못할 때 보여 줘요. 자동 인식에서도 쓴 숫자를 누르면 바꿀 수 있어요.</small>
       ${seg('ink-mode',inkMode(),[['always','항상 확인'],['smart','스마트 확인'],['auto','자동 인식']])}</div>
     ${tlSection()}
@@ -3661,6 +3774,7 @@ app.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
   const act = el.dataset.act, d = el.dataset;
   if (el.classList.contains('dim') && e.target !== el) return;
+  if (act.startsWith('shelf-'))return shelfAction(act,d);
   if (act.startsWith('sample-'))return sampleAction(act,d.v);
   if (act.startsWith('journal-')) return journalAction(act,d);
   if (act.startsWith('note-') && view === 'notebook') return noteAction(act, d);
@@ -3751,8 +3865,13 @@ app.addEventListener('click', e => {
     cap: () => { P.dailyCap = Number(d.v); saveP(); render(); },
     startlv: () => { P.startLv = Number(d.v); saveP(); clearLesson(); render(); },
     'pp-edit': () => { if (d.id !== R.current) { clearLesson(); R.current = d.id; saveR(); P = loadP(d.id); } startEdit(d.id); render(); },
+    'ink-learn': () => {
+      if(view!=='parent'||!parentOk)return;
+      const top=app.querySelector('.scroll').scrollTop;
+      P.inkAutoLearn=P.inkAutoLearn===false;saveP();render();app.querySelector('.scroll').scrollTop=top;
+    },
     'ink-mode': () => {if(view==='parent' && parentOk && ['auto','always','smart'].includes(d.v)){P.inkMode=d.v;saveP();render();}},
-    'pen-reset': () => { if(view==='parent' && confirm('지금 프로필에서 기억한 손글씨만 지울까요?')){store.del('pen.'+R.current);render();} },
+    'pen-reset': () => { if(view==='parent' && parentOk && confirm('학습한 글씨와 교정 횟수를 모두 지울까요? 직접 등록한 글씨는 유지돼요.')){store.del('pen.'+R.current);render();} },
     'pp-del': () => {
       const x = R.profiles.find(p => p.id === d.id);
       if (!confirm(`${x.name}을(를) 지울까요? 별과 도장, 수학 공책도 모두 지워져요.`)) return;

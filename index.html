@@ -418,6 +418,18 @@ h2{font-size:17px;margin:4px 0 0}
 .cap-labels button:last-child{font-size:24px}
 .cap-labels button[aria-pressed=true]{color:var(--pri);background:var(--soft)}
 .star-limit #cap-stamps{text-align:center;font-size:15px;font-weight:700}
+.award-strip{display:flex;flex:none;align-items:center;justify-content:center;gap:9px;margin:4px 0 6px;padding:5px 10px;min-height:50px;border-radius:16px;border:2px solid var(--btn);background:#fff9de;color:var(--deep);font-size:17px}
+.award-strip span{font-weight:800;color:var(--pri);font-size:15px}
+.award-list[open]{display:flex;flex-direction:column;max-height:80dvh;padding:12px}
+.award-list>.row{justify-content:space-between;font-size:20px;flex:none;padding:0 4px 8px}
+.award-list>.row .btn{width:auto;height:46px}
+.award-list .earned{overflow:auto;min-height:0;padding:0}
+.award-list .earned button{padding:5px;text-align:left}
+.award-list .earned svg{flex:none}
+@media(max-width:360px),(max-height:520px){
+.award-strip{min-height:44px;font-size:15px;padding:2px 5px;gap:6px}
+.award-strip svg{width:30px;height:34px}
+}
 </style>
 </head>
 <body>
@@ -426,7 +438,7 @@ h2{font-size:17px;margin:4px 0 0}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.14.13.36';
+const VERSION = 'v26.12.14.13.48';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -1855,6 +1867,14 @@ function parsePractice(strokes,shapes,separate,memo,relaxed=false){
         if(['+','-','*','/'].includes(a.picked))offer(a.picked,[a],12);
         continue;
       }
+      if(a.w>=4 && a.h>=4 && a.h<=a.w*3 && a.w<=a.h*3){
+        const cross=row.find(b=>b!==a && !b.picked && b.l<a.r && a.l<b.r && b.t<a.b && a.t<b.b && timesPair(a.p,b.p));
+        if(cross)offer('*',[a,cross],6);
+      }
+      if((bar(a)||relaxed) && divisionBar(a)){
+        const points=marks.filter(m=>!m.picked && m!==a && divisionDot(a,m));
+        if(points.some(m=>m.y<a.y)&&points.some(m=>m.y>a.y))offer('/',[a,...points],7);
+      }
       if(bar(a)){
         const dots=marks.filter(m=>!m.picked && m!==a && Math.max(m.w,m.h)<a.w*.42 && Math.abs(m.x-a.x)<a.w*.44 && Math.abs(m.y-a.y)<a.w*1.15);
         if(dots.some(m=>m.y<a.y-a.w*.13)&&dots.some(m=>m.y>a.y+a.w*.13))
@@ -1971,7 +1991,7 @@ function sayResult(){
   const text=sel=>page.querySelector(sel)?.innerText||'';
   const current=text('.result-reading');
   const title=text('.final-title').replace(/\?$/,'');
-  const message=current || [title,text('.final-body > .big'),text('.result-summary')].filter(Boolean).join('. ');
+  const message=current || [title,text('.final-body > .big'),text('.result-summary'),text('.award-strip b')].filter(Boolean).join('. ');
   speak(message.replace(/까요\?$/,'까요.').replace(/\n/g,' '),true);
 }
 function penIcon(name){
@@ -2015,7 +2035,7 @@ function bindMoreResults(){
     for(const el of [box,...box.children])resultObserver.observe(el);
   }
 }
-function resultPage(mode,title,equation,body,actions,links,extra=''){
+function resultPage(mode,title,equation,body,actions,links,extra='',awards=[]){
   return `<section class="reward final-page ${extra}" aria-label="${mode} 결과">
     <div class="final-panel">
     <div class="final-nav">
@@ -2023,6 +2043,7 @@ function resultPage(mode,title,equation,body,actions,links,extra=''){
       <div class="final-mode">${mode}</div>
       <button class="btn soft sq" data-act="result-say" aria-label="다시 듣기">${SPK}</button>
     </div>
+    ${resultBadges(awards)}
     <div class="final-body" tabindex="0" aria-label="채점 결과">
       <div class="final-title" role="status">${title}</div>
       <div class="say big">${equation}</div>
@@ -2032,14 +2053,21 @@ function resultPage(mode,title,equation,body,actions,links,extra=''){
     <dialog id="badge-detail" class="badge-detail" aria-labelledby="badge-name"></dialog>
   </section>`;
 }
+// 결과 본문을 스크롤해도 새로 받은 배지 수는 항상 보인다.
 function resultBadges(list){
   if(!list?.length)return '';
   const count=badgeCount(P),slot=Math.floor(count/10);
   const unlocked=slot>Math.floor((count-list.length)/10) && gear[slot-1]?
     '<div class="say">'+esc(gear[slot-1][1])+' 열림</div>':'';
-  return `${unlocked}<details class="card earned"><summary>${list.slice(0,3).map(b=>medal(b,31)).join('')}<b>새 배지 ${list.length}개</b></summary>
-    ${list.map(b=>`<button class="row" data-act="badge-info" data-id="${b.id}">${medal(b,44)}<span>${P.album.pins.includes(b.id)?'★ ':''}${esc(b.name)}</span></button>`).join('')}
-  </details>`;
+  return `<button class="award-strip" data-act="awards-open" aria-haspopup="dialog">
+    ${medal(list[0],35)}<b role="status">새 배지 ${list.length}개 받았어요!</b>
+    <span>보기 ›</span></button>
+    <dialog class="badge-detail award-list" id="award-list" aria-labelledby="award-title">
+      <div class="row"><b id="award-title">받은 배지 ${list.length}개</b>
+        <button class="btn line" data-act="awards-close" autofocus>닫기</button></div>
+      <div class="earned">${unlocked}
+        ${list.map(b=>`<button class="row" data-act="badge-info" data-id="${b.id}">${medal(b,44)}<span>${P.album.pins.includes(b.id)?'★ ':''}${esc(b.name)}</span></button>`).join('')}
+      </div></dialog>`;
 }
 function resultPraise(state,ex){
   if(!state.cheer){
@@ -2088,15 +2116,14 @@ function practiceResult(d){
     '*':`${a}씩 ${b}묶음은 모두 몇 개일까요?`,
     '/':d.selected===3?`나머지는 ${b}보다 작아야 해요. ${a} − ${b} × ${v} = ?`:`${a} 안에 ${b}씩 몇 묶음이 있을까요?`
   }[d.op];
-  const single=ok && d.step<0 && d.newBadges?.length===1 && badgeCount(P)%10!==0;
   const body=ok?resultStep(d)||(d.newBadges?.length?
     `<button class="card center cheer" data-act="badge-info" data-id="${d.newBadges[0].id}">${medal(d.newBadges[0],74)}<b>새 배지를 받았어요!</b><span>${esc(d.newBadges[0].name)}</span><small class="muted">받는 방법 보기</small></button>`:resultPraise(d,ex)):
     d.showHint?resultHint(ex,hint):`<div class="card center">${d.selected===3?'몫은 맞았어요. 나머지를 다시 살펴봐요.':'쓴 식과 답을 한 번 더 살펴봐요.'}</div>`;
-  return resultPage('자유 연습장',ok?'맞았어요!':'다시 해 볼까요?',eq,body+(single?'':resultBadges(d.newBadges)),
+  return resultPage('자유 연습장',ok?'맞았어요!':'다시 해 볼까요?',eq,body,
     ok?stepButton(d,'note-why')+'<button class="btn soft" data-act="note-fresh">새 종이</button>':
     `<button class="btn line" data-act="note-result-hint">${d.showHint?'힌트 닫기':'힌트 보기'}</button><button class="btn soft" data-act="note-retry">${penIcon('undo')}다시 풀기</button>`,
     `<button data-act="note-save" ${notebook.clean?'disabled':''}>${notebook.clean?'저장했어요':'수학공책에 저장'}</button>
-    <button data-act="note-close">연습장으로</button>`,'practice-result');
+    <button data-act="note-close">연습장으로</button>`,'practice-result',d.newBadges);
 }
 function practiceDialog(d){
   if(d.result)return practiceResult(d);
@@ -2158,8 +2185,16 @@ function savePractice() {
   if (n.ex.blank && !n.counted && n.pages.free.some(stroke=>stroke.length && !n.originalInk?.has(stroke))) {
     n.counted=true;
     P.practicePages++;
+    if(n.draft?.result){
+      const badges=checkBadges();saveP();
+      if(badges.length){
+        n.draft.newBadges=[...(n.draft.newBadges||[]),...badges];
+        return speak('저장했어요! 새 배지 '+badges.map(b=>b.name).join(', '));
+      }
+    }else{
     const badges=collectNow();
     if (badges.length) return toast('저장했어요! 새 배지 · '+badges.map(b=>b.name).join(', '));
+    }
   }
   toast('수학 공책에 저장했어요.');
 }
@@ -2368,6 +2403,46 @@ function pendingMarks(page){
   }
   return [...out];
 }
+// 두 대각선의 방향과 교차 위치를 비교한다. 획의 시작점과 순서는 무관하다.
+function timesPair(a,b){
+  function diagonal(p){
+    const [x,y]=p[0],dx=p.at(-1)[0]-x,dy=p.at(-1)[1]-y;
+    const len=Math.hypot(dx,dy);
+    if(Math.min(Math.abs(dx),Math.abs(dy))<Math.max(4,len*.32))return null;
+    if(p.some(([u,v])=>Math.abs((u-x)*dy-(v-y)*dx)>len*len*.2))return null;
+    return {x,y,dx,dy,len};
+  }
+  const u=diagonal(a),v=diagonal(b);
+  if(!u||!v||u.dx*u.dy*v.dx*v.dy>=0 || Math.min(u.len,v.len)<.4*Math.max(u.len,v.len))return false;
+  const det=u.dx*v.dy-u.dy*v.dx,x=v.x-u.x,y=v.y-u.y;
+  const t=(x*v.dy-y*v.dx)/det,s=(x*u.dy-y*u.dx)/det;
+  return t>.09 && t<.91 && s>.09 && s<.91;
+}
+function divisionBar(m){return m.w>=7 && m.h<=m.w*.45}
+function divisionDot(bar,dot){
+  const gap=Math.abs(dot.y-bar.y);
+  return Math.max(dot.w,dot.h)<=Math.max(4,bar.w*.43) &&
+    Math.abs(dot.x-bar.x)<=bar.w*.48 && gap>=Math.max(2.5,bar.w*.12) &&
+    gap<=Math.min(45,bar.w*1.25) && (dot.y<bar.t || dot.y>bar.b);
+}
+function divisionParts(parts){
+  if(parts.length!==3)return false;
+  const [line,a,b]=parts.map(p=>inkBounds([p])).sort((a,b)=>b.w-a.w);
+  return divisionBar(line) && divisionDot(line,a) && divisionDot(line,b) &&
+    (a.y-line.y)*(b.y-line.y)<0;
+}
+// 짧은 탭도 가로선의 위아래에 있으면 수정 요청보다 나눗셈의 점으로 먼저 처리한다.
+function dotByBar(page,dot){
+  return page.some(p=>{
+    const c=forecasts.get(p);
+    if(!c || c.parts.length>2 || fixedChoice(c.parts) || !c.parts.every(q=>page.includes(q)&&forecasts.get(q)===c))return false;
+    const bar=inkBounds([p]);
+    if(!divisionBar(bar)||!divisionDot(bar,dot))return false;
+    if(c.parts.length===1)return true;
+    const other=inkBounds(c.parts.filter(q=>q!==p));
+    return divisionDot(bar,other) && (other.y-bar.y)*(dot.y-bar.y)<0;
+  });
+}
 function updateForecast(n,page,stroke){
   const m=inkBounds([stroke]);
   if(Math.max(m.w,m.h)<4 && !n.ex.blank)return;
@@ -2389,13 +2464,15 @@ function updateForecast(n,page,stroke){
   const bars=parts.filter(p=>{const q=inkBounds([p]);return q.w>6 && q.h<q.w*.45});
   let sign='';
   if(n.ex.blank){
-    if(parts.length===2 && (bars.length===2 || tiltedEquals(inkBounds([parts[0]]),inkBounds([parts[1]]))))sign='=';
+    if(parts.length===2 && timesPair(parts[0],parts[1]))sign='*';
+    else if(divisionParts(parts))sign='/';
+    else if(parts.length===2 && (bars.length===2 || tiltedEquals(inkBounds([parts[0]]),inkBounds([parts[1]]))))sign='=';
     else if(bars.length===1 && parts.length===1)sign='-';
     else if(bars.length===1 && parts.length===2 && parts.some(p=>{
       const a=inkBounds([p]),line=inkBounds([bars[0]]);
       return a.h>8 && a.w<a.h*.45 && line.y>a.t+a.h*.14 && line.y<a.b-a.h*.14;
     }))sign='+';
-    else if(bars.length===1 && parts.length===3)sign='/';
+
   }
   const mode=inkMode();
   const needs=mode==='always'||(mode==='smart' && (!guess?.sure || sign || n.ex.blank && parts.length>1));
@@ -2462,6 +2539,21 @@ function penGroup(n,page,stroke){
     if(completeMark(penChoices.get(p),page)||inkOwner(p,page))continue;
     // 옆 글자의 가장자리에 살짝 닿은 기호를 같은 숫자에 붙이지 않는다.
     const width=Math.max(m.w,g.w),overlap=Math.min(m.r,g.r)-Math.max(m.l,g.l);
+    // 가로선을 먼저 썼다면 반대쪽 점은 역순 탐색 중 이미 지나쳤을 수 있다.
+    if(group.length===1){
+      const bar=divisionBar(m)?m:divisionBar(a)?a:null;
+      const dot=bar===m?a:m;
+      if(bar && divisionDot(bar,dot)){
+        const other=page.find(q=>{
+          if(q===p || q===stroke || !q.length || completeMark(penChoices.get(q),page)||inkOwner(q,page))return false;
+          const point=inkBounds([q]);
+          return divisionDot(bar,point) && (dot.y-bar.y)*(point.y-bar.y)<0;
+        });
+        if(other)return page.filter(q=>q===p||q===stroke||q===other);
+        group.push(p);continue;
+      }
+      if(timesPair(p,stroke)){group.push(p);break;}
+    }
     if(Math.abs(m.x-g.x)>Math.max(width*.52,Math.max(m.h,g.h)*.24) && overlap<width*.36)continue;
     if(separateDigits(m,g) || Math.max(m.l-g.r,g.l-m.r,g.t-m.b,m.t-g.b)>Math.max(6,Math.min(38,Math.max(m.w,g.w)*1.1)))continue;
     const joined=group.some(q=>inkJoined(p,q)) && inkShapeOk([...group,p]);
@@ -2534,7 +2626,7 @@ function showInk(n,canvas,page,parts,manual=false){
 }
 function paintInk(all){
   const {el,n,canvas,parts,m,guess}=inkPopup;
-  const current=fixedChoice(parts)?.value;
+  const current=fixedChoice(parts)?.value || sameForecast(parts)?.value;
   const nums=all?'1234567890'.split(''):guess?.choices||[];
   const btn=(v,label,hot=false)=>'<button data-act="note-pick" data-k="'+v+'" class="'+(hot?'hot':'')+'">'+label+'</button>';
   const remaining=pendingMarks(inkPopup.page).filter(c=>c.needs && !c.deferred).length;
@@ -2670,7 +2762,8 @@ function bindNotebook() {
     if(!stroke.length)return;
     const m=inkBounds([stroke]);
     if(Math.max(m.w,m.h)<3){
-      const hit=inkHit(page.slice(0,-1),m.x,m.y);
+      const prior=page.slice(0,-1);
+      const hit=n.ex.blank && dotByBar(prior,m)?null:inkHit(prior,m.x,m.y);
       if(hit){
         page.pop();n.undo[n.mode].pop();
         drawPaper(canvas);
@@ -3695,7 +3788,7 @@ function vReward() {
       <div class="star-row" aria-label="별 지갑 ${P.wallet} / ${STARS_PER_STAMP}">${range(STARS_PER_STAMP, i => STAR(26, i < P.wallet ? '#F5B700' : '#E3DDCC')).join('')}</div>
       <div class="muted" style="font-size:13px">도장 ${P.stamps.length}개 · 오늘 받은 별 ${daily().stars}${cap ? ' / ' + cap : ''}</div>
     </div>
-    ${resultBadges(r.newBadges)}
+
     ${r.tierUp ? `<div class="card" style="width:100%;color:var(--ink);text-align:center;font-weight:900">새 칭호를 받았어요: ${r.tierUp}</div>` : ''}
     ${r.grad ? `<div class="card" style="width:100%;color:var(--ink);text-align:center;font-weight:900">3번 연속 맞혔어요! <b>${esc(r.grad)}</b> 졸업!</div>` : ''}
     ${r.lvUp ? `<div class="card" style="width:100%;color:var(--ink);text-align:center;font-weight:900">${r.lvUp}단계가 열렸어요: ${LEVELS[r.lvUp].name}</div>` : ''}
@@ -3707,7 +3800,7 @@ function vReward() {
     <button data-act="tab" data-v="stamps">도장판 보기</button>`;
   return resultPage(r.written?'직접 풀기':'따라 풀기',r.revealed?'다 풀었어요!':'맞았어요!',equation,
     (resultStep(r)||main)+progress,
-    stepButton(r,'reward-why')+`<button class="btn soft" data-act="${next}" data-v="calc">${next==='tab'?'계산기로':'다음 문제'}</button>`,links);
+    stepButton(r,'reward-why')+`<button class="btn soft" data-act="${next}" data-v="calc">${next==='tab'?'계산기로':'다음 문제'}</button>`,links,'',r.newBadges);
 }
 const gear=[
  ['bow','딸기 리본','<path d="M60 20Q31 -8 33 29L60 23Q88 39 87 9Q77 6 60 20" fill="#FF7093"/><circle cx="60" cy="20" r="7" fill="#FFF2AB"/>'],
@@ -4229,6 +4322,12 @@ app.addEventListener('click', e => {
     fquit: () => { const b = FO.back; FO = null; go(b); },
     'stamp-info': () => { const s = P.stamps[d.i]; toast(`${Number(d.i) + 1}번째 도장 · ${numName(s.f[0], s.f[1])} · ${s.d} · ${esc(s.e)}`); },
     'badge-jump': () => { const list=document.getElementById('all-badges'); list.focus({preventScroll:true}); list.scrollIntoView({block:'start'}); },
+    'awards-open': () => {
+      const dialog=document.getElementById('award-list');
+      if(dialog?.showModal){dialog.showModal();dialog.querySelector('.earned').scrollTop=0;}
+      else toast((view==='reward'?lastReward:notebook.draft).newBadges.map(b=>b.name).join(', '),6000);
+    },
+    'awards-close': () => document.getElementById('award-list').close(),
     'badge-info': () => showBadge(d.id),
     near: () => showBadge(d.key),
     pin: () => pinBadge(d.id),

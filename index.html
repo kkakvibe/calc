@@ -342,13 +342,13 @@ h2{font-size:17px;margin:4px 0 0}
 .earned[open] summary:after{content:'⌃'}
 .earned button{background:white;width:100%;min-height:56px;font-weight:800;border-top:1px solid var(--line);font-size:17px}
 .final-page .star-row{justify-content:center;flex-wrap:wrap}
-@media(max-height:520px) and (min-width:560px){
+@media(max-height:520px) and (min-width:480px){
 .reward.final-page{flex-direction:row;align-items:stretch}
 .final-actions{width:40%;justify-content:center}
 .final-actions .row{flex-wrap:wrap}
 .final-body{padding:10px 4px}
 }
-@media(max-height:420px) and (max-width:559px){
+@media(max-height:420px) and (max-width:479px){
 .final-actions{gap:4px}
 .final-actions .btn{height:44px}
 }
@@ -430,6 +430,125 @@ h2{font-size:17px;margin:4px 0 0}
 .award-strip{min-height:44px;font-size:15px;padding:2px 5px;gap:6px}
 .award-strip svg{width:30px;height:34px}
 }
+/* 남은 본문 높이에 맞춰 카드와 별의 배치를 바꾼다. */
+.summary-page .final-body{container-type:size;gap:0;padding:0;min-width:0}
+.summary-page .final-body>*+*:not(dialog){margin-top:12px}
+.summary-page .award-strip{margin-bottom:0}
+.summary-page .result-summary{color:inherit}
+.collection-card{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 20px 16px 12px;position:relative}
+.collection-card .friends{display:flex;align-items:center;gap:4px;flex:none}
+.collection-card .stamp.big{width:112px;border-width:5px;overflow:visible;animation:friend-arrive .4s ease-out both}
+.collection-card .stamp.big:before{inset:6px}
+.collection-card .stamp svg{width:62%;height:62%}
+.collection-card .stamp small{font-size:10px;letter-spacing:0}
+.collection-card.with-bonus .stamp.big{width:76px;border-width:3px}
+.collection-card.with-bonus .stamp small{font-size:8px}
+.wallet-info{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;line-height:1.3}
+.wallet-info strong{font-size:18px}
+.wallet-info .muted,.collection-news{font-size:13px}
+.collection-news{color:var(--pri);font-weight:900}
+.collection-arrow{position:absolute;right:7px;color:var(--pri);font-size:24px}
+.collection-content{min-height:0;overflow:auto}
+.collection-content .card{margin-top:8px}
+.collection-content .stamp{flex:none}
+@keyframes friend-arrive{from{transform:scale(.7) rotate(-20deg)}to{transform:scale(1) rotate(-10deg)}}
+@media(prefers-reduced-motion:reduce){.collection-card .stamp.big{animation:none}}
+@container (max-height:520px) or (max-width:340px){
+.summary-page .final-body>*+*:not(dialog){margin-top:7px}
+.summary-page .final-title{font-size:25px}
+.summary-page .say.big{font-size:21px;padding:7px 5px;line-height:1.25}
+.summary-page .win-stars svg{height:42px;width:42px}
+.summary-page .collection-card{padding:10px 18px 10px 6px;gap:6px}
+.summary-page .collection-card .stamp.big{width:84px;border-width:4px}
+.summary-page .collection-card.with-bonus .stamp.big{width:56px;border-width:3px}
+.summary-page .collection-card.with-bonus small{display:none}
+.summary-page .collection-card.with-bonus svg{width:78%;height:78%}
+.summary-page .wallet-info{gap:3px}
+.summary-page .wallet-info strong{font-size:16px}
+.summary-page .wallet-info .star-row svg{width:19px;height:19px}
+.summary-page .wallet-info .muted{font-size:12px}
+.summary-page .final-body .cheer{margin-block:6px;padding:6px;gap:4px}
+.summary-page .cheer svg{width:68px;height:68px}
+}
+@container (max-height:380px){
+.summary-page .final-body>*+*:not(dialog){margin-top:5px}
+.summary-page .final-title{font-size:22px}
+.summary-page .say.big{font-size:18px;padding:5px}
+.summary-page .win-stars{display:flex;justify-content:center;align-items:center;gap:10px}
+.summary-page .win-stars svg{width:30px;height:30px}
+.summary-page .win-stars .result-summary{font-size:15px}
+.summary-page .collection-card{padding-block:6px}
+.summary-page .collection-card .stamp.big:not(.with-bonus *){width:72px}
+.summary-page .collection-card .stamp.big small{font-size:8px}
+.summary-page .collection-card .stamp.big:before{inset:4px}
+.summary-page .wallet-info{gap:2px;line-height:1.18}
+.summary-page .final-body .cheer{flex-direction:row;justify-content:center;flex-wrap:wrap;font-size:15px}
+.summary-page .cheer svg{width:46px;height:46px}
+.summary-page .final-body .say:not(.big){font-size:14px;padding:5px;line-height:1.2}
+}
+@container (max-height:260px){
+.summary-page .final-title{font-size:19px}
+.summary-page .final-body>*+*:not(dialog){margin-top:3px}
+.summary-page .win-stars svg{width:24px;height:24px}
+.summary-page .collection-card .stamp.big{width:58px;border-width:3px}
+.summary-page .collection-card .stamp.big small{display:none}
+.summary-page .collection-card .stamp svg{width:76%;height:76%}
+.summary-page .wallet-info .star-row svg{width:15px;height:15px}
+.summary-page .collection-card{padding-block:4px}
+}
+.summary-page .win-stars{font-weight:800}
+.summary-page .win-stars .result-summary{display:block;margin-top:4px}
+@media(max-height:650px) and (orientation:portrait){
+.summary-page .final-actions{gap:7px}
+.summary-page .final-actions .btn{height:46px}
+.summary-page .final-nav{padding-top:max(6px,env(safe-area-inset-top))}
+.summary-page .final-nav .btn{width:48px;height:48px}
+.summary-page .final-actions .row button{font-size:14px;padding-inline:3px}
+}
+.free-sheet{gap:10px;padding:0 2px max(12px,env(safe-area-inset-bottom))}
+.free-sheet .sheet-space{flex:1;container-type:size;display:grid;place-items:center;min-height:160px;min-width:0}
+.free-sheet .paper-area{width:min(99cqw,104cqh);justify-self:center}
+.free-sheet .note-guide{position:relative;min-height:48px;display:flex;flex-direction:column;justify-content:center;line-height:1.3}
+.free-sheet .note-guide:has(.say){font-size:0}
+.free-sheet .note-guide:has(.say) small{display:none!important}
+.free-sheet .note-guide .say{padding:2px;margin:0;font-size:16px;line-height:1.25}
+.free-sheet .pen-tools{grid-template-columns:repeat(4,minmax(0,1fr))}
+.free-sheet .paper-buttons button:first-child{flex:1.5}
+@media(max-height:690px){
+.free-sheet{gap:7px}
+.free-sheet .btn{height:46px;font-size:16px}
+.free-sheet .pen-tools button{min-height:52px;gap:1px}
+.free-sheet .pen-icon{height:21px}
+}
+@media(orientation:landscape) and (min-width:480px){
+#app.v-notebook:has(.free-sheet){max-width:1000px}
+.note-edit.free-sheet{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(252px,1fr);grid-template-rows:1fr auto auto 1fr;align-content:center;align-items:center;column-gap:12px;position:relative}
+.note-edit.free-sheet>*{grid-column:2}
+.note-edit.free-sheet .sheet-space{grid-column:1;grid-row:1/5;min-height:0;align-self:stretch}
+.free-sheet .pen-tools{display:grid}
+.free-sheet .paper-buttons button{font-size:16px}
+}
+.free-sheet .pen-tools{display:grid;grid-template-columns:1fr 1fr 1.12fr 1.42fr;gap:4px}
+.free-sheet .pen-tools button{padding-inline:0;letter-spacing:-.5px}
+.summary-page .final-body .cheer:has(+.award-strip){margin-bottom:0}
+@media(orientation:portrait){
+.free-sheet .sheet-space{max-height:calc((min(var(--W),640px) - 36px)*.95 + 24px)}
+.free-sheet [data-act="note-grade"],.free-sheet .paper-buttons{margin-top:auto}
+}
+@media(orientation:landscape) and (max-width:800px){
+.free-sheet .pen-tools button{font-size:13px}
+.free-sheet .paper-buttons button{font-size:15px;padding-inline:2px}
+.free-sheet .note-guide{font-size:14px}
+}
+@container (max-width:285px) and (max-height:335px){
+.summary-page .collection-card.with-bonus .stamp.big{width:44px}
+.summary-page .wallet-info strong{font-size:14px}
+.summary-page .wallet-info .muted{font-size:11px}
+.summary-page .wallet-info .star-row{gap:2px;flex-wrap:nowrap}
+.summary-page .collection-news{font-size:12px}
+.summary-page .collection-card{padding-inline:4px 14px;gap:4px}
+.summary-page .collection-arrow{right:3px}
+}
 </style>
 </head>
 <body>
@@ -438,7 +557,7 @@ h2{font-size:17px;margin:4px 0 0}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.14.13.48';
+const VERSION = 'v26.12.14.14.00';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -2043,17 +2162,17 @@ function resultPage(mode,title,equation,body,actions,links,extra='',awards=[]){
       <div class="final-mode">${mode}</div>
       <button class="btn soft sq" data-act="result-say" aria-label="다시 듣기">${SPK}</button>
     </div>
-    ${resultBadges(awards)}
     <div class="final-body" tabindex="0" aria-label="채점 결과">
       <div class="final-title" role="status">${title}</div>
       <div class="say big">${equation}</div>
       ${body}
+      ${resultBadges(awards)}
     </div><button hidden class="more-results" aria-label="아래 내용 더 보기">${penIcon('down')}</button></div>
     <div class="final-actions">${actions}<div class="row">${links}</div></div>
     <dialog id="badge-detail" class="badge-detail" aria-labelledby="badge-name"></dialog>
   </section>`;
 }
-// 결과 본문을 스크롤해도 새로 받은 배지 수는 항상 보인다.
+// 보상 카드 바로 아래에서 배지 팝업을 연다.
 function resultBadges(list){
   if(!list?.length)return '';
   const count=badgeCount(P),slot=Math.floor(count/10);
@@ -2116,14 +2235,13 @@ function practiceResult(d){
     '*':`${a}씩 ${b}묶음은 모두 몇 개일까요?`,
     '/':d.selected===3?`나머지는 ${b}보다 작아야 해요. ${a} − ${b} × ${v} = ?`:`${a} 안에 ${b}씩 몇 묶음이 있을까요?`
   }[d.op];
-  const body=ok?resultStep(d)||(d.newBadges?.length?
-    `<button class="card center cheer" data-act="badge-info" data-id="${d.newBadges[0].id}">${medal(d.newBadges[0],74)}<b>새 배지를 받았어요!</b><span>${esc(d.newBadges[0].name)}</span><small class="muted">받는 방법 보기</small></button>`:resultPraise(d,ex)):
+  const body=ok?resultStep(d)||resultPraise(d,ex):
     d.showHint?resultHint(ex,hint):`<div class="card center">${d.selected===3?'몫은 맞았어요. 나머지를 다시 살펴봐요.':'쓴 식과 답을 한 번 더 살펴봐요.'}</div>`;
   return resultPage('자유 연습장',ok?'맞았어요!':'다시 해 볼까요?',eq,body,
     ok?stepButton(d,'note-why')+'<button class="btn soft" data-act="note-fresh">새 종이</button>':
     `<button class="btn line" data-act="note-result-hint">${d.showHint?'힌트 닫기':'힌트 보기'}</button><button class="btn soft" data-act="note-retry">${penIcon('undo')}다시 풀기</button>`,
     `<button data-act="note-save" ${notebook.clean?'disabled':''}>${notebook.clean?'저장했어요':'수학공책에 저장'}</button>
-    <button data-act="note-close">연습장으로</button>`,'practice-result',d.newBadges);
+    <button data-act="note-close">연습장으로</button>`,(ok || !d.showHint) && d.step<0?'practice-result summary-page':'practice-result',d.newBadges);
 }
 function practiceDialog(d){
   if(d.result)return practiceResult(d);
@@ -2174,10 +2292,6 @@ function gradePractice(d){
   render();speak(d.info);
 }
 
-function blankActions() {
-  return `<div class="seg"><button data-act="note-grid" class="${notebook.plain?'':'on'}">모눈</button>
-    <button data-act="note-plain" class="${notebook.plain?'on':''}">무지</button></div>`;
-}
 function savePractice() {
   const n=notebook;
   if (!hasWork(n)) return toast('먼저 공책에 써 보세요.');
@@ -2205,14 +2319,14 @@ function startNotebook(ex, back=view, copy=null) {
   const origin = sheet;
   sheet = null;
   notebook = {
-    ex, origin, back, miss: 0, mode: !ex.task && ex.type==null && [3, 6].includes(ex.level) ? 'column' : 'free',
+    ex, origin, back, plain: !!ex.blank && P.paperPlain===true, miss: 0, mode: !ex.task && ex.type==null && [3, 6].includes(ex.level) ? 'column' : 'free',
     pages: { column: [], free: [] }, undo: { column: [], free: [] }, erasing: false, draft: null, message: '', step: -1
   };
   if (copy) {
     notebook.pages=copy.pages;
     if(ex.blank)notebook.originalInk=new Set(copy.pages.free);
     notebook.mode=copy.mode;
-    notebook.plain=copy.plain;
+    notebook.plain=!!copy.plain;
     notebook.submitted=copy.submitted;
     notebook.message=copy.submitted || '';
     notebook.clean=true;
@@ -2269,22 +2383,22 @@ function vNotebook() {
       <button class="btn pri" data-act="note-back">${n.done ? '결과로 돌아가기' : '다시 풀기'}</button></div>`;
   }
   const column = n.mode === 'column';
-  return header + `<div class="scroll note-scroll note-edit">
-    ${ex.blank || ex.copy ? blankActions() : ex.op === '+' || ex.op === '-' ? `<div class="seg">
+  return header + `<div class="scroll note-scroll note-edit${ex.blank?' free-sheet':''}">
+    ${ex.blank || ex.copy ? '' : ex.op === '+' || ex.op === '-' ? `<div class="seg">
       <button data-act="note-column" aria-pressed="${column}" class="${column ? 'on' : ''}">손글씨 세로셈</button>
       <button data-act="note-free" aria-pressed="${!column}" class="${column ? '' : 'on'}">자유 연습장</button>
     </div>` : '<h2>자유 연습장</h2>'}
     <div class="note-guide" role="status">${ex.type!=null || ex.task ? `<div class="big">${noteQuestion()}</div>` : ''}${noteGuide()}<small style="display:block;font-size:13px;margin-top:3px">${inkMode()==='auto'?'파랑은 자동 인식':'주황은 확인할 글씨'} · 초록은 내가 고른 글씨</small>${n.message ? '<div class="say">'+esc(n.message)+'</div>' : ''}</div>
     ${ex.vis ? `<div class="task-picture">${drawVis(ex.vis)}</div>` : ''}
     ${ex.blank ? '<button class="btn pri" data-act="note-grade">내 식 채점하기</button>' : ''}
-    <div class="paper-area">${noteCanvas}${restoreNotice(n)}</div>
+    ${ex.blank?'<div class="sheet-space">':''}<div class="paper-area">${noteCanvas}${restoreNotice(n)}</div>${ex.blank?'</div>':''}
     <div class="seg pen-tools"><button data-act="note-pen"  aria-pressed="${!n.erasing}" class="${n.erasing ? '' : 'on'}">연필${penIcon('pen')}</button>
     <button data-act="note-erase" aria-pressed="${n.erasing}" class="${n.erasing ? 'on' : ''}">지우개${penIcon('erase')}</button>
     <button data-act="note-undo">되돌리기${penIcon('undo')}</button>
     <button data-act="note-wipe">모두 지우기${penIcon('trash')}</button></div>
     ${practice ? `${ex.copy && !ex.blank ? '<button class="btn pri" data-act="note-read">답 확인하기</button>' : ''}
-      <button class="btn pri" data-act="note-save">수학 공책에 저장</button>
-      <button class="btn line" data-act="note-fresh">새 종이</button>` : `
+      ${ex.blank?'<div class="row paper-buttons">':''}<button class="btn pri" data-act="note-save">수학 공책에 저장</button>
+      <button class="btn line" data-act="note-fresh">새 종이</button>${ex.blank?'</div>':''}` : `
     ${column ? '<button class="btn line" data-act="note-inspect">윗칸 살펴보기</button>' : ''}
     ${n.miss && n.submitted ? '<button class="btn line" data-act="note-compare">내 풀이와 비교하기</button>' : ''}
     <div class="row"><button class="btn soft" data-act="note-hint">힌트</button>
@@ -3578,11 +3692,10 @@ function noteAction(act, data) {
   if (act==='note-save') return savePractice();
   if (act==='note-fresh') {
     if (hasWork(n) && !n.clean && !confirm('저장하지 않은 풀이가 사라져요. 새 종이를 열까요?')) return;
-    const plain=n.plain;
-    startNotebook({blank:true,level:1},n.back,{pages:{free:[],column:[]},mode:'free',plain});
+    startNotebook({blank:true,level:1},n.back);
     return;
   }
-  if (act==='note-plain' || act==='note-grid') { n.plain=act==='note-plain'; n.clean=false; }
+
   if (act==='note-inspect') { n.message=inspectColumns(n); speak(n.message,true); }
   if (act === 'note-say') return speak(n.step >= 0 ? n.ex.steps[n.step].text : noteQuestion() + ' ' + (n.message || noteGuide()), true);
   if (act === 'note-compare') return compareNote(0);
@@ -3776,10 +3889,32 @@ function finishSolve(session) {
   view = 'reward'; render(); SFX.win();
   speak((give ? `딩동댕! 별 ${give}개를 받았어요.${newStamp ? ' 도장을 받았어요!' : ''}` : '다 풀었어요! ' + why) + (newBadges.length ? ` 새 배지 ${newBadges.map(b => b.name).join(', ')}!` : ''));
 }
+// 기본 결과는 한 장에 담고, 새 칭호와 수집 설명은 카드에서 다시 열어 본다.
+function rewardCard(r,cap,details){
+  const f=r.newFriends[0];
+  const stamp=(d,round,label)=>`<span class="stamp big">${numSVG(d,74,round)}<small>${label}</small></span>`;
+  const pictures=f?`<span class="friends">${stamp(f.d,f.r,'참 잘했어요')}${f.done?stamp('inf',f.r,'보너스'):''}</span>`:'';
+  const name=f?f.r*10+f.d:'';
+  const message=f?(f.done?`숫자 ${name} · 무한 친구`:`새 숫자 친구 ${name}`):`도장까지 별 ${STARS_PER_STAMP-P.wallet}개 남았어요`;
+  const news=[r.lvUp&&r.lvUp+'단계 열림',r.tierUp&&'새 칭호',r.grad&&'졸업',r.friend&&'새 친구'].filter(Boolean);
+  const note=news.length?news[0]+(news.length>1?' 외 '+(news.length-1)+'개':''):'';
+  return `<button class="card collection-card${f?.done?' with-bonus':''}" data-act="collection-open" aria-haspopup="dialog">
+    ${pictures}
+    <span class="wallet-info"><strong>${message}</strong>
+      <span class="star-row" aria-label="별 지갑 ${P.wallet} / ${STARS_PER_STAMP}">${range(STARS_PER_STAMP,i=>STAR(24,i<P.wallet?'#F5B700':'#E3DDCC')).join('')}</span>
+      <span class="muted">도장 ${P.stamps.length}개 · 오늘 별 ${daily().stars}${cap?' / '+cap:''}</span>
+      ${note?'<span class="collection-news">'+esc(note)+'</span>':''}
+    </span><span class="collection-arrow" aria-hidden="true">›</span>
+  </button>
+  <dialog class="badge-detail award-list" id="collection-detail" aria-labelledby="collection-title">
+    <div class="row"><b id="collection-title">나의 도장과 별</b><button class="btn line" data-act="collection-close" autofocus>닫기</button></div>
+    <div class="collection-content">${details}</div>
+  </dialog>`;
+}
 function vReward() {
   const r=lastReward,cap=P.dailyCap||0,ex=r.ex;
   const equation=ex.type!=null?esc(ex.steps.at(-1).text):ex.a+' '+OPS[ex.op]+' '+ex.b+' = '+esc(ex.answerText);
-  const main=r.give?`<div class="star-row" style="align-items:flex-end">${range(3,i=>STAR(i===1?64:50,i<r.give?'#FFD54A':'#4E6B5A')).join('')}</div><b class="result-summary">딩동댕! 별 ${r.give}개</b>`:
+  const main=r.give?`<div class="win-stars"><div class="star-row" style="align-items:flex-end">${range(3,i=>STAR(i===1?64:50,i<r.give?'#FFD54A':'#4E6B5A')).join('')}</div><b class="result-summary">딩동댕! 별 ${r.give}개</b></div>`:
     (r.newBadges.length?'':resultPraise(r,ex))+(r.why?`<div class="say">${esc(r.why)}</div>`:'');
   const progress=`
     <div class="card center" style="width:100%;color:var(--ink)">
@@ -3799,8 +3934,8 @@ function vReward() {
     ${r.back==='ideas'?'<button data-act="tab" data-v="ideas">다른 유형</button>':''}
     <button data-act="tab" data-v="stamps">도장판 보기</button>`;
   return resultPage(r.written?'직접 풀기':'따라 풀기',r.revealed?'다 풀었어요!':'맞았어요!',equation,
-    (resultStep(r)||main)+progress,
-    stepButton(r,'reward-why')+`<button class="btn soft" data-act="${next}" data-v="calc">${next==='tab'?'계산기로':'다음 문제'}</button>`,links,'',r.newBadges);
+    resultStep(r)||(main+rewardCard(r,cap,progress)),
+    stepButton(r,'reward-why')+`<button class="btn soft" data-act="${next}" data-v="calc">${next==='tab'?'계산기로':'다음 문제'}</button>`,links,r.step<0?'summary-page':'',r.newBadges);
 }
 const gear=[
  ['bow','딸기 리본','<path d="M60 20Q31 -8 33 29L60 23Q88 39 87 9Q77 6 60 20" fill="#FF7093"/><circle cx="60" cy="20" r="7" fill="#FFF2AB"/>'],
@@ -4220,11 +4355,13 @@ function vParent() {
       <label class="field" style="width:100%">답<input id="gate" inputmode="numeric" autocomplete="off"></label>
       <button class="btn pri" style="width:100%" data-act="gate">열기</button></div></div>${tabs()}`;
   }
-  const p = cur(), seg = (act, cur2, opts) => `<div class="seg">${opts.map(([v, n]) => `<button class="${String(cur2) === String(v) ? 'on' : ''}" data-act="${act}" data-v="${v}">${n}</button>`).join('')}</div>`;
+  const p = cur(), seg = (act, cur2, opts) => `<div class="seg">${opts.map(([v, n]) => `<button class="${String(cur2) === String(v) ? 'on' : ''}" data-act="${act}" aria-pressed="${String(cur2)===String(v)}" data-v="${v}">${n}</button>`).join('')}</div>`;
   const tg = (act, on, label) => `<button class="toggle${on ? ' on' : ''}" data-act="${act}" role="switch" aria-checked="${on}" aria-label="${label}"></button>`;
   return `${header()}<div class="scroll"><button class="btn line" style="flex:none" data-act="journal">날짜별 수학 공책 보기</button>${vReport()}<div class="card">
     <div class="set"><div class="row"><div style="flex:1"><b>읽어 주기</b><br><small>풀이와 문제를 소리로 읽어 줘요${canSpeak ? '' : ' (이 기기에서는 쓸 수 없어요)'}</small></div>${tg('t-voice', G.voice, '읽어 주기')}</div></div>
     <div class="set"><div class="row"><div style="flex:1"><b>효과음</b><br><small>버튼, 정답, 도장 소리</small></div>${tg('t-sfx', G.sfx, '효과음')}</div></div>
+    <div class="set"><b>자유 연습장 종이</b><small>새 종이부터 적용돼요. 저장한 공책은 그대로예요.</small>
+      ${seg('paper-kind',P.paperPlain?'plain':'grid',[['grid','모눈'],['plain','무지']])}</div>
     <div class="set"><b>내 글씨 등록 · ${registeredInk().length} / 30</b><small>아이의 숫자를 직접 등록하면 비슷한 글씨를 읽을 때 먼저 참고해요.</small><button class="btn soft" data-act="sample-open">내 글씨 등록하기</button></div>
     <div class="set"><div class="row"><div style="flex:1"><b>손글씨 자동 학습</b><br><small>풍선창에서 고른 숫자는 답이 맞을 때만 기억해요. 꺼도 이전 글씨와 직접 등록한 글씨는 그대로 사용해요.</small></div>${tg('ink-learn',P.inkAutoLearn!==false,'손글씨 자동 학습')}</div>
       <small>숫자판으로 고친 글씨는 기억하기를 선택하고 맞혔을 때만 저장해요. 모든 글씨는 이 기기에만 남아요.</small>
@@ -4322,6 +4459,11 @@ app.addEventListener('click', e => {
     fquit: () => { const b = FO.back; FO = null; go(b); },
     'stamp-info': () => { const s = P.stamps[d.i]; toast(`${Number(d.i) + 1}번째 도장 · ${numName(s.f[0], s.f[1])} · ${s.d} · ${esc(s.e)}`); },
     'badge-jump': () => { const list=document.getElementById('all-badges'); list.focus({preventScroll:true}); list.scrollIntoView({block:'start'}); },
+    'collection-open': () => {
+      const dlg=document.getElementById('collection-detail');
+      dlg.showModal();dlg.querySelector('.collection-content').scrollTop=0;
+    },
+    'collection-close': () => document.getElementById('collection-detail').close(),
     'awards-open': () => {
       const dialog=document.getElementById('award-list');
       if(dialog?.showModal){dialog.showModal();dialog.querySelector('.earned').scrollTop=0;}
@@ -4375,6 +4517,12 @@ app.addEventListener('click', e => {
     'orient-pick': () => { orientOpen = true; render(); },
     'orient-close': () => { orientOpen = false; render(); },
     orient: () => { orientPaused = false; G.orient = d.v; store.set('global', G); orientOpen = false; orientLocked = ''; const run = applyOrient(); render(); run.then(ok => { if (ok) toast(`화면 방향: ${ORIENT_NAME[G.orient]}`); }); },
+    'paper-kind': () => {
+      P.paperPlain=d.v==='plain';saveP();
+      el.parentElement.querySelectorAll('button').forEach(btn=>{
+        btn.classList.toggle('on',btn===el);btn.setAttribute('aria-pressed',String(btn===el));
+      });
+    },
     pace: () => { P.pace = d.v; P.titleMax = Math.max(P.titleMax || 0, tierOf()); saveP(); render(); },
     cap: () => setStarCap(Number(d.v)),
     startlv: () => { P.startLv = Number(d.v); saveP(); clearLesson(); render(); },
@@ -4393,7 +4541,7 @@ app.addEventListener('click', e => {
       if (R.current === d.id) { clearLesson(); R.current = R.profiles[0]?.id || null; P = R.current ? loadP(R.current) : null; }
       saveR(); render();
     },
-    reset: () => { if (!confirm(`${cur().name}의 별, 도장, 칭호를 모두 지울까요?`)) return; clearLesson(); const keep = { pace: P.pace, dailyCap: P.dailyCap, startLv: P.startLv }; P = Object.assign(newProfileData(), keep); saveP(); toast('기록을 지웠어요'); render(); },
+    reset: () => { if (!confirm(`${cur().name}의 별, 도장, 칭호를 모두 지울까요?`)) return; clearLesson(); const keep = { paperPlain:P.paperPlain, pace: P.pace, dailyCap: P.dailyCap, startLv: P.startLv }; P = Object.assign(newProfileData(), keep); saveP(); toast('기록을 지웠어요'); render(); },
     install: () => { installEvt.prompt(); installEvt = null; render(); },
   };
   (A[act] || (() => {}))();

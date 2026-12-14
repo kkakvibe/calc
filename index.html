@@ -322,6 +322,11 @@ h2{font-size:17px;margin:4px 0 0}
 .ink-card svg{width:100%;height:90px;background:#fffdf5;border-radius:10px}
 .ink-card b{font-size:14px;color:var(--deep)}
 .ink-card .btn{min-height:40px;height:40px;width:100%;margin-top:auto;font-size:15px}
+.practice-dim{align-items:center;padding:12px}
+.practice-result{border:3px solid var(--pri);border-radius:26px;text-align:center;max-height:calc(var(--H) - 32px);font-weight:700;line-height:1.45}
+.practice-result .big{color:var(--pri)}
+.practice-result .say:first-of-type{font-size:21px}
+.practice-result .big+.say{font-size:21px;font-weight:900}
 </style>
 </head>
 <body>
@@ -330,7 +335,7 @@ h2{font-size:17px;margin:4px 0 0}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.14.10.40';
+const VERSION = 'v26.12.14.10.58';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -1792,14 +1797,44 @@ function openPracticeGrade(){
     info:guess?.recovered?'가까운 글씨를 나눠 읽었어요. 식과 답을 확인해요.':guess?(values.includes('')?'물음표가 있는 칸을 채워 주세요.':'읽은 식과 답을 확인해요. 틀린 칸은 눌러서 고쳐요.'):'식을 못 읽었어요. 기호와 숫자를 띄어 쓰거나 아래 칸에 넣어 주세요.'};
   hush();render();
 }
+function practiceCheck(a,op,b,v,r){
+  const text={
+    '+':`더한 수를 다시 빼면 처음 수가 돼요. <b>${v} − ${b} = ${a}</b>`,
+    '-':`뺀 수를 다시 더하면 처음 수가 돼요. <b>${v} + ${b} = ${a}</b>`,
+    '*':b?`곱한 수로 나누면 처음 수가 돼요. <b>${v} ÷ ${b} = ${a}</b>`:'어떤 수든 0을 곱하면 0이에요.',
+    '/':`몫에 나눈 수를 곱하고 나머지를 더해요. <b>${v} × ${b} + ${r} = ${a}</b>`
+  }[op];
+  return [{text,vis:[]}];
+}
+function practiceResult(d){
+  const [a,b,v,r]=d.values.map(Number),ok=d.result==='correct';
+  const current=d.steps?.[d.step];
+  const hint={
+    '+':'일의 자리끼리 먼저 더해요. 10이 되면 십의 자리로 1을 올려요.',
+    '-':'일의 자리부터 빼요. 모자라면 왼쪽 자리에서 1을 빌려 10으로 바꿔요.',
+    '*':`${a}씩 ${b}묶음이에요. 묶음을 나누어 곱한 뒤 더해 보세요.`,
+    '/':`${b} × 몫에 나머지를 더하면 ${a}가 돼요. 나머지는 ${b}보다 작아야 해요.`
+  }[d.op];
+  const caption=d.step<0?'풀이 보기':d.step===d.steps?.length-1?'풀이 닫기':'다음 설명';
+  return `<div class="dim practice-dim"><section class="sheet note-dialog practice-result" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="big" id="result-title" role="status">${ok?'🎉 맞았어요!':'다시 생각해 볼까요?'}</div>
+    <div class="say">${a} ${OPS[d.op]} ${b} ${ok?'=':'　내 답 '}${ok?' ':''}${v}${d.op==='/'?' 나머지 '+r:''}</div>
+    <div>${ok?esc(d.info.replace('맞았어요! ','')):d.selected===3?'몫은 맞았어요. 나머지를 다시 살펴봐요.':'쓴 식과 답을 한 번 더 살펴봐요.'}</div>
+    ${current?'<div class="say"><b>'+(d.step+1)+' / '+d.steps.length+'</b>　'+current.text+'</div>'+drawVis(current.vis):''}
+    ${d.showHint?'<div class="say">'+hint+'</div>':''}
+    ${ok?`<button class="btn soft" data-act="note-why">${caption}</button><button class="btn pri" data-act="note-fresh">새 문제 풀기</button>`
+        :`<button class="btn soft" data-act="note-result-hint">${d.showHint?'힌트 닫기':'힌트 보기'}</button><button class="btn pri" data-act="note-retry">다시 풀기</button>`}
+    <button class="btn line" data-act="note-save" ${notebook.clean?'disabled':''}>${notebook.clean?'수학공책에 저장했어요':'수학공책에 저장'}</button>
+    <button class="btn line" data-act="note-close">연습장으로</button>
+  </section></div>`;
+}
 function practiceDialog(d){
+  if(d.result)return practiceResult(d);
   const field=(i,label)=>`<button class="${d.selected===i?'on':''}" data-act="note-field" data-i="${i}"><small>${label}</small><br>${d.values[i]||'?'}</button>`;
   return `<div class="dim"><section class="sheet note-dialog" role="dialog" aria-modal="true" aria-label="연습장 채점">
     <b role="status">${esc(d.info)}</b>
     ${memoryOption(d)}
     ${d.op==='/' && !d.steps?'<small>나머지는 아래 칸에 넣어요. 딱 나누어지면 0이에요.</small>':''}
-    ${d.steps?'<button class="btn soft" data-act="note-why">'+(d.step<0?'풀이 보기':d.step===d.steps.length-1?'처음부터':'다음 설명')+'</button>':''}
-    ${d.steps && d.step>=0?'<div class="say">'+d.steps[d.step].text+'</div>'+drawVis(d.steps[d.step].vis):''}
     <div class="seg" style="align-items:center">${field(0,'첫 수')}${OPS[d.op]}${field(1,'둘째 수')} = ${field(2,d.op==='/'?'몫':'내 답')}</div>
     ${d.op==='/'?'<div class="seg">'+field(3,'나머지')+'</div>':''}
     <div class="seg">${Object.keys(OPS).map(op=>`<button class="${d.op===op?'on':''}" data-act="note-sign" data-k="${op}">${OPS[op]}</button>`).join('')}</div>
@@ -1823,7 +1858,9 @@ function gradePractice(d){
       ({'+':'다시 해 봐요. 일의 자리부터 더해요.','-':'다시 해 봐요. 일의 자리부터 빼요.','*':'다시 해 봐요. 같은 수를 여러 번 더해 봐요.','/':'다시 해 봐요. 몫에 나누는 수를 곱해 봐요.'})[d.op];
     d.selected=div && v===result.v?3:2;d.replace=true;
     const lv=levelOf(a,d.op,b);
-    d.steps=lv>0 && lv<=unlocked()?explain(a,d.op,b).steps:null;d.step=-1;
+    d.result=correct?'correct':'retry';
+    d.steps=correct?(lv>0 && lv<=unlocked()?explain(a,d.op,b).steps:practiceCheck(a,d.op,b,v,r)):null;
+    d.step=-1;d.showHint=false;
     notebook.submitted=a+' '+OPS[d.op]+' '+b+' = '+v+(div?' 나머지 '+r:'')+(correct?' (정답)':' (다시 보기)');
     notebook.message=notebook.submitted;notebook.clean=false;
     if(correct){
@@ -3122,6 +3159,21 @@ function noteAction(act, data) {
   n.reviewAct=null;
   // 자유 연습장은 식 전체를 확인하므로 남은 풍선창을 기다리지 않는다.
   if(act==='note-read' && reviewInk(n,act))return;
+  if(n.draft?.result){
+    const d=n.draft;
+    if(act==='note-save'){if(!n.clean)savePractice();return render();}
+    if(act==='note-close'){hush();n.draft=null;return render();}
+    if(d.result==='retry'){
+      if(act==='note-result-hint'){d.showHint=!d.showHint;return render();}
+      if(act==='note-retry'){
+        hush();d.result=null;d.showHint=false;d.replace=true;
+        d.info=d.selected===3?'나머지를 다시 넣어 보세요.':'식과 답을 고치고 다시 채점해요.';
+        return render();
+      }
+      return;
+    }
+    if(act!=='note-why' && act!=='note-fresh')return;
+  }
   if(act==='note-remember' && n.draft){
     n.draft.remember=!n.draft.remember;render();return;
   }
@@ -3133,12 +3185,13 @@ function noteAction(act, data) {
       return render();
     }
     if(act==='note-why' && d.steps){
-      d.step=(d.step+1)%d.steps.length;
+      if(d.step===d.steps.length-1){d.step=-1;hush();return render();}
+      d.step++;
       render();speak(d.steps[d.step].text);return;
     }
   }
   if(!n.draft && n.ex.blank && act==='note-grade')return openPracticeGrade();
-  if (n.draft && !['note-field','note-delete','note-clear','note-digit','note-submit','note-close'].includes(act)) return;
+  if (n.draft && !(n.draft.result==='correct' && act==='note-fresh') && !['note-field','note-delete','note-clear','note-digit','note-submit','note-close'].includes(act)) return;
   if (act === 'note-back') return leaveNote();
   if (act==='note-save') return savePractice();
   if (act==='note-fresh') {
@@ -3910,6 +3963,10 @@ const _go = go; go = v => { if (v !== 'parent') parentOk = false; _go(v); };
 document.addEventListener('keydown', e => {
   if (tlUpOpen && e.target.tagName !== 'INPUT') return; // 놀이 시간이 끝나면 글쇠도 막음
   if (view === 'notebook' && notebook?.draft && !tlUpOpen && e.target.tagName !== 'BUTTON') {
+    if(notebook.draft.result){
+      if(e.key==='Escape')noteAction('note-close',{});
+      return;
+    }
     if (/^\d$/.test(e.key)) editAnswer(e.key);
     else if (e.key==='Backspace') editAnswer('delete');
     else if (e.key==='Escape') noteAction('note-close',{});

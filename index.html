@@ -330,7 +330,7 @@ h2{font-size:17px;margin:4px 0 0}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.14.10.05';
+const VERSION = 'v26.12.14.10.40';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -1779,7 +1779,14 @@ function openPracticeGrade(){
   const n=notebook;
   const prior=n.submitted?.match(/^(\d+) ([+−×÷]) (\d+) = (\d+)(?: 나머지 (\d+))?/);
   const shapes=[];
-  const guess=prior ? {values:[prior[1],prior[3],prior[4],prior[5]||'0'],op:Object.keys(OPS).find(k=>OPS[k]===prior[2])} : readPracticeLine(n.pages[n.mode],shapes);
+  let guess;
+  try{
+    guess=prior ? {values:[prior[1],prior[3],prior[4],prior[5]||'0'],op:Object.keys(OPS).find(k=>OPS[k]===prior[2])} : readPracticeLine(n.pages[n.mode],shapes);
+  }catch(error){
+    // 인식 실패 시에도 원본 획을 보존하고 숫자판을 열어 준다.
+    shapes.length=0;
+    console.warn('연습장 식 인식 실패',error);
+  }
   const values=guess?.values || ['','','','0'];
   n.draft={practice:true,values,shapes,initial:inkInitial(values,shapes,n),op:guess?.op||'+',selected:Math.max(0,values.indexOf('')),replace:true,
     info:guess?.recovered?'가까운 글씨를 나눠 읽었어요. 식과 답을 확인해요.':guess?(values.includes('')?'물음표가 있는 칸을 채워 주세요.':'읽은 식과 답을 확인해요. 틀린 칸은 눌러서 고쳐요.'):'식을 못 읽었어요. 기호와 숫자를 띄어 쓰거나 아래 칸에 넣어 주세요.'};
@@ -2228,11 +2235,24 @@ function paintInk(all){
   const z=Number(document.documentElement.style.zoom)||1;
   const r=canvas.getBoundingClientRect(),x=(r.left+r.width*m.x/400)/z,top=(r.top+r.height*m.t/380)/z,bottom=(r.top+r.height*m.b/380)/z;
   const vw=innerWidth/z,vh=innerHeight/z;
+  el.style.maxHeight='';el.style.overflowY='';
   const w=el.offsetWidth,h=el.offsetHeight;
   const left=Math.max(6,Math.min(vw-w-6,x-w/2));
-  const above=top>h+18 || bottom+h+18>vh && top>vh-bottom;
+  let above=top>h+18 || bottom+h+18>vh && top>vh-bottom;
+  let y=Math.max(6,Math.min(vh-h-6,above?top-h-12:bottom+12));
+  // 풍선창이 채점 버튼의 터치 영역을 덮지 않도록 한다.
+  const grade=n.ex.blank && app.querySelector('[data-act="note-grade"]')?.getBoundingClientRect();
+  if(grade && y<grade.bottom/z+6 && y+h>grade.top/z-6){
+    const start=grade.bottom/z+8, end=grade.top/z-8;
+    const below=vh-6-start, over=end-6;
+    const useBelow=below>=h || below>=over;
+    const room=useBelow?below:over;
+    if(room<h){el.style.maxHeight=room+'px';el.style.overflowY='auto';}
+    y=useBelow?Math.min(vh-el.offsetHeight-6,Math.max(start,bottom+12)):end-el.offsetHeight;
+    above=y<top;
+  }
   el.classList.toggle('below',!above);
-  el.style.left=left+'px';el.style.top=Math.max(6,Math.min(vh-h-6,above?top-h-12:bottom+12))+'px';
+  el.style.left=left+'px';el.style.top=y+'px';
   el.style.setProperty('--tip',Math.min(w-20,Math.max(20,x-left))+'px');
 }
 function pickInk(k){
@@ -3100,7 +3120,8 @@ function noteAction(act, data) {
   closeInk();
   const n = notebook;
   n.reviewAct=null;
-  if((act==='note-read' || act==='note-grade') && reviewInk(n,act))return;
+  // 자유 연습장은 식 전체를 확인하므로 남은 풍선창을 기다리지 않는다.
+  if(act==='note-read' && reviewInk(n,act))return;
   if(act==='note-remember' && n.draft){
     n.draft.remember=!n.draft.remember;render();return;
   }

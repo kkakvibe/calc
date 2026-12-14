@@ -1,4 +1,4 @@
-const CACHE = 'calc-v26.12.14.10.05';
+const CACHE = 'calc-v26.12.14.10.40';
 const HOME = new URL('./', self.location.href).href;
 const INDEX = HOME + 'index.html';
 const FILES = ['manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png'];

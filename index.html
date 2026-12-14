@@ -322,11 +322,37 @@ h2{font-size:17px;margin:4px 0 0}
 .ink-card svg{width:100%;height:90px;background:#fffdf5;border-radius:10px}
 .ink-card b{font-size:14px;color:var(--deep)}
 .ink-card .btn{min-height:40px;height:40px;width:100%;margin-top:auto;font-size:15px}
-.practice-dim{align-items:center;padding:12px}
-.practice-result{border:3px solid var(--pri);border-radius:26px;text-align:center;max-height:calc(var(--H) - 32px);font-weight:700;line-height:1.45}
-.practice-result .big{color:var(--pri)}
-.practice-result .say:first-of-type{font-size:21px}
-.practice-result .big+.say{font-size:21px;font-weight:900}
+#app.v-notebook:has(.final-page){max-width:640px}
+.reward.final-page{min-height:0;gap:10px;padding:0 16px max(12px,env(safe-area-inset-bottom));text-align:center}
+.final-body,.final-actions{width:100%;display:flex;flex-direction:column;gap:12px}
+.final-body{flex:1;min-height:0;overflow:auto;padding:max(20px,env(safe-area-inset-top)) 0 5px}
+.final-body>*{flex:none}
+.final-mode{color:#FFD54A;font-weight:800}
+.final-title{font-size:30px;font-weight:900}
+.final-page .card,.final-page .say{color:var(--ink);font-weight:700;overflow-wrap:anywhere}
+.final-page .card{width:100%}
+.final-actions{flex:none}
+.final-actions .row{justify-content:space-evenly;gap:4px}
+.final-actions .row button{background:transparent;color:white;min-height:44px;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.final-actions .row button:disabled{text-decoration:none;color:#fce38a}
+.earned{padding:7px 12px}
+.earned summary{display:flex;align-items:center;gap:3px;cursor:pointer;min-height:44px}
+.earned summary b{margin-left:6px}
+.earned summary:after{content:'⌄';margin-left:auto;font-size:22px}
+.earned[open] summary:after{content:'⌃'}
+.earned button{background:white;width:100%;min-height:56px;font-weight:800;border-top:1px solid var(--line);font-size:17px}
+.final-page .star-row{justify-content:center;flex-wrap:wrap}
+@media(max-height:520px) and (min-width:560px){
+.reward.final-page{flex-direction:row;align-items:stretch}
+.final-actions{width:40%;justify-content:center}
+.final-actions .row{flex-wrap:wrap}
+.final-body{padding:10px 4px}
+}
+@media(max-height:420px) and (max-width:559px){
+.final-actions{gap:4px}
+.final-actions .btn{height:44px}
+}
+.final-body .cheer{margin-block:auto;padding-block:24px;font-size:19px}.final-body .cheer small{font-size:14px}
 </style>
 </head>
 <body>
@@ -335,7 +361,7 @@ h2{font-size:17px;margin:4px 0 0}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.14.10.58';
+const VERSION = 'v26.12.14.11.25';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -1196,7 +1222,7 @@ function render() {
   if (histOpen && view === 'calc') app.insertAdjacentHTML('beforeend', vHist());
   if (tlUpOpen) app.insertAdjacentHTML('beforeend', vTlUp());
   if (view === 'follow') bindBeads();
-  if (view === 'notebook') bindNotebook();
+  if (view === 'notebook' && !notebook?.draft?.result && !notebook?.retry) bindNotebook();
   if (view==='parent' && parentOk && penSetup && !journal)bindSamples();
   if (view!=='parent' || !parentOk){penSetup=null;inkShelf=null;}
 }
@@ -1806,27 +1832,81 @@ function practiceCheck(a,op,b,v,r){
   }[op];
   return [{text,vis:[]}];
 }
+function resultPage(mode,title,equation,body,actions,links,extra=''){
+  return `<section class="reward final-page ${extra}" aria-label="${mode} 결과">
+    <div class="final-body">
+      <div class="final-mode">${mode}</div>
+      <div class="final-title" role="status">${title}</div>
+      <div class="say big">${equation}</div>
+      ${body}
+    </div>
+    <div class="final-actions">${actions}<div class="row">${links}</div></div>
+    <dialog id="badge-detail" class="badge-detail" aria-labelledby="badge-name"></dialog>
+  </section>`;
+}
+function resultBadges(list){
+  if(!list?.length)return '';
+  const count=badgeCount(P),slot=Math.floor(count/10);
+  const unlocked=slot>Math.floor((count-list.length)/10) && gear[slot-1]?
+    '<div class="say">'+esc(gear[slot-1][1])+' 열림</div>':'';
+  return `${unlocked}<details class="card earned"><summary>${list.slice(0,3).map(b=>medal(b,31)).join('')}<b>새 배지 ${list.length}개</b></summary>
+    ${list.map(b=>`<button class="row" data-act="badge-info" data-id="${b.id}">${medal(b,44)}<span>${P.album.pins.includes(b.id)?'★ ':''}${esc(b.name)}</span></button>`).join('')}
+  </details>`;
+}
+function resultPraise(state,ex){
+  if(!state.cheer){
+    const friends=P.stamps.map(s=>s.f).filter(Boolean).concat((P.book.inf||[]).map(r=>['inf',r]));
+    state.cheer=friends.length?friends[Math.floor(Math.random()*friends.length)]:[1,0];
+  }
+  const [d,r]=state.cheer,{a,b,op}=ex;
+  let text='끝까지 풀었어요!';
+  if(ex.type==null && !state.revealed){
+    if(op==='+')text=[10,100].some(k=>a%k+b%k>=k)?'받아올림까지 잘 해냈어요!':'두 수를 잘 더했어요!';
+    if(op==='-')text=[10,100].some(k=>a%k<b%k)?'받아내림까지 잘 해냈어요!':'두 수의 차이를 잘 찾았어요!';
+    if(op==='*')text='곱셈을 잘 해냈어요!';
+    if(op==='/')text=a%b?'몫과 나머지를 잘 찾았어요!':'딱 맞게 나눴어요!';
+  }
+  return `<div class="card center cheer">${numSVG(d,106,r)}<b>${text}</b></div>`;
+}
+function resultHint(ex,text){
+  const {a,b,op}=ex;
+  const ones=op==='+' && ex.type==null && a%10 && b%10;
+  const frames=ones?drawVis([F(fill([['a',a%10]]),String(a%10)),F(fill([['b',b%10]]),String(b%10))]):'';
+  return `<div class="card center"><b>힌트</b>${frames}${esc(text)}</div>`;
+}
+function resultStep(d){
+  const step=d.steps?.[d.step];
+  return step?`<div class="card center"><b>${d.step+1} / ${d.steps.length}</b><div class="say">${step.text}</div>${step.vis?.length?drawVis(step.vis):''}</div>`:'';
+}
+function stepButton(d,act){
+  const caption=d.step<0?'풀이 보기':d.step===d.steps.length-1?'풀이 닫기':'다음 설명';
+  return `<button class="btn line" data-act="${act}">${caption}</button>`;
+}
+function retryPage(n){
+  return resultPage('직접 풀기','다시 해 볼까요?',noteQuestion()+'<br><small>내 답 · '+esc(n.submitted)+'</small>',
+    n.showHint?resultHint(n.ex,n.message):'<div class="card center">쓴 식과 답을 한 번 더 살펴봐요.</div>',
+    `<button class="btn line" data-act="note-miss-hint">${n.showHint?'힌트 닫기':'힌트 보기'}</button>
+    <button class="btn soft" data-act="note-miss-back">다시 풀기</button>`,
+    '<button data-act="note-compare">내 풀이와 비교하기</button>');
+}
 function practiceResult(d){
-  const [a,b,v,r]=d.values.map(Number),ok=d.result==='correct';
-  const current=d.steps?.[d.step];
+  const [a,b,v,r]=d.values.map(Number),ok=d.result==='correct',ex={a,b,op:d.op};
+  const eq=a+' '+OPS[d.op]+' '+b+' = '+(ok?'':'?<br><small>내 답 · ')+v+(d.op==='/'?' 나머지 '+r:'')+(ok?'':'</small>');
   const hint={
-    '+':'일의 자리끼리 먼저 더해요. 10이 되면 십의 자리로 1을 올려요.',
+    '+':`일의 자리부터 더해요. ${a%10} + ${b%10} = ?. 합이 10 이상이면 십의 자리에 1을 올려요.`,
     '-':'일의 자리부터 빼요. 모자라면 왼쪽 자리에서 1을 빌려 10으로 바꿔요.',
     '*':`${a}씩 ${b}묶음이에요. 묶음을 나누어 곱한 뒤 더해 보세요.`,
     '/':`${b} × 몫에 나머지를 더하면 ${a}가 돼요. 나머지는 ${b}보다 작아야 해요.`
   }[d.op];
-  const caption=d.step<0?'풀이 보기':d.step===d.steps?.length-1?'풀이 닫기':'다음 설명';
-  return `<div class="dim practice-dim"><section class="sheet note-dialog practice-result" role="dialog" aria-modal="true" aria-labelledby="result-title">
-    <div class="big" id="result-title" role="status">${ok?'🎉 맞았어요!':'다시 생각해 볼까요?'}</div>
-    <div class="say">${a} ${OPS[d.op]} ${b} ${ok?'=':'　내 답 '}${ok?' ':''}${v}${d.op==='/'?' 나머지 '+r:''}</div>
-    <div>${ok?esc(d.info.replace('맞았어요! ','')):d.selected===3?'몫은 맞았어요. 나머지를 다시 살펴봐요.':'쓴 식과 답을 한 번 더 살펴봐요.'}</div>
-    ${current?'<div class="say"><b>'+(d.step+1)+' / '+d.steps.length+'</b>　'+current.text+'</div>'+drawVis(current.vis):''}
-    ${d.showHint?'<div class="say">'+hint+'</div>':''}
-    ${ok?`<button class="btn soft" data-act="note-why">${caption}</button><button class="btn pri" data-act="note-fresh">새 문제 풀기</button>`
-        :`<button class="btn soft" data-act="note-result-hint">${d.showHint?'힌트 닫기':'힌트 보기'}</button><button class="btn pri" data-act="note-retry">다시 풀기</button>`}
-    <button class="btn line" data-act="note-save" ${notebook.clean?'disabled':''}>${notebook.clean?'수학공책에 저장했어요':'수학공책에 저장'}</button>
-    <button class="btn line" data-act="note-close">연습장으로</button>
-  </section></div>`;
+  const single=ok && d.step<0 && d.newBadges?.length===1 && badgeCount(P)%10!==0;
+  const body=ok?resultStep(d)||(d.newBadges?.length?
+    `<button class="card center cheer" data-act="badge-info" data-id="${d.newBadges[0].id}">${medal(d.newBadges[0],74)}<b>새 배지를 받았어요!</b><span>${esc(d.newBadges[0].name)}</span><small class="muted">받는 방법 보기</small></button>`:resultPraise(d,ex)):
+    d.showHint?resultHint(ex,hint):`<div class="card center">${d.selected===3?'몫은 맞았어요. 나머지를 다시 살펴봐요.':'쓴 식과 답을 한 번 더 살펴봐요.'}</div>`;
+  return resultPage('자유 연습장',ok?'맞았어요!':'다시 해 볼까요?',eq,body+(single?'':resultBadges(d.newBadges)),
+    ok?stepButton(d,'note-why')+'<button class="btn soft" data-act="note-fresh">새 문제 풀기</button>':
+    `<button class="btn line" data-act="note-result-hint">${d.showHint?'힌트 닫기':'힌트 보기'}</button><button class="btn soft" data-act="note-retry">다시 풀기</button>`,
+    `<button data-act="note-save" ${notebook.clean?'disabled':''}>${notebook.clean?'저장했어요':'수학공책에 저장'}</button>
+    <button data-act="note-close">연습장으로</button>`,'practice-result');
 }
 function practiceDialog(d){
   if(d.result)return practiceResult(d);
@@ -1869,7 +1949,7 @@ function gradePractice(d){
       P.practiceCorrect=true;
       if(!P.album.freeOps.includes(d.op))P.album.freeOps.push(d.op);
       if(!r || !div)discover(P.album,a,d.op,b,v);
-      const earned=collectNow();
+      const earned=checkBadges();saveP();d.newBadges=earned;
       if(earned.length)d.info+=' 새 배지 · '+earned.map(b=>b.name).join(', ');
     }
     if(correct)SFX.ok();else SFX.bad();
@@ -1946,6 +2026,8 @@ function noteGuide() {
 }
 function vNotebook() {
   const n = notebook, ex = n.ex;
+  if(n.draft?.result)return practiceResult(n.draft);
+  if(n.retry)return retryPage(n);
   const practice=ex.blank || ex.copy;
   const title=ex.copy?'이어 쓰기':ex.blank?'내 식 채점':ex.task?'따라 풀기':ex.type!=null?ideas[ex.type]:'직접 풀기';
   const header = `<div class="hd" ${n.draft ? 'inert' : ''}><button class="btn line sq" data-act="note-back" aria-label="돌아가기">${BACK}</button>
@@ -3133,8 +3215,9 @@ function submitNotebook() {
   if (n.mode==='column' && n.pages.column.some(stroke=>stroke.some(([,y])=>y>=32 && y<=91))) {
     n.message+=' '+inspectColumns(n);
   }
+  n.retry=true;n.showHint=false;
   render();
-  speak(n.message);
+  speak('다시 해 볼까요?');
 }
 function compareNote(step) {
   const n = notebook;
@@ -3159,6 +3242,17 @@ function noteAction(act, data) {
   n.reviewAct=null;
   // 자유 연습장은 식 전체를 확인하므로 남은 풍선창을 기다리지 않는다.
   if(act==='note-read' && reviewInk(n,act))return;
+  if(n.retry){
+    if(act==='note-miss-hint'){
+      n.showHint=!n.showHint;
+      if(n.showHint){n.usedHint=true;speak(n.message,true);}else hush();
+      return render();
+    }
+    n.retry=false;hush();
+    if(act==='note-miss-back')return render();
+    if(act==='note-compare')return compareNote(0);
+    render();
+  }
   if(n.draft?.result){
     const d=n.draft;
     if(act==='note-save'){if(!n.clean)savePractice();return render();}
@@ -3384,32 +3478,35 @@ function finishSolve(session) {
   lastReward = { written: session === notebook, back: session.back, ex, earned, give, why, newStamp, tierUp: tierOf() > tierBefore ? TITLES[tierOf()].name : '', lvUp: unlocked() > lvBefore ? unlocked() : 0, grad: lastGrad, newFriends, newBadges, friend: FRIENDS.filter(met).length > metBefore ? FRIENDS.filter(met).slice(-1)[0].name : '' };
   lastGrad = '';
   if (session.back === 'quiz' && quiz) quiz.done = true;
-  view = 'reward'; render(); SFX.win(); awardBurst(newBadges,false);
+  lastReward.step=-1; lastReward.steps=ex.steps;lastReward.revealed=!!session.revealed;
+  view = 'reward'; render(); SFX.win();
   speak((give ? `딩동댕! 별 ${give}개를 받았어요.${newStamp ? ' 도장을 받았어요!' : ''}` : '다 풀었어요! ' + why) + (newBadges.length ? ` 새 배지 ${newBadges.map(b => b.name).join(', ')}!` : ''));
 }
 function vReward() {
-  const r = lastReward, cap = P.dailyCap || 0;
-  return `<div class="reward" style="overflow:auto">
-    <div style="color:#FFD54A;font-size:15px;font-weight:700">${r.ex.type!=null ? esc(r.ex.steps.at(-1).text) : `${r.ex.a} ${OPS[r.ex.op]} ${r.ex.b} = ${esc(r.ex.answerText)}`} · ${r.written ? '직접' : '따라'} 풀기 끝!</div>
-    <div style="font-size:30px;font-weight:900">${r.give ? `딩동댕! 별 ${r.give}개` : '다 풀었어요!'}</div>
-    <div class="star-row" style="align-items:flex-end">${range(3, i => STAR(i === 1 ? 64 : 50, i < r.give ? '#FFD54A' : '#4E6B5A')).join('')}</div>
-    ${r.why ? `<div class="card" style="color:var(--ink);text-align:center;font-weight:700">${r.why}</div>` : ''}
+  const r=lastReward,cap=P.dailyCap||0,ex=r.ex;
+  const equation=ex.type!=null?esc(ex.steps.at(-1).text):ex.a+' '+OPS[ex.op]+' '+ex.b+' = '+esc(ex.answerText);
+  const main=r.give?`<div class="star-row" style="align-items:flex-end">${range(3,i=>STAR(i===1?64:50,i<r.give?'#FFD54A':'#4E6B5A')).join('')}</div><b>딩동댕! 별 ${r.give}개</b>`:
+    (r.newBadges.length?'':resultPraise(r,ex))+(r.why?`<div class="say">${esc(r.why)}</div>`:'');
+  const progress=`
     <div class="card center" style="width:100%;color:var(--ink)">
       ${r.newStamp ? `${r.newFriends.map(f => `<div class="stamp big">${numSVG(f.d, 74, f.r)}<small>참 잘했어요</small></div><div style="font-size:18px;font-weight:900">새 숫자 친구 <b>${numName(f.d, f.r)}</b>${josa(numRead(f.d, f.r), '을')} 만났어요!</div>${f.done ? `<div class="muted" style="font-weight:700">${rangeTxt(f.r)} 친구 10명을 다 모았어요! 다음은 ${rangeTxt(f.r + 1)} 친구들이에요</div><div class="stamp big">${numSVG('inf', 74, f.r)}<small>보너스</small></div><div style="font-size:18px;font-weight:900">무한 친구 <b>${numName('inf', f.r)}</b>도 만났어요!</div>` : ''}`).join('')}` :
       `<div style="font-weight:900">도장까지 별 ${STARS_PER_STAMP - P.wallet}개 남았어요</div>`}
       <div class="star-row" aria-label="별 지갑 ${P.wallet} / ${STARS_PER_STAMP}">${range(STARS_PER_STAMP, i => STAR(26, i < P.wallet ? '#F5B700' : '#E3DDCC')).join('')}</div>
       <div class="muted" style="font-size:13px">도장 ${P.stamps.length}개 · 오늘 받은 별 ${daily().stars}${cap ? ' / ' + cap : ''}</div>
     </div>
-    ${r.written ? '<button class="btn line" style="width:100%" data-act="review-writing">내 풀이와 비교하기</button>' : ''}
+    ${resultBadges(r.newBadges)}
     ${r.tierUp ? `<div class="card" style="width:100%;color:var(--ink);text-align:center;font-weight:900">새 칭호를 받았어요: ${r.tierUp}</div>` : ''}
-    ${r.newBadges.map(b => `<div class="card row" style="width:100%;color:var(--ink)">${medal(b, 48)}<div style="flex:1"><b>새 배지: ${esc(b.name)}</b><div class="muted" style="font-size:13px">${esc(b.desc)}</div></div></div>`).join('')}
     ${r.grad ? `<div class="card" style="width:100%;color:var(--ink);text-align:center;font-weight:900">3번 연속 맞혔어요! <b>${esc(r.grad)}</b> 졸업!</div>` : ''}
     ${r.lvUp ? `<div class="card" style="width:100%;color:var(--ink);text-align:center;font-weight:900">${r.lvUp}단계가 열렸어요: ${LEVELS[r.lvUp].name}</div>` : ''}
     ${r.friend ? `<div class="card" style="width:100%;color:var(--ink);text-align:center;font-weight:900">새 친구 ${r.friend}${josa(r.friend, '을')} 만났어요! 캐릭터로 고를 수 있어요</div>` : ''}
-    <div class="row" style="width:100%;margin-top:auto;flex-wrap:wrap">
-      ${r.back==='ideas'  ? '<button class="btn line" style="flex:1" data-act="idea-next">다음 문제</button><button class="btn line" style="flex:1" data-act="tab" data-v="ideas">다른 유형</button>' :
-      `<button class="btn line" style="flex:1" data-act="${r.back === 'quiz' ? 'quiz-next' : 'tab'}" data-v="calc">${r.back === 'quiz' ? '다음 문제' : '계산기로'}</button>`}
-      <button class="btn soft" style="flex:1" data-act="tab" data-v="stamps">도장판 보기</button></div></div>`;
+  `;
+  const next=r.back==='ideas'?'idea-next':r.back==='quiz'?'quiz-next':'tab';
+  const links=`${r.written?'<button data-act="review-writing">내 풀이와 비교하기</button>':''}
+    ${r.back==='ideas'?'<button data-act="tab" data-v="ideas">다른 유형</button>':''}
+    <button data-act="tab" data-v="stamps">도장판 보기</button>`;
+  return resultPage(r.written?'직접 풀기':'따라 풀기',r.revealed?'다 풀었어요!':'맞았어요!',equation,
+    (resultStep(r)||main)+progress,
+    stepButton(r,'reward-why')+`<button class="btn soft" data-act="${next}" data-v="calc">${next==='tab'?'계산기로':'다음 문제'}</button>`,links);
 }
 const gear=[
  ['bow','딸기 리본','<path d="M60 20Q31 -8 33 29L60 23Q88 39 87 9Q77 6 60 20" fill="#FF7093"/><circle cx="60" cy="20" r="7" fill="#FFF2AB"/>'],
@@ -3859,6 +3956,11 @@ app.addEventListener('click', e => {
     idea: () => startIdea(Number(d.i)),
     'idea-next': () => startIdea(lastReward.ex.type,lastReward.ex),
     'sheet-write': () => startNotebook(sheet.ex),
+    'reward-why': () => {
+      const r=lastReward;
+      r.step=r.step===r.steps.length-1?-1:r.step+1;
+      hush();render();if(r.step>=0)speak(r.steps[r.step].text);
+    },
     'review-writing': () => { view = 'notebook'; compareNote(0); },
     tab: () => go(d.v),
     me: () => go('me'),

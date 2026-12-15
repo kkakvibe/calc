@@ -559,7 +559,7 @@ h2{font-size:17px;margin:4px 0 0}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.14.14.12';
+const VERSION = 'v26.12.15.21.04';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -4786,7 +4786,22 @@ function offApp() {
 // 처음 열 때: 설치 앱은 바로 고정, 인터넷 창은 '시작하기'를 눌러야 전체 화면과 고정이 함께 됨
 // 열 때마다 시작 화면. 브라우저에서 방향 고정이면 '시작하기'를 눌러야 넘어감(이 누름으로 전체 화면·고정),
 // 그 밖에는 점 세 개를 보여 주고 1초 뒤 저절로 넘어감 (누르면 바로)
-const credit = () => `${VERSION} · 만든이 kkakvibe`;
+// 버전은 GitHub에 올린 시각(index.html의 Last-Modified)으로 표시
+let shownVer = store.get('ver', VERSION);
+const credit = () => `${shownVer} · 만든이 kkakvibe`;
+function fmtVer(d) {
+  if (isNaN(d)) return '';
+  const p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', year: '2-digit', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(d).forEach(x => { p[x.type] = x.value; });
+  return `v${p.year}.${p.month}.${p.day}.${p.hour === '24' ? '00' : p.hour}.${p.minute}`;
+}
+async function checkVer() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  try {
+    const r = await fetch('index.html', { method: 'HEAD', cache: 'no-store' }); // HEAD는 서비스워커 저장본을 거치지 않음
+    const v = fmtVer(new Date(r.headers.get('last-modified')));
+    if (r.ok && v && v !== shownVer) { shownVer = v; store.set('ver', v); document.querySelectorAll('[data-ver]').forEach(e => { e.textContent = credit(); }); }
+  } catch (e) { /* 인터넷이 없으면 마지막 값 그대로 */ }
+}
 function startSplash() {
   const needTap = !isApp() && G.orient !== 'auto' && !document.fullscreenElement && /^https?:$/.test(location.protocol);
   if (isApp() && G.orient !== 'auto') applyOrient(true);
@@ -4826,6 +4841,7 @@ addEventListener('resize', fitScreen);
 if (R.profiles.length > 1) view = 'who';
 render();
 startSplash();
+checkVer();
 
 if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
   try { navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).catch(() => {}); } catch (e) {}

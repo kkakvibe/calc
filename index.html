@@ -1855,6 +1855,20 @@ function tiltedEquals(a,b){
   const u=a.h/a.w,v=b.h/b.w;
   return Math.min(u,v)<=.36 && Math.max(u,v)<=.85;
 }
+// 글자를 줄로 나눠 위 줄부터, 줄 안에서는 왼쪽부터 놓는다. 공간이 모자라 줄을 바꿔 쓴 식도 한 식으로 읽는다.
+function readingOrder(items){
+  const hs=items.filter(c=>/^\d$/.test(c.value)).map(c=>c.h).sort((a,b)=>a-b);
+  const size=hs.length?hs[Math.floor(hs.length/2)]:0,lines=[],ys=items.map(c=>c.y);
+  // 한 줄로 볼 수 있으면 예전처럼 한 줄로 읽는다
+  if(Math.max(...ys)-Math.min(...ys)<=size*.86)return {size,ok:true,row:items.slice().sort((a,b)=>a.x-b.x)};
+  for(const c of items.slice().sort((a,b)=>a.y-b.y)){
+    const line=lines.at(-1);
+    if(line && c.y-line.y<=size*.6){line.items.push(c);line.y=line.items.reduce((a,m)=>a+m.y,0)/line.items.length;}
+    else lines.push({y:c.y,items:[c]});
+  }
+  const ok=lines.every(l=>Math.max(...l.items.map(c=>c.y))-Math.min(...l.items.map(c=>c.y))<=size*.86);
+  return {size,ok,row:lines.flatMap(l=>l.items.sort((a,b)=>a.x-b.x))};
+}
 // 화면의 한 줄 전체가 숫자·연산자·등호·답으로 읽혔으면 같은 획과 값을 그대로 쓴다.
 function previewEquation(strokes,shapes){
   if(!strokes.length || strokes.length>600)return null;
@@ -1863,12 +1877,9 @@ function previewEquation(strokes,shapes){
   const labels=[...selectedMarks(strokes),...pending];
   const covered=new Set(labels.flatMap(c=>c.parts));
   if(strokes.some(p=>!covered.has(p)&&!inkOwner(p,strokes)))return null;
-  const row=labels.map(c=>({...inkBounds(c.parts),...c})).sort((a,b)=>a.x-b.x);
+  const {row,size,ok}=readingOrder(labels.map(c=>({...inkBounds(c.parts),...c})));
   const match=row.map(c=>c.value).join('').match(/^(\d{1,3})([+*/-])(\d{1,3})=(\d{1,6})$/);
-  if(!match)return null;
-  const heights=row.filter(c=>/^\d$/.test(c.value)).map(c=>c.h).sort((a,b)=>a-b);
-  const size=heights[Math.floor(heights.length/2)];
-  if(size<10 || Math.max(...row.map(c=>c.y))-Math.min(...row.map(c=>c.y))>size*.86)return null;
+  if(!match || !ok || size<10)return null;
   let i=0;
   for(const value of [match[1],match[3],match[4]]){
     shapes.push(row.slice(i,i+value.length).map(c=>penShape(c.parts)));i+=value.length+1;
@@ -1910,9 +1921,9 @@ function parsePractice(strokes,shapes,separate,memo,relaxed=false){
   const confirmed=selectedMarks(strokes);
   // Read a completely confirmed equation as tokens, without running the recognizer again.
   if(confirmed.length && strokes.every(p=>completeMark(penChoices.get(p),strokes)||inkOwner(p,strokes)||Math.max(inkBounds([p]).h,inkBounds([p]).w)<4)){
-    const tokens=confirmed.map(c=>({...inkBounds(c.parts),...c})).sort((a,b)=>a.x-b.x);
+    const {row:tokens,ok}=readingOrder(confirmed.map(c=>({...inkBounds(c.parts),...c})));
     const match=tokens.map(c=>c.value).join('').match(/^(\d{1,3})([+*/-])(\d{1,3})=(\d{1,6})$/);
-    if(match && Math.max(...tokens.map(c=>c.y))-Math.min(...tokens.map(c=>c.y))<Math.max(...tokens.map(c=>c.h))){
+    if(match && ok){
       let i=0;
       for(const value of [match[1],match[3],match[4]]){
         shapes.push(tokens.slice(i,i+value.length).map(c=>penShape(c.parts)));i+=value.length+1;
@@ -2032,7 +2043,12 @@ function parsePractice(strokes,shapes,separate,memo,relaxed=false){
       const mid=(high.y+low.y)/2,x=(high.x+low.x)/2;
       if(body.some(m=>m.h>=10 && m.y>mid+size*.91))continue;
       const row=body.filter(m=>m!==low && m!==high && Math.abs(m.y-mid)<=size*.9);
-      const left=row.filter(m=>m.x<x),right=row.filter(m=>m.x>=x);
+      let left=row.filter(m=>m.x<x);const right=row.filter(m=>m.x>=x);
+      // 줄을 바꿔 '=427'처럼 등호로 시작하면 바로 윗줄을 등호 앞부분으로 읽는다
+      if(!left.length){
+        const above=body.filter(m=>m!==low && m!==high && m.y<mid-size*.9),ly=Math.max(...above.map(m=>m.y));
+        if(above.length && ly>mid-size*2.4)left=above.filter(m=>ly-m.y<=size*.9);
+      }
       if(left.length<3 || left.length>24 || right.length>24)continue;
       const sign=operator(left,false);
       if(!sign)continue;

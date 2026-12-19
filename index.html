@@ -559,7 +559,7 @@ h2{font-size:17px;margin:4px 0 0}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.15.21.04';
+const VERSION = 'v26.12.19.21.07';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -4788,7 +4788,7 @@ function offApp() {
 // 그 밖에는 점 세 개를 보여 주고 1초 뒤 저절로 넘어감 (누르면 바로)
 // 버전은 GitHub에 올린 시각(index.html의 Last-Modified)으로 표시
 let shownVer = store.get('ver', VERSION);
-const credit = () => `${shownVer} · 만든이 kkakvibe`;
+const credit = () => `${shownVer} · 제작 KKAKVIBE`;
 function fmtVer(d) {
   if (isNaN(d)) return '';
   const p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', year: '2-digit', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(d).forEach(x => { p[x.type] = x.value; });

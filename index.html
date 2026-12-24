@@ -203,7 +203,7 @@ h2{font-size:17px;margin:4px 0 0}
 .splash h1{margin:0;color:#fff;font-size:calc(54*var(--su));font-weight:900;line-height:1.15;letter-spacing:-.02em}
 .splash .sp-dots{display:flex;gap:calc(10*var(--su));height:calc(24*var(--su));margin:0;align-items:center}
 .splash .sp-dots i{width:calc(12*var(--su));height:calc(12*var(--su));border-radius:50%;background:#FFD54A;opacity:1;animation:sp-blink 1s infinite}.splash .sp-dots i:nth-child(2){animation-delay:.2s}.splash .sp-dots i:nth-child(3){animation-delay:.4s}
-.splash .sp-ver{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));text-align:center;color:#fff;font-size:max(12px,calc(14*var(--su)));font-weight:600;opacity:.75}
+.splash .sp-ver{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));text-align:center;color:#fff;font-size:max(12px,calc(14*var(--su)));font-weight:600;line-height:1.6;opacity:.9}.splash .sp-ver b{font-size:1.35em}@media(max-height:480px){.splash .sp-ver{left:auto;right:calc(18px + env(safe-area-inset-right));bottom:14px;text-align:right}}
 @keyframes sp-blink{0%,100%{opacity:1}50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.splash .sp-dots i{animation:none}}
 @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
@@ -1043,7 +1043,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.24.13.36';
+const VERSION = 'v26.12.24.15.10';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -6128,7 +6128,7 @@ store.del('ver');
 function startSplash() {
   if (isApp() && G.orient !== 'auto') applyOrient(true);
   const el = document.createElement('div'); el.className = 'splash'; el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = `<div class="sp-in"><div><img class="sp-ic" src="icons/icon-512.png" alt=""></div><h1>계산이랑 놀자!</h1><span class="sp-dots"><i></i><i></i><i></i></span></div><div class="sp-ver">제작 KKAKVIBE</div>`;
+  el.innerHTML = `<div class="sp-in"><div><img class="sp-ic" src="icons/icon-512.png" alt=""></div><h1>계산이랑 놀자!</h1><span class="sp-dots"><i></i><i></i><i></i></span></div><div class="sp-ver"><b>${VERSION}</b><br>제작 KKAKVIBE</div>`;
   const timer = setTimeout(() => el.remove(), 1000);
   el.addEventListener('click', () => { clearTimeout(timer); el.remove(); });
   document.body.appendChild(el);

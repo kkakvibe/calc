@@ -831,7 +831,10 @@ body.res-on #app:not(.resbk) .rpMarks summary{min-height:calc(46*var(--r));paddi
 body.res-on #app:not(.resbk) .rpActions{position:sticky;bottom:calc(-8*var(--r));padding-bottom:4px;z-index:2;display:flex;flex-direction:row;gap:calc(10*var(--r));background:#fff}
 body.res-on #app:not(.resbk) .rpActions button{flex:1 1 0;width:auto;min-width:0;height:auto;min-height:calc(56*var(--r));margin:0 0 4px;padding:4px;border:2px solid #0002;border-radius:calc(16*var(--r));background:#fff;color:var(--D);box-shadow:0 3px 0 #0001;font-weight:800;font-size:calc(19*var(--r))}
 body.res-on #app:not(.resbk) .rpActions button:last-child{background:var(--A);border-color:var(--A);color:#fff;box-shadow:0 3px 0 var(--D)}
-body.res-on #app:not(.resbk) .rpBack{align-self:center;min-height:44px;padding:0 18px;border:0;background:none;box-shadow:none;color:var(--A);font-weight:800;font-size:calc(16.500*var(--r))}
+/* 돌아가기 버튼: 아래 한 줄을 다 쓰고, 낮은 화면에서는 옆에 나란히 */
+body.res-on #app:not(.resbk) .rpActions{flex-wrap:wrap;row-gap:calc(4*var(--r))}
+body.res-on #app:not(.resbk) .rpActions .rpBack{flex:1 0 100%;order:3;min-height:max(46px,calc(50*var(--r)));border-color:var(--A);font-size:calc(18*var(--r));word-break:keep-all}
+@media(max-height:500px){body.res-on #app:not(.resbk) .rpActions .rpBack{flex:1.3 1 0;order:0}}
 body.res-on #app:not(.resbk) .saybtn{position:absolute;right:calc(14*var(--r));top:calc(14*var(--r));width:calc(48*var(--r));height:calc(48*var(--r));z-index:1}
 @media(max-width:480px){body.res-on #app:not(.resbk) .resultPlus{padding:14px 14px 4px;border-radius:24px}body.res-on #app:not(.resbk) .nzwl{flex-wrap:nowrap;gap:6px;padding:0 10px;font-size:14px}body.res-on #app:not(.resbk) .rpActions button{font-size:17px}}
 @media(max-height:500px){body.res-on #app:not(.resbk) .rpHero{flex-direction:row;gap:18px}body.res-on #app:not(.resbk) .rpSpeech{text-align:left}body.res-on #app:not(.resbk) .rpScore{justify-content:flex-start}body.res-on #app:not(.resbk) .resultPlus{padding-block:10px 2px;gap:7px}}
@@ -1040,7 +1043,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.24.09.17';
+const VERSION = 'v26.12.24.13.36';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -2931,8 +2934,8 @@ function finishLife() {
 function vLifeResult(r) {
   const { k, lv, first } = r.life, G = LIFE[k], nx = r.give === 3 && lv < G.lv.length ? lv + 1 : lv;
   return resultPage(`${G.name} ${lv}단계`, esc(together(cur().name)) + (first === LIFE_N ? '다 맞혔어!' : '끝까지 해냈어!'), `${LIFE_N}문제 중 ${first}개를 한 번에 맞혔어요`, rewardCard(r),
-    `<button class="btn line" data-back data-act="life-list" data-k="${k}">단계 고르기</button><button class="btn soft" data-act="life-again" data-lv="${nx}">${nx > lv ? `${nx}단계 ›` : '한 판 더'}</button>`,
-    '<button data-act="book-tab" data-v="board">도장판 보기</button>', '', r.newBadges, `<div class="rpScore">${range(3, i => STAR(26, i < r.give ? '#F5B700' : '#E3DDCC')).join('')}<b class="result-summary">별 ${r.give}개</b></div>`);
+    `<button class="btn line rpBack" data-back data-act="life-list" data-k="${k}">‹ 단계 고르기로 돌아가기</button><button class="btn soft" data-act="life-again" data-lv="${nx}">${nx > lv ? `${nx}단계 ›` : '한 판 더'}</button>`,
+    '', '', r.newBadges, `<div class="rpScore">${range(3, i => STAR(26, i < r.give ? '#F5B700' : '#E3DDCC')).join('')}<b class="result-summary">별 ${r.give}개</b></div>`);
 }
 function vIdeas() {
   return `${header()}<div class="scroll note-scroll">
@@ -3467,15 +3470,16 @@ function restoreNotice(n){
 }
 const placeOf=v=>({calc:'계산기',ideas:'생각하는 문제'})[v]||'계산 놀이';
 function resultPage(mode,title,equation,body,actions,links,extra='',awards=[],score=''){
-  const reading=body.includes('result-reading');
+  const reading=body.includes('result-reading'),place=view==='reward'?(lastReward.step>=0?'결과':placeOf(lastReward.back)):'',solo=view==='reward'&&lastReward.step<0&&!['ideas','quiz'].includes(lastReward.back)&&!lastReward.life;
+  const bk=`<button class="rpBack" data-back data-act="result-back">‹ ${place&&place+josa(place,'으로')+' '}돌아가기</button>`;
   return `${header()}<section class="resultPlus final-page ${extra}" aria-label="${mode} 결과">
     <button class="btn soft sq saybtn" data-act="result-say" aria-label="다시 듣기">${SPK}</button>
     <div class="rpHero">${reading?'':myAvatar(150,title.startsWith('다시')?3:7)}<div class="rpSpeech"><h2 class="final-title" role="status">${title}</h2>${reading?'':`<p>${mode}</p>`+score}</div></div>
     <div class="say big rpEq${/[가-힣]/.test(equation.replace(/<small>.*/,"").replace("나머지",""))?"":" sum"}">${equation}</div>
     ${body}
     ${resultBadges(awards)}
-    <div class="rpActions">${actions}</div>
-    <div class="rpLinks">${links}${links.includes('data-back')?'':`<button data-back data-act="result-back">${view==='reward'?(lastReward.step>=0?'결과':placeOf(lastReward.back)):'돌아가기'}</button>`}</div>
+    <div class="rpActions">${actions.includes('data-back')?actions:solo?actions+bk:bk+actions}</div>
+    ${links.trim()?`<div class="rpLinks">${links}</div>`:''}
     <dialog id="badge-detail" class="badge-detail" aria-labelledby="badge-name"></dialog>
   </section>${tabs()}`;
 }
@@ -5279,11 +5283,10 @@ function vReward() {
     main=r.give?'':(r.newBadges.length?'':resultPraise(r,ex))+(r.why?`<div class="say">${esc(r.why)}</div>`:'');
   const next=r.back==='ideas'?'idea-next':r.back==='quiz'?'quiz-next':'tab';
   const links=`${r.written?'<button data-act="review-writing">내 풀이와 비교하기</button>':''}
-    ${r.back==='ideas'?'<button data-act="tab" data-v="ideas">다른 유형</button>':''}
-    <button data-act="book-tab" data-v="board">도장판 보기</button>`;
+    ${r.back==='ideas'?'<button data-act="tab" data-v="ideas">다른 유형</button>':''}`;
   return resultPage(r.written?'직접 풀기':'따라 풀기',esc(together(cur().name))+(r.revealed?'다 풀었어!':'맞았어!'),equation,
     resultStep(r)||(main+rewardCard(r)),
-    stepButton(r,'reward-why')+`<button class="btn soft" data-act="${next}" data-v="calc">${next==='tab'?'계산기로':'다음 문제'}</button>`,links,'',r.step<0?r.newBadges:[],score);
+    stepButton(r,'reward-why')+(next==='tab'?'':`<button class="btn soft" data-act="${next}" data-v="calc">다음 문제</button>`),links,'',r.step<0?r.newBadges:[],score);
 }
 const gear=[
  ['bow','딸기 리본','<path d="M60 20Q31 -8 33 29L60 23Q88 39 87 9Q77 6 60 20" fill="#FF7093"/><circle cx="60" cy="20" r="7" fill="#FFF2AB"/>'],

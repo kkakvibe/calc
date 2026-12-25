@@ -1,8 +1,8 @@
-const CACHE = 'calc-v26.12.25.18.53';
+const CACHE = 'calc-v26.12.25.22.24';
 const HOME = new URL('./', self.location.href).href;
 const INDEX = HOME + 'index.html';
 // 놀자 친구 그림과 효과음: 하나쯤 없어도 앱은 설치돼야 해서 따로 받음
-const ART = ['tiger','rabbit','bear','cat','dog','mouse','ox','dragon','snake','horse','sheep','monkey','chicken','pig','frog','dino','penguin','turtle'].flatMap(a=>[1,2,3,4,5].map(n=>'friends/'+a+'-'+n+'.webp')).concat(['snd/0.wav', 'snd/1.wav', 'snd/2.wav', 'snd/3.wav', 'snd/4.wav', 'snd/5.wav', 'snd/6.wav', 'snd/7.wav', 'snd/8.wav', 'snd/start.wav']);
+const ART = ['tiger','rabbit','bear','cat','dog','mouse','ox','dragon','snake','horse','sheep','monkey','chicken','pig','frog','dino','penguin','turtle'].flatMap(a=>[1,2,3,4,5].map(n=>'friends/'+a+'-'+n+'.webp')).concat(['licenses/ofl-gaegu.txt', 'licenses/cc-by-sa-3.0.txt', 'licenses/cc-by-4.0.txt', 'licenses/cc0-1.0.txt', 'snd/0.wav', 'snd/1.wav', 'snd/2.wav', 'snd/3.wav', 'snd/4.wav', 'snd/5.wav', 'snd/6.wav', 'snd/7.wav', 'snd/8.wav', 'snd/start.wav']);
 const FILES = ['manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png','icons/favicon-48.png'];
 async function page(req, cache) {
   let response;

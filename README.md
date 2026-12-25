@@ -32,7 +32,11 @@
 
 ## 출처
 
-손글씨 인식은 UCI Machine Learning Repository의 두 자료로 학습했어요.
+- 칠판 글꼴: 개구(Gaegu), © 2018 The Gaegu Project Authors (OFL 1.1). 필요한 글자만 넣었어요.
+- 손글씨 인식 자료
+  - MNIST: Yann LeCun, Corinna Cortes, Christopher J.C. Burges (CC BY-SA 3.0). 이 자료로 익힌 인식 값도 같은 조건으로 나눠요.
+  - [numbers](https://github.com/kensanata/numbers): kensanata와 기여자들 (CC0)
+  - Alpaydin, E. & Alimoglu, F. (1996). Pen-Based Recognition of Handwritten Digits. https://doi.org/10.24432/C5MG6K (CC BY 4.0)
+  - Alpaydin, E. & Kaynak, C. (1998). Optical Recognition of Handwritten Digits. https://doi.org/10.24432/C50P49 (CC BY 4.0)
 
-- Alpaydin, E. & Alimoglu, F. (1996). Pen-Based Recognition of Handwritten Digits. https://doi.org/10.24432/C5MG6K (CC BY 4.0)
-- Alpaydin, E. & Kaynak, C. (1998). Optical Recognition of Handwritten Digits. https://doi.org/10.24432/C50P49 (CC BY 4.0)
+사용 조건 글은 `licenses/`에 있고, 앱에서는 **부모님 → 설정 → 앱 정보 → 출처와 사용 조건**에서 볼 수 있어요.

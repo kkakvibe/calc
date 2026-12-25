@@ -1002,7 +1002,7 @@ html body :is(.prefs,#p-set) :is(.prow,.p-row){display:flex!important;flex-flow:
 html body :is(.prefs,#p-set) :is(.pbox,.r-box,.p-card)>:is(h2,h3)+:is(.prow,.p-row),html body :is(.prefs,#p-set) .tlset+:is(.prow,.p-row){border-top:0!important}html body :is(.prefs,#p-set) :is(.pbox,.r-box,.p-card)>:is(.prow,.p-row):last-child{padding-bottom:0!important}
 html body :is(.prefs,#p-set) :is(.prow,.p-row)>:is(span:first-child,.p-lab){flex:1 1 calc(150*var(--q))!important;min-width:0!important;font-size:1em!important;font-weight:700!important}html body :is(.prefs,#p-set) :is(.prow,.p-row)>.p-lab>b{display:block!important;font:inherit!important}
 html body :is(.prefs,#p-set) :is(.prow,.p-row) small{display:block!important;margin:0!important;font-size:calc(14*var(--q))!important;font-weight:500!important;line-height:1.5!important;color:var(--qm,#5f666e)!important;overflow-wrap:break-word!important}
-html body :is(.prefs,#p-set) :is(.prow,.p-row)>:not(span:first-child,.p-lab){margin-left:auto!important}html body :is(.prefs,#p-set) :is(.prow,.p-row)>small{flex:0 1 auto!important}html body :is(.prefs,#p-set) :is(.prow,.p-row)>b{font-size:1em!important}html body :is(.prefs,#p-set) :is(.prow,.p-row):has(>b:last-child)>:is(span:first-child,.p-lab){flex-basis:calc(60*var(--q))!important}
+html body :is(.prefs,#p-set) :is(.prow,.p-row)>:not(span:first-child,.p-lab){margin-left:auto!important}html body :is(.prefs,#p-set) :is(.prow,.p-row)>small{flex:0 1 auto!important}html body :is(.prefs,#p-set) :is(.prow,.p-row)>b{font-size:1em!important}html body :is(.prefs,#p-set) :is(.prow,.p-row):has(>b:last-child)>:is(span:first-child,.p-lab){flex-basis:calc(34*var(--q))!important}
 html body :is(.prefs,#p-set) :is(.prow,.p-row) :is(.seg,.sgx,.pseg,.pbtns,.p-name,.namerow,.ppl,.p-people){display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-end!important;flex:0 1 auto!important;width:auto!important;max-width:100%!important;gap:calc(6*var(--q))!important;padding:0!important;border:0!important;background:none!important;border-radius:0!important}
 html body :is(.prefs,#p-set) :is(.prow,.p-row) button:not(.pp,.stp,.ppl *,.lvbtn){flex:none!important;width:auto!important;height:auto!important;min-width:calc(46*var(--q))!important;min-height:calc(46*var(--q))!important;margin:0!important;padding:calc(6*var(--q)) calc(16*var(--q))!important;border-width:2px!important;border-style:solid!important;border-radius:calc(12*var(--q))!important;font-size:calc(16*var(--q))!important;font-weight:800!important;line-height:1.25!important;letter-spacing:inherit!important;box-shadow:none!important;white-space:nowrap!important}
 html body :is(.prefs,#p-set) :is(.prow,.p-row) input:not([type=range],[type=file]){flex:none!important;box-sizing:border-box!important;width:calc(150*var(--q))!important;height:calc(46*var(--q))!important;min-height:0!important;padding:0 calc(12*var(--q))!important;border:2px solid var(--ql)!important;border-radius:calc(12*var(--q))!important;background:#fff!important;font-size:calc(17*var(--q))!important;font-weight:800!important}
@@ -1091,11 +1091,32 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 .crr em,.crr button{font-style:normal;font-weight:800;font-size:14.5px;line-height:1.25;color:var(--d);background:var(--p);border:0;border-radius:9px;padding:7px 11px;white-space:nowrap;justify-self:end}.crr button{min-height:44px;padding:7px 15px}
 .crr a{color:var(--d);font-weight:800;white-space:nowrap;padding:6px 2px;text-underline-offset:3px}
 .crr.im{grid-template-columns:74px 1fr auto}.crr img{width:74px;height:56px;object-fit:cover;border-radius:10px;background:#eef1f4}
-.crn{margin:0;font-size:15px;line-height:1.55;color:#5d6671}
+.crn{margin:6px auto 0;max-width:640px;font-size:15px;line-height:1.55;color:#5d6671;text-align:center}.crn p{margin:0;word-break:keep-all;text-wrap:balance}.crn p+p{margin-top:5px}
 .crx{margin:0;background:#fff;border:2px solid #dfe4e8;border-radius:20px;padding:18px 22px;font-size:15px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;user-select:text;-webkit-user-select:text}
 .crb{font-family:inherit;font-weight:800;font-size:16px;line-height:1.2;border:2px solid var(--crc,#5b6470);background:#fff;color:var(--crd,#26303a);border-radius:14px;padding:12px 18px;min-height:46px;margin-left:auto;white-space:nowrap}
 @media(max-width:600px){.crw{padding:12px 12px 20px;gap:10px}.crh{gap:10px}.crh button{font-size:15px;padding:10px 14px 10px 11px}.crh h2{font-size:20px}.crh span{display:none}.crt{gap:5px}.crt button{font-size:14px;padding:10px 0;border-radius:12px;letter-spacing:-.03em}.crl{padding:2px 14px}.crr{grid-template-columns:1fr;padding:11px 0}.crr p{font-size:14.5px}.crr b{font-size:16px}.crr em,.crr button{font-size:12.5px;padding:4px 8px;justify-self:start}.crr button{padding:4px 14px}.crr.tx{grid-template-columns:1fr auto}.crr.tx button{grid-area:1/2/3/3}.crr.im{grid-template-columns:62px 1fr}.crr.im img{width:62px;height:50px;grid-row:1/3}.crr.im em{grid-column:2}.crx{font-size:13.5px;padding:14px}}
 /* 출처 끝 */
+/* ---------- 부모님 기록 화면: 아홉 앱이 같은 것을 써요 (tools/series). --ra 앱 색, --rs 옅은 앱 색, --rb 막대 색 ---------- */
+.rz{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;zoom:var(--rz,1);width:100%;max-width:1050px;margin:0 auto;padding:2px 0 14px;color:#26221e;word-break:keep-all;overflow-wrap:break-word;text-align:left;line-height:1.5;box-sizing:border-box}
+@media(min-width:1300px){:is(.par,.scroll):has(>.rz){width:100%!important;max-width:1617px!important}}
+.rz *{box-sizing:border-box}
+.rz .rzh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0;font-size:18px;font-weight:800;line-height:1.4}.rz .rzh small,.rz .rzc h3 small{font-size:13px;font-weight:700;color:#696474}
+.rz .rzk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rz .rzk div{background:#fff;border:1.5px solid #e2ddd5;border-radius:16px;padding:9px 3px;text-align:center}.rz .rzk b{display:block;font-size:20px;font-weight:900;line-height:1.35;color:var(--ra)}.rz .rzk span{font-size:13px;font-weight:700;color:#696474}
+.rz[hidden]{display:none}
+.rz .rzg,.rz .rzg>section{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;min-width:0}
+.rz .rzc{background:#fff;border:1.5px solid #e2ddd5;border-radius:18px;padding:13px 15px;box-shadow:0 2px 3px #0000000a;min-width:0;font-size:15px}
+.rz .rzc h3{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0 10px;margin:0 0 8px;font-size:17px;font-weight:800;line-height:1.4;color:inherit}
+.rz .rzc p{margin:0 0 8px;font-size:15px;font-weight:600;line-height:1.55;text-wrap:pretty}.rz .rzc>:last-child{margin-bottom:0}.rz .rzc p.no{font-size:14px;color:#696474}
+.rz .rzd{display:flex;gap:5px;height:118px}.rz .rzd>*{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;padding:0;border:0;background:none;box-shadow:none;font:inherit;font-size:13px;font-weight:700;color:inherit}.rz .rzd i{width:58%;max-width:46px;min-height:3px;border-radius:7px 7px 2px 2px;background:var(--rb)}.rz .rzd>:last-child i{background:var(--ra)}
+.rz .rzr{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr) 42px;gap:8px;align-items:center;font-size:14px;font-weight:700;padding:3px 0}.rz .rzr small{font-size:12.5px;font-weight:600;color:#696474}.rz .rzr>div{height:12px;border-radius:6px;background:#ece8e2;overflow:hidden}.rz .rzr>div i{display:block;height:100%;background:var(--ra)}.rz .rzr>b{text-align:right}.rz .rzs{display:block;margin:6px 0 1px;font-size:13px;font-weight:800;color:#696474}
+.rz .rzf{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}.rz .rzf>*{display:block;border:0;background:var(--rs);border-radius:14px;padding:9px 5px;text-align:center;font:inherit;box-shadow:none;color:inherit}.rz .rzf b{display:block;font-size:18px;font-weight:900;line-height:1.35}.rz .rzf span{display:block;font-size:12.5px;font-weight:700;line-height:1.35;color:#5e5968}
+.rz .rzf:has(>:nth-child(4):last-child){grid-template-columns:1fr 1fr}
+.rz .rzi{display:flex;flex-wrap:wrap;gap:8px}.rz .rzi button{border:0;background:var(--rs);border-radius:12px;padding:6px 12px;min-height:46px;text-align:left;font:inherit;box-shadow:none;color:inherit}.rz .rzi b{display:block;font-size:18px;font-weight:800;line-height:1.35}.rz .rzi small{font-size:12.5px;font-weight:600;color:#5e5968}
+.rz .rzc.help{background:var(--rs);border-color:transparent}.rz .rzw,.rz .rzt{display:inline-block;margin:0 0 5px;padding:4px 11px;border-radius:9px;font-size:14px;font-weight:800;background:#e6f4ea;color:#17694a}.rz .rzt{background:#fdeede;color:#8a430f}
+.rz .rzb{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:13px;background:var(--ra);color:#fff;font:inherit;font-size:15px;font-weight:800;line-height:1.2;min-height:46px;padding:9px 18px;box-shadow:none;width:auto;height:auto}
+@media(orientation:landscape) and (min-width:760px){.rz .rzg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rz .rzr{grid-template-columns:minmax(0,42%) minmax(0,1fr) 42px}}
+/* 부모님 기록 화면 끝 */
+:root{--ra:#2F7145;--rs:#eaf4ec;--rb:#b9d8c3}
 </style>
 </head>
 <body>
@@ -1104,7 +1125,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.25.22.24';
+const VERSION = 'v26.12.26.01.15';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -6185,6 +6206,21 @@ function vSettings() {
 }
 
 /* --- 부모님: 기록 보기 (최근 7일) --- */
+// 부모님 기록 화면 조각: 아홉 앱이 같은 것을 써요 (tools/series)
+const RZ = {
+  top: (from, kpi) => `<div class="rzh"><b>최근 7일</b><small>${from} ~ 오늘</small></div><div class="rzk">${kpi.map(([v, t]) => `<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>`,
+  card: (t, h, s = '', c = '') => `<div class="rzc ${c}"><h3>${t}${s ? `<small>${s}</small>` : ''}</h3>${h}</div>`,
+  days: (l, attr) => { const mx = Math.max(1, ...l.map(x => x[1])); return `<div class="rzd">${l.map(([w, n], i) => `<button type="button" ${attr(i)} aria-label="${w} ${n}">${n}<i data-h="${Math.max(3, Math.round(n / mx * 72))}"></i>${w}</button>`).join('')}</div>`; },
+  rate: (name, small, pc, ok = true) => `<div class="rzr"><span>${name}${small ? ` <small>${small}</small>` : ''}</span><div><i style="width:${pc}%"></i></div><b>${ok ? pc + '%' : '–'}</b></div>`,
+  tiles: l => `<div class="rzf">${l.map(([v, t, a]) => a ? `<button type="button" ${a}><b>${v}</b><span>${t}</span></button>` : `<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>`,
+  no: t => `<p class="no">${t}</p>`,
+  change: (good, more, s = '') => RZ.card('어떤 점이 달라졌나요?', `<b class="rzw">잘하고 있어요</b><p>${good}</p><b class="rzt">더 연습해요</b>${more[0] === '<' ? more : `<p>${more}</p>`}`, s),
+  help: h => RZ.card('오늘은 이렇게 도와주세요', h[0] === '<' ? h : `<p>${h}</p>`, '', 'help'),
+};
+// 화면 크기에 맞춘 글자 배율: 앱마다 바깥 배율이 달라서, 곱한 결과가 같아지게 나눠 줌
+const rzFit = () => { for (const e of document.querySelectorAll('.rz')) { for (const i of e.querySelectorAll('i[data-h]')) i.style.height = i.dataset.h + 'px'; let z = 1; for (let p = e.parentElement; p; p = p.parentElement) z *= parseFloat(getComputedStyle(p).zoom) || 1; const v = (Math.max(1, Math.min(1.5, Math.min(innerWidth, innerHeight) / 700)) / z).toFixed(4); if (e.style.getPropertyValue('--rz') !== v) e.style.setProperty('--rz', v); } };
+new MutationObserver(rzFit).observe(document.documentElement, { childList: true, subtree: true }); addEventListener('resize', rzFit);
+// 부모님 기록 화면 조각 끝
 function vReport() {
   const days = range(7, i => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return { k: `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`, w: '일월화수목금토'[d.getDay()] }; });
   const lg = days.map(x => Object.assign({ w: x.w }, P.log[x.k] || { n: 0, first: 0, ms: 0, lv: {} }));
@@ -6195,17 +6231,13 @@ function vReport() {
   const top = Object.values(P.weak).sort((x, y) => y.n - x.n).slice(0, 3);
   const hard = weakList()[0];
   const pcs = Object.entries(lvs).sort((x, y) => x[0] - y[0]);
-  return `<div class="rp"><section>
-    <div class="kpi">${[[n + '문제', '푼 문제'], [n ? Math.round(100 * first / n) + '%' : '–', '한 번에 맞힘'], [time, '논 시간']].map(([v, t]) => `<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>
-    <article class="card"><h3>날짜별 푼 문제 <small>눌러서 자세히 보기</small></h3>
-      <div class="daychart" role="group" aria-label="날짜별 푼 문제">${lg.map((x, i) => `<button data-act="day-info" data-k="${days[i].k}" aria-label="${x.w}요일 ${x.n}문제">${x.n}<i style="height:${Math.max(3, Math.round(x.n / mx * 76))}px"></i>${i === 6 ? '오늘' : x.w}</button>`).join('')}</div></article>
-    <article class="card"><h3>단계별 한 번에 맞힌 비율</h3>
-      ${pcs.length ? pcs.map(([L, [t, f]]) => { const pc = Math.round(100 * f / t); return `<div class="lvbar"><span>${L}단계 <small>${t}문제</small></span><div><i style="width:${pc}%;background:${pc >= 80 ? 'var(--pri)' : 'var(--eq)'}"></i></div><b>${pc}%</b></div>`; }).join('') : '<p class="muted">아직 푼 문제가 없어요</p>'}${['clock', 'money', 'shop'].map(k => { const [t, f] = lg.reduce((a, x) => { const v = x.life?.[k] || [0, 0]; return [a[0] + v[0], a[1] + v[1]]; }, [0, 0]), pc = t && Math.round(100 * f / t); return t ? `<div class="lvbar"><span>${LIFE[k].name} <small>${t}문제</small></span><div><i style="width:${pc}%;background:${pc >= 80 ? 'var(--pri)' : 'var(--eq)'}"></i></div><b>${pc}%</b></div>` : ''; }).join('')}</article></section>
-    <section><article class="card"><h3>어떤 점이 달라졌나요?</h3><b class="win">잘하고 있어요</b><p>${P.weakDone.length ? `‘${esc(P.weakDone[0].name)}’${josa(P.weakDone[0].name, '을')} 세 번 이어서 한 번에 맞혀 졸업했어요!` : n ? `최근 7일 동안 ${n}문제 중 ${first}문제를 한 번에 맞혔어요.` : '문제를 풀면 잘한 점을 알려 드려요.'}</p>
-      <b class="try">더 연습해요</b><p>${hard ? `‘${esc(hard.name)}’${josa(hard.name, '을')} ${hard.n}번 헷갈렸어요.` : '조금 더 풀면 자주 헷갈리는 계산을 알려 드려요.'}</p></article>
-    <article class="card coach"><h3>오늘은 이렇게 도와주세요</h3><p>${hard ? `“${esc(hard.last[0] || hard.name)}${josa(hard.last[0] || hard.name, '은')} 어떻게 풀었어?” 하고 먼저 물어보고, 풀이 보기를 함께 넘겨 봐 주세요.` : '“오늘 푼 문제 하나만 설명해 줄래?” 하고 물어봐 주세요. 말로 설명하면 더 오래 기억해요.'}</p>${hard ? `<button class="btn pri" data-act="coach-go" data-k="${hard.key}">이 계산 연습하기</button>` : ''}</article>
-    <article class="card"><h3>자꾸 틀리는 종류</h3>${top.length ? `<ol>${top.map(w => `<li>${esc(w.name)} <small>${w.n}번</small></li>`).join('')}</ol><p class="muted">계산 놀이의 ‘자꾸 틀리는 문제’에서 이어서 연습할 수 있어요.</p>` : '<p>없어요. 잘하고 있어요!</p>'}</article>
-    <article class="card"><h3>수학 공책</h3><p class="muted">아이가 쓴 풀이를 날짜별로 볼 수 있어요.</p><button class="btn pri" data-act="journal">공책 보기</button></article></section></div>`;
+  return `<div class="rz">${RZ.top(`${+days[0].k.split('-')[1]}월 ${+days[0].k.split('-')[2]}일`, [[n + '개', '푼 문제'], [n ? Math.round(100 * first / n) + '%' : '–', '한 번에 맞힘'], [time, '놀이 시간']])}<div class="rzg"><section>
+    ${RZ.card('날짜별 푼 문제', RZ.days(lg.map((x, i) => [i === 6 ? '오늘' : x.w, x.n]), i => `data-act="day-info" data-k="${days[i].k}"`), '눌러서 자세히 보기')}
+    ${RZ.card('단계별 한 번에 맞힌 비율', `${pcs.length ? pcs.map(([L, [t, f]]) => RZ.rate(L + '단계', t + '문제', Math.round(100 * f / t))).join('') : RZ.no('아직 푼 문제가 없어요')}${['clock', 'money', 'shop'].map(k => { const [t, f] = lg.reduce((a, x) => { const v = x.life?.[k] || [0, 0]; return [a[0] + v[0], a[1] + v[1]]; }, [0, 0]), pc = t && Math.round(100 * f / t); return t ? RZ.rate(`${LIFE[k].name}`, t + '문제', pc) : ''; }).join('')}`)}</section><section>
+    ${RZ.change(`${P.weakDone.length ? `‘${esc(P.weakDone[0].name)}’${josa(P.weakDone[0].name, '을')} 세 번 이어서 한 번에 맞혀 졸업했어요!` : n ? `최근 7일 동안 ${n}문제 중 ${first}문제를 한 번에 맞혔어요.` : '문제를 풀면 잘한 점을 알려 드려요.'}`, `${hard ? `‘${esc(hard.name)}’${josa(hard.name, '을')} ${hard.n}번 헷갈렸어요.` : '조금 더 풀면 자주 헷갈리는 계산을 알려 드려요.'}`)}
+    ${RZ.card('자주 틀리는 것', `${top.length ? `<ol>${top.map(w => `<li>${esc(w.name)} <small>${w.n}번</small></li>`).join('')}</ol><p class="no">계산 놀이의 ‘자꾸 틀리는 문제’에서 이어서 연습할 수 있어요.</p>` : RZ.no('지금은 없어요')}`)}
+    ${RZ.help(`<p>${hard ? `“${esc(hard.last[0] || hard.name)}${josa(hard.last[0] || hard.name, '은')} 어떻게 풀었어?” 하고 먼저 물어보고, 풀이 보기를 함께 넘겨 봐 주세요.` : '“오늘 푼 문제 하나만 설명해 줄래?” 하고 물어봐 주세요. 말로 설명하면 더 오래 기억해요.'}</p>${hard ? `<button class="rzb" data-act="coach-go" data-k="${hard.key}">이 계산 연습하기</button>` : ''}`)}
+    ${RZ.card('수학 공책', '<p>아이가 쓴 풀이를 날짜별로 볼 수 있어요.</p><button class="rzb" data-act="journal">공책 보기</button>')}</section></div></div>`;
 }
 
 /* 태블릿의 뒤로 가기: 앱이 꺼지지 않고 창 닫기 → 앞 화면 → 첫 탭 → 끄기 창 순서로 가요 */
@@ -6225,7 +6257,7 @@ const CR = (() => {
   const h = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const seen = e => { const r = e && e.getBoundingClientRect(); return r && r.height ? r : null; };
   const place = () => { // 머리줄과 아래 탭 사이에 놓아요
-    const a = seen(document.querySelector('header.sh,header.top')), b = seen(document.querySelector('nav.stab,nav.tabbar,nav.tabs'));
+    const a = seen(document.querySelector('header.sh,header.top')), b = seen(document.querySelector('nav.stab,nav.tabbar,nav.btabs'));
     v.style.top = Math.max(0, a ? a.bottom : 0) + 'px'; v.style.bottom = (b && b.top > innerHeight / 2 ? Math.max(0, innerHeight - b.top) : 0) + 'px';
   };
   const row = ([n, who, lic, url, img]) => { const w = h(who) + (url ? ` <a href="${h(url)}" target="_blank" rel="noopener">원본 ›</a>` : '');
@@ -6234,7 +6266,7 @@ const CR = (() => {
     const T = CREDIT.tabs, [name, rows, note] = T[tab];
     v.innerHTML = `<div class="crw"><div class="crh"><button type="button" data-crb>‹ ${txt ? '사용 조건 글' : '앱 정보'}</button><h2 tabindex="-1">${txt ? h(txt[0]) : '출처와 사용 조건'}</h2><span>${h(CREDIT.app)}</span></div>`
       + (txt ? `<pre class="crx">${h(txt[1])}</pre>` : (T.length > 1 ? `<div class="crt">${T.map((t, i) => `<button type="button" class="${i === tab ? 'on' : ''}" aria-pressed="${i === tab}" data-crt="${i}">${h(t[0])}</button>`).join('')}</div>` : '')
-      + `<div class="crl">${name === '사용 조건 글' ? rows.map(([n, who], i) => `<div class="crr tx"><b>${h(n)}</b><p>${h(who)}</p><button type="button" data-crx="${i}">글 보기 ›</button></div>`).join('') : rows.map(row).join('')}</div>` + (note ? `<p class="crn">${h(note)}</p>` : '')) + '</div>';
+      + `<div class="crl">${name === '사용 조건 글' ? rows.map(([n, who], i) => `<div class="crr tx"><b>${h(n)}</b><p>${h(who)}</p><button type="button" data-crx="${i}">글 보기 ›</button></div>`).join('') : rows.map(row).join('')}</div>` + (note ? `<div class="crn">${note.split(/(?<=[요다음]\.) +/).map(s => `<p>${h(s)}</p>`).join('')}</div>` : '')) + '</div>';
     v.scrollTop = 0; v.querySelector('h2').focus({ preventScroll: true });
   };
   const close = () => { if (!v) return; v.remove(); v = null; txt = null; document.removeEventListener('click', out, true); removeEventListener('resize', place); if (from && from.isConnected) from.focus(); };
@@ -6243,7 +6275,7 @@ const CR = (() => {
   const open = b => { if (v) return; from = b; tab = 0; txt = null; v = document.createElement('div'); v.className = 'crv'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', '출처와 사용 조건');
     v.addEventListener('click', async e => { e.stopPropagation(); const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
       if ('crb' in d) back(); else if (d.crt) { tab = +d.crt; draw(); } else if (d.crx) { const [n, , f] = CREDIT.tabs[tab][1][d.crx]; let s;
-        try { const r = await fetch('licenses/' + f); if (!r.ok) throw 0; s = (await r.text()).replace(/\r/g, '').replace(/([^\n]{45,})\n(?=[^\s\-\d(*•=])/g, '$1 '); } catch (err) { s = '글을 불러오지 못했어요. 인터넷에 연결한 뒤 다시 눌러 주세요.'; }
+        try { if (CREDIT.txt) s = CREDIT.txt[f]; else { const r = await fetch('licenses/' + f); if (!r.ok) throw 0; s = await r.text(); } s = s.replace(/\r/g, '').replace(/([^\n]{45,})\n(?=[^\s\-\d(*•=])/g, '$1 '); } catch (err) { s = '글을 불러오지 못했어요. 인터넷에 연결한 뒤 다시 눌러 주세요.'; }
         if (v) { txt = [n, s]; draw(); } } });
     document.body.append(v); place(); draw(); document.addEventListener('click', out, true); addEventListener('resize', place); };
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-cr]'); if (b) open(b); });
@@ -6373,7 +6405,7 @@ app.addEventListener('click', e => {
     'voice-test': () => speak(VOICE_TEST, true),
     'all-lv': () => { P.all = d.v === 'true'; saveP(); clearLesson(); render(); },
     rename: () => { const v = document.getElementById('namein').value.trim().slice(0, 10); if (!v) { toast('이름을 써 주세요'); return; } cur().name = v; saveR(); render(); toast('이름을 저장했어요'); },
-    'day-info': () => { const x = P.log[d.k] || { n: 0, first: 0, ms: 0 }; notice(whenText(d.k).replace('에 받았어요', ''), `푼 문제 ${x.n}개 · 한 번에 맞힌 문제 ${x.first}개<br>논 시간 ${Math.floor(x.ms / 60e3)}분`); },
+    'day-info': () => { const x = P.log[d.k] || { n: 0, first: 0, ms: 0 }; notice(whenText(d.k).replace('에 받았어요', ''), `푼 문제 ${x.n}개 · 한 번에 맞힌 문제 ${x.first}개<br>놀이 시간 ${Math.floor(x.ms / 60e3)}분`); },
     'coach-go': () => { quiz = newQuiz({ mode: 'weak', lv: quiz?.lv, kind: d.k }); go('quiz'); },
     trophy: () => winBook(),
     'off-ask': () => { offStep = 'ask'; render(); },
@@ -6533,7 +6565,7 @@ function vOrient() {
   return `<div class="dim mid" data-act="orient-close"><section class="sheet list" role="dialog" aria-modal="true" aria-label="화면 방향">
     <h2>화면 방향</h2>
     ${ORIENTS.map(([k, n, t]) => `<button class="olist${G.orient === k ? ' on' : ''}" data-act="orient" data-v="${k}" aria-pressed="${G.orient === k}"><b>${n}</b><small>${t}</small></button>`).join('')}
-    <small class="muted" style="line-height:1.5">주황색 점이 보이면 화면을 한 번 눌러 주세요. 방향 고정은 전체 화면에서만 돼요.</small>
+    <small class="muted" style="line-height:1.5">주황색 점이 보이면 화면을 한 번 눌러 주세요. 방향을 고정하면 화면이 꽉 차게 바뀔 수 있어요.</small>
     <div class="bts one"><button class="btn line" data-act="orient-close">닫기</button></div>
   </section></div>`;
 }

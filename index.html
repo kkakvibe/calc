@@ -857,25 +857,30 @@ body.res-on #app:not(.resbk) .rpLinks button{min-height:44px;padding:0 14px;back
 body.res-on #app:not(.resbk) .cheer{padding:8px;gap:8px;flex-direction:row;justify-content:center;font-size:17px}body.res-on #app:not(.resbk) .cheer svg{width:64px;height:auto}
 @media(max-width:599px){.nzbook>details{padding-block:0!important}.nzbook>details[open]{padding-bottom:12px!important}.nzbook>details>summary{min-height:0!important;padding:0!important;display:list-item!important;line-height:44px!important;font-size:15px!important}.nzbook .pager button{min-width:44px;min-height:44px!important}}
 
-/* 계산 놀이 첫 화면: 오늘의 문제 하나만 크게 */
-#app.v-quiz.shell>.scroll.qhome{--s:clamp(1px,calc(100vmin/800),1.4px);zoom:1;max-width:1760px;display:grid;grid-template-columns:minmax(0,2.5fr) minmax(0,1fr);grid-template-rows:auto minmax(calc(110*var(--s)),1fr) auto;gap:calc(12*var(--s)) calc(16*var(--s));padding:calc(14*var(--s)) 0}
+/* 계산 놀이 첫 화면: 오늘의 문제는 한 줄로, 놀이는 묶음마다 크게 */
+#app.v-quiz.shell>.scroll.qhome{--s:clamp(1px,calc(100vmin/800),1.4px);zoom:1;max-width:1760px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto auto minmax(0,1fr);gap:calc(14*var(--s)) calc(16*var(--s));padding:calc(14*var(--s)) 0}
 .qhome button{font-weight:800;letter-spacing:-.03em;word-break:keep-all}
-.qhome .qlv{justify-self:start;background:#fff;border:2px solid var(--line);border-radius:calc(16*var(--s));min-height:calc(48*var(--s));padding:0 calc(18*var(--s));font-size:calc(18*var(--s));color:#24543A}
-.qhome .board{align-items:center;justify-content:center;min-height:0;margin:0;gap:0;container-type:size}
-.qhome .board small{font:400 calc(26*var(--s)) var(--hand);color:var(--chalk2)}
-.qhome .board b{font:700 clamp(40px,min(52cqh,calc(150cqw / var(--n))),190px)/1.1 var(--hand);color:var(--chalk);white-space:nowrap}
-.qhome .qgo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:calc(12*var(--s))}
-.qhome .qgo .btn{height:calc(66*var(--s));font-size:calc(19*var(--s));padding:0 6px}.qhome .qgo .pri{font-size:calc(25*var(--s))}
-.qhome .qside{grid-area:1/2/4/3;display:grid;gap:calc(12*var(--s));grid-auto-rows:1fr}
-.qhome .qside button{display:flex;align-items:center;gap:calc(14*var(--s));min-height:52px;padding:4px calc(16*var(--s));text-align:left;font-size:calc(19*var(--s));background:#fff;border:2px solid var(--line);border-radius:calc(20*var(--s));box-shadow:0 4px 0 #00000010}
-.qhome .qside i{flex:none;display:grid;place-items:center;width:calc(58*var(--s));aspect-ratio:1;border-radius:calc(16*var(--s));background:#e3efe5;color:#24543A;font-style:normal;font-size:calc(31*var(--s));line-height:1}
-.qhome .qside span{flex:1;min-width:0}
+.qhome .qlv{justify-self:start;background:#fff;border:2px solid var(--line);border-radius:calc(16*var(--s));min-height:calc(50*var(--s));padding:0 calc(18*var(--s));font-size:calc(18*var(--s));color:#24543A}
+.qhome .board{grid-area:2/1/3/3;margin:0;flex-direction:row;align-items:center;gap:calc(24*var(--s));padding:calc(12*var(--s)) calc(22*var(--s))}
+.qhome .qeq{flex:1;min-width:0;container-type:inline-size;display:flex;flex-direction:column;overflow:hidden}
+.qhome .board small{font:400 calc(24*var(--s)) var(--hand);color:var(--chalk2)}
+.qhome .board b{font:700 clamp(30px,min(calc(84*var(--s)),calc(165cqw / var(--n))),118px)/1.15 var(--hand);color:var(--chalk);white-space:nowrap}
+.qhome .qgo{flex:none;display:flex;flex-direction:column;gap:calc(10*var(--s));width:calc(300*var(--s))}
+.qhome .qgo .btn{height:calc(54*var(--s));font-size:calc(19*var(--s));padding:0 6px;width:100%}.qhome .qgo .pri{height:calc(72*var(--s));font-size:calc(27*var(--s));background:#FFDA59;color:#1F3D2E;box-shadow:0 4px 0 #C99A1E;border-color:#E3BF55}.qhome .qgo .line{background:none;color:#fff;border:2px solid #BFE0CC;box-shadow:none}
+.qhome .qgrp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(6*var(--s));padding:calc(5*var(--s));border-radius:calc(20*var(--s));background:#C9DDCE}.qhome .qgrp button{display:flex;align-items:center;justify-content:center;gap:calc(8*var(--s));min-height:calc(54*var(--s));border-radius:calc(16*var(--s));background:none;font-size:calc(21*var(--s));color:#1F4A33;white-space:nowrap;box-shadow:none}.qhome .qgrp svg{flex:none}.qhome .qgrp .on{background:var(--pri);color:#fff;box-shadow:0 3px 0 #1F4A33}
+.qhome .qside{grid-area:3/1/4/3;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:calc(14*var(--s));min-height:0}
+.qhome .qside button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(5*var(--s));padding:6px;background:#fff;border:2px solid var(--line);border-radius:calc(24*var(--s));box-shadow:0 5px 0 #00000012;color:#1F3D2E;text-align:center;min-height:0}
+.qhome .qside i{flex:none;display:grid;place-items:center;width:calc(92*var(--s));aspect-ratio:1;border-radius:calc(26*var(--s));background:#e3efe5;color:#24543A;font-style:normal;font-size:calc(46*var(--s));line-height:1;margin-bottom:calc(6*var(--s))}
+.qhome .qside span{font-size:calc(25*var(--s));line-height:1.2}.qhome .qside small{font-size:max(13px,calc(17*var(--s)));color:#5C6158;font-weight:700}.qhome .qside .badge{position:absolute;right:12px;top:10px}
 @media(orientation:portrait),(max-width:599px){
-  #app.v-quiz.shell>.scroll.qhome{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(150px,1fr) auto auto}
-  .qhome .qside{grid-area:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #app.v-quiz.shell>.scroll.qhome{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(calc(300*var(--s)),1fr);gap:calc(11*var(--s))}
+  .qhome .board{grid-area:auto;flex-direction:column;align-items:stretch;text-align:center;gap:calc(9*var(--s));padding:calc(10*var(--s)) calc(14*var(--s)) calc(12*var(--s))}.qhome .qeq{flex:none}.qhome .qgo{width:auto;display:grid;grid-template-columns:2.1fr 1fr}.qhome .qgo .pri,.qhome .qgo .btn{height:calc(54*var(--s))}.qhome .qgo .pri{font-size:calc(23*var(--s))}
+  .qhome .qside{grid-area:auto;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
+  .qhome .board b{font-size:clamp(30px,min(calc(76*var(--s)),calc(165cqw / var(--n))),110px)}
 }
-@media(max-width:599px){.qhome .qside{gap:9px}.qhome .qside button{padding:7px 9px;gap:8px;font-size:15px;min-height:56px}.qhome .qside i{width:38px;font-size:21px;border-radius:12px}}
-@media(orientation:landscape) and (max-height:520px){#app.v-quiz.shell>.scroll.qhome{gap:8px 12px;padding:8px 0;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto minmax(90px,1fr) auto}.qhome .qlv{min-height:44px}.qhome .qgo .btn{height:50px}.qhome .qside{gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}.qhome .qside button{min-height:44px;font-size:15px;padding:4px 9px;gap:8px}.qhome .qside i{width:34px;font-size:19px;border-radius:11px}}
+@media(max-width:599px){.qhome .qside{gap:10px}.qhome .qside i{width:58px;font-size:31px;border-radius:17px;margin-bottom:2px}.qhome .qside span{font-size:20px}.qhome .qside button{border-radius:20px;gap:3px}.qhome .qgrp button{font-size:17.5px;gap:5px}.qhome .qgrp svg{width:19px;height:19px}.qhome .qlv{font-size:17px}}
+@media(max-width:599px) and (max-height:700px){.qhome .qside button{flex-direction:row;justify-content:flex-start;gap:8px;padding:6px 9px;text-align:left}.qhome .qside i{width:40px;font-size:23px;border-radius:12px;margin:0}.qhome .qside span{font-size:17px}.qhome .qside small{display:none}.qhome .qside .badge{right:4px;top:3px}#app.v-quiz.shell>.scroll.qhome{grid-template-rows:auto auto auto minmax(150px,1fr);gap:8px;padding:9px 0}}
+@media(orientation:landscape) and (max-height:520px){#app.v-quiz.shell>.scroll.qhome{gap:7px 12px;padding:7px 0;grid-template-rows:auto auto minmax(96px,1fr)}.qhome .qlv,.qhome .qgrp button{min-height:44px;font-size:15px}.qhome .qgrp{padding:3px}.qhome .qlv{align-self:center}.qhome .board{padding:5px 14px;border-width:6px}.qhome .board small{font-size:15px;display:none}.qhome .board b{font-size:clamp(26px,calc(165cqw / var(--n)),44px)}.qhome .qgo{flex-direction:row;width:260px}.qhome .qgo .pri,.qhome .qgo .btn{height:44px;font-size:16px}.qhome .qside i{width:38px;font-size:22px;border-radius:12px;margin:0}.qhome .qside span{font-size:16px}.qhome .qside small{display:none}.qhome .qside{gap:9px}}
 .mid>.sheet.lvpick{max-width:700px;padding:20px}
 .lvpick .lvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(184px,46%),1fr));grid-auto-rows:minmax(54px,max-content);gap:8px;overflow:auto;min-height:0;padding:2px}
 .lvpick .lvs button{display:flex;flex-direction:column;justify-content:center;height:auto;padding:6px 12px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;color:var(--ink)}
@@ -884,7 +889,7 @@ body.res-on #app:not(.resbk) .cheer{padding:8px;gap:8px;flex-direction:row;justi
 
 #vsel{min-height:46px;max-width:min(240px,100%);padding:0 10px;border:2px solid #0002;border-radius:12px;background:#fff;color:inherit;font:inherit;font-size:15px}
 
-/* 시계 놀이 · 돈 놀이 */
+/* 시계 놀이 · 시장 놀이 */
 #app.v-life.shell>.scroll.life{--s:clamp(1px,calc(100vmin/800),1.4px);zoom:1;max-width:1500px;display:flex;flex-direction:column;gap:calc(12*var(--s));padding:calc(12*var(--s)) 0;overflow:auto}
 .life button{letter-spacing:-.03em;word-break:keep-all}.ltop{display:flex;align-items:center;gap:10px;flex:none}.life .ltop .nzb{min-height:47px;height:auto}.ltop .sq{height:44px;width:44px;font-size:20px}.ltop [aria-pressed=true]{background:#FFF6D8;box-shadow:inset 0 0 0 2px #F0D58A}
 .ldots{margin-left:auto;display:flex;gap:6px}.ldots i{width:12px;height:12px;border-radius:50%;background:#d9d3c2}.ldots .ok{background:#3aa66a}.ldots .no{background:#F2B93B}.ldots .now{outline:3px solid var(--pri);background:#fff}
@@ -903,7 +908,7 @@ body.res-on #app:not(.resbk) .cheer{padding:8px;gap:8px;flex-direction:row;justi
 .lopt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(10*var(--s))}.lopt.two{grid-template-columns:1fr 1.7fr}.lopt.three{grid-template-columns:1fr 1fr 1.7fr}
 .lopt button{min-height:calc(62*var(--s));border-radius:18px;background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);font-size:calc(23*var(--s));font-weight:800;color:#1F3D2E;padding:4px 6px}.lopt .go{background:var(--pri);border-color:#24543A;color:#fff;box-shadow:0 4px 0 #24543A}.lopt .ok{background:#CDEFD9;border-color:#3aa66a}.lopt .out{opacity:.38;text-decoration:line-through}.lopt .good b{font-size:calc(17*var(--s))}
 @media(max-width:599px){.lpic{min-height:calc(165*var(--s))}.ltill{gap:4px}}
-#app.v-life.shell>.scroll.lifelist{--s:clamp(1px,calc(100vmin/800),1.4px);max-width:calc(1100*var(--s))}.lifelist .llv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:10px}@media(min-width:900px) and (min-height:521px){.lifelist .llv{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:600px) and (min-height:521px){.lifelist .llv button{min-height:calc(76*var(--s))}}.lifelist .muted{text-wrap:balance}.llv button{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 14px;background:#fff;border:2px solid var(--line);border-radius:18px;box-shadow:0 4px 0 #00000010;color:#1F3D2E;text-align:left}.llv .next{border-color:var(--pri);background:#EAF4EC}.llv b{flex:none;font-size:max(17px,calc(20*var(--s)));color:#24543A}.llv span{flex:1;font-size:max(17px,calc(20*var(--s)));font-weight:800;word-break:keep-all}.llv em{display:flex;flex:none}
+#app.v-life.shell>.scroll.lifelist,#app.v-ideas.shell>.scroll.lifelist{zoom:1;--s:clamp(1px,calc(100vmin/800),1.4px);max-width:calc(1100*var(--s))}.lifelist .llv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:10px}@media(min-width:900px) and (min-height:521px){.lifelist .llv{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:600px) and (min-height:521px){.lifelist .llv button{min-height:calc(76*var(--s))}}.lifelist .muted{text-wrap:balance}.llv button{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 14px;background:#fff;border:2px solid var(--line);border-radius:18px;box-shadow:0 4px 0 #00000010;color:#1F3D2E;text-align:left}.llv .next{border-color:var(--pri);background:#EAF4EC}.llv b{flex:none;font-size:max(17px,calc(20*var(--s)));color:#24543A}.llv span{flex:1;font-size:max(17px,calc(20*var(--s)));font-weight:800;word-break:keep-all}.llv em{display:flex;flex:none}
 @media(orientation:landscape) and (min-width:600px){
   #app.v-life.shell>.scroll.life{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);gap:calc(12*var(--s)) calc(20*var(--s))}
   .life .ltop{grid-column:2}.life .lpic{grid-column:1;grid-row:1/5;min-height:0}.life .lq,.life .lshop,.life .lfoot{grid-column:2}.life .lfoot{align-self:stretch;justify-content:flex-end}
@@ -911,6 +916,14 @@ body.res-on #app:not(.resbk) .cheer{padding:8px;gap:8px;flex-direction:row;justi
 @media(orientation:landscape) and (min-height:521px){.life .lopt:not(.two):not(.three){flex:0 1 calc(330*var(--s));grid-auto-rows:1fr}.life .lfoot{justify-content:center}.life.has-shop .lfoot{justify-content:flex-end}.life .lopt button{font-size:calc(28*var(--s));min-height:calc(76*var(--s))}.life .lopt .good b{font-size:calc(21*var(--s))}
   .life .lmoney,.life .lgoods,.life .ltill,.life .ltray .in{--s:clamp(1.4px,calc(100vmin/560),2px)}.life .ltill{--s:clamp(1.2px,calc(100vmin/660),1.7px)}.life .lq{font-size:calc(32*var(--s))}}
 @media(orientation:landscape) and (max-height:520px){#app.v-life.shell>.scroll.life{gap:6px 14px;padding:6px 0}.lq{font-size:19px}.lq small{display:none}.lopt button{min-height:44px;font-size:18px}.ltip{font-size:14px;padding:5px 10px}.lfoot{gap:6px}.good svg{width:32px!important}.life .lshop{grid-column:1;grid-row:1;padding:3px 10px}.life.has-shop .lpic{grid-row:2/5}.lshop svg{max-height:34px}.good b{font-size:15px}.ltray{padding:5px}.lopt.wide button{padding:1px 6px}}
+
+/* 수직선 · 짝꿍 수 · 재기 · 그래프 */
+.lsv{display:block;width:100cqw;height:100cqh}.lsv[data-ldrag]{touch-action:none;cursor:grab}.lpic:has(.lsv,.lpair,.lunit,.ltab){background:#fff}.lpic:has(#lrun){background:linear-gradient(#EAF6EC 50%,#BFE0A8 50%)}
+.lpair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3cqmin;width:94cqw;height:90cqh;max-width:760px}.lpair button{background:#FFFDF6;border:2.5px solid var(--line);border-radius:18px;box-shadow:0 5px 0 var(--line);font-size:clamp(20px,8.2cqw,54px);font-weight:800;color:#1F3D2E;padding:0}.lpair .on{background:#FFF0BF;border-color:#E3BF55;box-shadow:0 5px 0 #E3BF55}.lpair .gone{background:none;border-style:dashed;box-shadow:none;color:#6d8f78;opacity:.55}
+@container (max-aspect-ratio:1.15/1){.lpair{grid-template-columns:repeat(2,minmax(0,1fr))}.lpair button{font-size:clamp(24px,12cqw,62px)}}
+.ltxt{background:#fff;border:2px solid var(--line);border-radius:18px;padding:calc(11*var(--s)) 12px;text-align:center;font-size:calc(21*var(--s));font-weight:700;line-height:1.45;color:#1F3D2E;word-break:keep-all}.ltxt b{color:#B92D25}.ltxt small{font-size:max(14px,calc(17*var(--s)));color:#5C6158}
+.lunit{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2cqh 4cqw;font-weight:800;color:#24543A;font-size:clamp(24px,8cqw,56px);padding:10px;text-align:center}.lunit i{font-style:normal;color:#8a8a80}.lunit p{flex:1 1 100%;margin:0;font-size:clamp(19px,6cqw,40px);color:#1F3D2E;word-break:keep-all}.lunit u{text-decoration:none;color:#B92D25}.lunit .bigu{font-size:clamp(40px,17cqw,110px)}
+.ltab{width:min(92cqw,560px);font-size:clamp(17px,5.4cqw,30px);color:#1F3D2E;text-align:center}.ltab>b{display:block;margin-bottom:1.5cqh}.ltab table{width:100%;border-collapse:collapse;font-weight:700}.ltab th,.ltab td{border:2px solid var(--line);padding:min(2.2cqh,12px) 14px}.ltab th{text-align:left;background:#F4F8F3}.ltab th i{display:inline-block;width:.75em;height:.75em;border-radius:4px;margin-right:.45em}
 
 /* 가게 놀이 · 용돈 기입장 */
 .mtabs{margin-left:auto;display:flex;gap:4px;padding:4px;border-radius:16px;background:#DDE9DF}.mtabs button{min-height:44px;padding:0 14px;border-radius:12px;font-weight:800;font-size:max(15px,calc(18*var(--s,1px)));color:#24543A;background:none;white-space:nowrap}.mtabs .on{background:var(--pri);color:#fff}
@@ -942,7 +955,6 @@ html body header.sh .avtag{font-size:calc(11*var(--cu))}
 @media(orientation:landscape) and (min-width:760px){.shell>.calc{max-width:calc(1400*var(--cu))}.calc .cl{flex:1.15 1 0}}
 .sheet:has(.explain-actions),.sheet:has(.explain-body){zoom:var(--z);max-height:calc(var(--H)*.88/var(--z))}
 .note-scroll>:not(canvas):not(.paper-area),.hd:has(+.note-scroll){zoom:var(--z)}
-@media(min-width:1300px) and (min-height:880px){.qhome>.board>b{font-size:calc(190*var(--cu))}}
 #app.shell>.scroll:has(>.gatebox),.dim.mid>.sheet:has(.npad){zoom:var(--nz-inverse,1)}
 .gatebox{max-height:none}.dim.mid>.sheet:has(.npad){max-height:calc((var(--H) - 32px)/var(--nz-inverse,1))}
 .gatebox,.dim.mid>.sheet:has(.npad){max-width:calc(460*var(--cu))}.gatebox{min-width:min(100%,calc(400*var(--cu)))}
@@ -1055,7 +1067,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.25.09.14';
+const VERSION = 'v26.12.25.17.42';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -2148,9 +2160,11 @@ brainNames.forEach((name,i)=>goal('생각하는 힘','brain-'+i,name,['↶','?',
  ['거꾸로 계산하기','사라진 숫자','곱셈과 나눗셈','틀린 계산 고치기','답 만들기','같은 답 찾기','이야기 문제','규칙 찾기'][i]+' 10문제 맞히기',10,p=>p.album.ideas[i]));
 goal('생각하는 힘','brain-all','생각의 천재','8','#92499A','생각하는 문제 8종을 각각 10문제씩 맞히기',80,p=>p.album.ideas.reduce((n,v)=>n+Math.min(v,10),0));
 const lifeBest=(p,k,a,b)=>range(b-a+1,i=>(lifeRec(k,p).best[a+i]||0)>=3).filter(Boolean).length;
-for(const [k,x,L] of [['clock','시계 놀이',[['첫 시계','1판',1],['시계 친구','10판',10],['시계 읽기 박사',1,3],['시간 계산 박사',4,6],['달력 박사',7,7]]],['money','돈 놀이',[['첫 장보기','1판',1],['장보기 친구','10판',10],['돈 세기 박사',1,2],['거스름돈 박사',3,4],['알뜰 박사',5,6]]],['shop','가게 놀이',[['첫 가게','1판',1],['단골 가게','10판',10],['작은 가게 박사',1,1],['바쁜 가게 박사',2,2],['큰 가게 박사',3,3]]]])
-  L.forEach(([name,a,b],i)=>typeof a==='string'?goal('시계와 돈',`life-${k}-${i}`,name,b===1?(k==='clock'?'시':'원'):a,k==='clock'?'#2F7FA8':'#C67B0A',`${x}를 ${b}판 끝까지 하기`,b,p=>lifeRec(k,p).n)
-    :goal('시계와 돈',`life-${k}-${i}`,name,a===b?String(a):a+'~'+b,k==='clock'?'#2F7FA8':'#C67B0A',`${x} ${a===b?a:`${a}~${b}`}단계에서 별 3개${a===b?'':'씩'} 받기`,b-a+1,p=>lifeBest(p,k,a,b)));
+const LIFE_BADGE = { clock: ['시', '#2F7FA8', '시계와 시장'], money: ['원', '#C67B0A', '시계와 시장'], shop: ['원', '#C67B0A', '시계와 시장'], line: ['↔', '#2F8F5A', '셈과 재기'], pair: ['＋', '#B34876', '셈과 재기'], gauge: ['cm', '#8A5E33', '셈과 재기'], graph: ['▮', '#5C7CFA', '셈과 재기'] };
+for(const [k,x,L] of [['clock','시계 놀이',[['첫 시계','1판',1],['시계 친구','10판',10],['시계 읽기 박사',1,3],['시간 계산 박사',4,6],['달력 박사',7,7]]],['money','시장 놀이',[['첫 장보기','1판',1],['장보기 친구','10판',10],['돈 세기 박사',1,2],['거스름돈 박사',3,4],['알뜰 박사',5,6]]],['shop','가게 놀이',[['첫 가게','1판',1],['단골 가게','10판',10],['작은 가게 박사',1,1],['바쁜 가게 박사',2,2],['큰 가게 박사',3,3]]],
+  ['line','수직선 달리기',[['첫 달리기','1판',1],['달리기 친구','10판',10],['어림 박사',1,2],['큰 수 어림 박사',3,4],['분수와 소수 어림 박사',5,6]]],['pair','짝꿍 수 찾기',[['첫 짝꿍','1판',1],['짝꿍 친구','10판',10],['짝꿍 박사',1,3],['1000 박사',4,4],['곱셈 짝꿍 박사',5,5]]],['gauge','재기 놀이',[['첫 재기','1판',1],['재기 친구','10판',10],['자 박사',1,2],['저울과 컵 박사',3,4],['단위 박사',5,6]]],['graph','그래프 놀이',[['첫 그래프','1판',1],['그래프 친구','10판',10],['표와 막대 박사',1,2],['그래프 박사',3,4],['눈금 박사',5,5]]]])
+  L.forEach(([name,a,b],i)=>{const [sym,col,grp]=LIFE_BADGE[k];return typeof a==='string'?goal(grp,`life-${k}-${i}`,name,b===1?sym:a,col,`${x}${josa(x,'을')} ${b}판 끝까지 하기`,b,p=>lifeRec(k,p).n)
+    :goal(grp,`life-${k}-${i}`,name,a===b?String(a):a+'~'+b,col,`${x} ${a===b?a:`${a}~${b}`}단계에서 별 3개${a===b?'':'씩'} 받기`,b-a+1,p=>lifeBest(p,k,a,b));});
 for(const [id,name,sym,desc,n,key] of [
  ['retry1','다시 해냈어요','↻','틀린 문제를 다시 풀어 맞히기',1,'retry'],
  ['retry2','포기하지 않아','♥','한 문제에서 두 번 이상 틀린 뒤 스스로 맞히기',1,'twice'],
@@ -2759,20 +2773,45 @@ function vSheet() {
 /* 직접 풀기 — 기본 좌표는 400 × 380. 자유 연습장은 종이 높이도 함께 기록한다. */
 /* 생각하는 문제: 각 유형은 화면에 보이는 식, 허용 답, 힌트, 풀이를 함께 만든다. */
 const ideas = ['거꾸로 계산하기','사라진 숫자','곱셈과 나눗셈','틀린 계산 고치기','답 만들기','같은 답 찾기','이야기 문제','규칙 찾기'];
+// 이야기 문제: [제목, 나오는 단계, 만드는 법(고르기, 단계) -> [물음, 답, 힌트, 풀이]]
+const STORIES = [
+  ['사과 모으기', 1, 13, (a, b) => [`사과가 ${a}개 있어요. 친구가 ${b}개 더 줬어요. 모두 몇 개일까요?`, a + b, '처음 있던 사과와 받은 사과를 함께 세어 봐요.', `${a} + ${b} = ${a + b}`]],
+  ['버스 타기', 1, 13, (a, b) => [`버스에 ${a}명이 타고 있어요. 정류장에서 ${b}명이 더 탔어요. 모두 몇 명일까요?`, a + b, '타고 있던 사람과 새로 탄 사람을 더해요.', `${a} + ${b} = ${a + b}`]],
+  ['풍선이 날아가요', 1, 13, (a, b) => [`풍선이 ${a + b}개 있었는데 ${b}개가 날아갔어요. 몇 개가 남았을까요?`, a, '날아간 만큼 빼요.', `${a + b} − ${b} = ${a}`]],
+  ['누가 더 많을까', 1, 13, (a, b) => [`나는 딱지를 ${a + b}장, 동생은 ${a}장 가지고 있어요. 나는 동생보다 몇 장 더 많을까요?`, b, '큰 수에서 작은 수를 빼면 얼마나 더 많은지 알 수 있어요.', `${a + b} − ${a} = ${b}`]],
+  ['처음 있던 구슬', 2, 13, (a, b) => [`구슬을 ${b}개 잃어버렸더니 ${a}개가 남았어요. 처음에는 몇 개였을까요?`, a + b, '남은 구슬에 잃어버린 구슬을 다시 더해요.', `${a} + ${b} = ${a + b}`]],
+  ['책 읽기', 6, 99, (a, b) => [`${a + b}쪽짜리 책을 ${a}쪽까지 읽었어요. 몇 쪽이 남았을까요?`, b, '모두에서 읽은 쪽수를 빼요.', `${a + b} − ${a} = ${b}`]],
+  ['도서관 책', 6, 99, (a, b) => [`도서관에 동화책이 ${a}권, 과학책이 ${b}권 있어요. 모두 몇 권일까요?`, a + b, '두 가지 책의 수를 더해요.', `${a} + ${b} = ${a + b}`]],
+  ['달걀 상자', 4, 99, (a, b, x, y) => [`달걀이 한 줄에 ${x}개씩 ${y}줄 있어요. 모두 몇 개일까요?`, x * y, `${x}씩 ${y}번 뛰어 세어 봐요.`, `${x} × ${y} = ${x * y}`]],
+  ['자전거 바퀴', 4, 8, (a, b, x, y) => [`세발자전거가 ${y}대 있어요. 바퀴는 모두 몇 개일까요?`, 3 * y, '세발자전거 한 대에는 바퀴가 3개예요.', `3 × ${y} = ${3 * y}`]],
+  ['사탕 나누기', 5, 99, (a, b, x, y) => [`사탕 ${x * y}개를 ${x}명이 똑같이 나눠요. 한 명이 몇 개씩 가질까요?`, y, `동그라미 ${x}개에 하나씩 나눠 그려 봐요.`, `${x * y} ÷ ${x} = ${y}`]],
+  ['상자에 담기', 5, 99, (a, b, x, y) => [`귤 ${x * y}개를 한 상자에 ${x}개씩 담아요. 상자는 몇 개 필요할까요?`, y, `${x}씩 몇 번 덜어 낼 수 있는지 생각해요.`, `${x * y} ÷ ${x} = ${y}`]],
+  ['심부름', 7, 99, (a, b, x, y) => { const m = x * 100, n = 1000 * Math.ceil((m * 3 + 100) / 1000); return [`한 개에 ${m}원인 빵을 3개 사고 ${n}원을 냈어요. 거스름돈은 얼마일까요?`, n - m * 3, '빵 3개 값을 먼저 구하고, 낸 돈에서 빼요.', `${n} − ${m} × 3 = ${n - m * 3}`]; }],
+  ['줄 서기', 7, 99, (a, b, x, y) => [`한 줄에 ${x}명씩 ${y}줄로 섰더니 ${x - 1}명이 남았어요. 모두 몇 명일까요?`, x * y + x - 1, '줄을 선 사람을 먼저 구하고, 남은 사람을 더해요.', `${x} × ${y} + ${x - 1} = ${x * y + x - 1}`]],
+  ['모으고 나누기', 10, 99, (a, b, x, y) => [`구슬을 형이 ${x * y - x}개, 동생이 ${x}개 모았어요. 모두 합쳐서 ${x}명이 똑같이 나누면 한 명이 몇 개씩 가질까요?`, y, '먼저 두 사람의 구슬을 더하고, 사람 수로 나눠요.', `(${x * y - x} + ${x}) ÷ ${x} = ${y}`]],
+];
+// 단계에 맞는 수: 더하기는 limit까지, 곱하기는 x × y
 function ideaProblem(type, level = unlocked(), random = Math.random) {
   const pick = (min,max) => min + Math.floor(random() * (max-min+1));
-  const limit = level === 1 ? 10 : level === 2 ? 18 : 90;
+  const limit = level === 1 ? 10 : level === 2 ? 18 : level < 6 ? 90 : level < 10 ? 900 : 9000;
   const a = pick(2, Math.floor(limit/2)), b = pick(2,limit-a), sum = a+b;
-  const x = pick(2,9), y = pick(2,9), product = x*y;
+  const x = level < 9 ? pick(2,9) : pick(3,12), y = level < 7 ? pick(2,9) : level < 11 ? pick(11,60) : pick(21,99), product = x*y;
   const item = (question, prompt, answer, hint, reason) => ({
     type, level, question, prompt, answer, hint, answerText:String(answer),
     steps:[{text:prompt,vis:[{k:'eq',t:question}]},{text:reason,vis:[{k:'eq',t:reason}]}]
   });
   switch (type) {
     case 0:
+      if (level >= 3 && random() < .4) return item(`□ − ${b} = ${a}`, '처음에 얼마가 있었을까요?', sum,
+        `남은 ${a}에 뺀 ${b}${josa(b,'을')} 다시 더해 봐요.`, `${a} + ${b} = ${sum}`);
       return item(`□ + ${b} = ${sum}`, '처음에 얼마가 있었을까요?', a,
         `전체에서 더한 ${b}${josa(b,'을')} 빼 봐요.`, `${sum} − ${b} = ${a}`);
     case 1: {
+      if (level >= 6) {
+        const f = level < 10 ? pick(112,698) : pick(1123,6987), g = level < 10 ? pick(105,289) : pick(1050,2890), t = String(f), k = pick(0,t.length-1);
+        return item(`${t.slice(0,k)}□${t.slice(k+1)} + ${g} = ${f+g}`, '빈칸에 들어갈 숫자 한 개를 찾아요.', Number(t[k]),
+          '합에서 더한 수를 빼고 빈칸이 있는 자리를 봐요.', `${f+g} − ${g} = ${f}`);
+      }
       const first = level >= 3 ? pick(12,69) : pick(1,8);
       const add = pick(1,level >= 3 ? 19 : 10-first);
       const missing = first % 10;
@@ -2781,46 +2820,56 @@ function ideaProblem(type, level = unlocked(), random = Math.random) {
     }
     case 2:
       return item(`${x} × □ = ${product}`, `${product}개를 ${x}개씩 묶으면 몇 묶음일까요?`, y,
-        `${x}씩 뛰어 세어 봐요.`, `${product} ÷ ${x} = ${y}`);
+        level < 7 ? `${x}씩 뛰어 세어 봐요.` : `${product}${josa(product,'을')} ${x}${josa(x,'으로')} 나눠 봐요.`, `${product} ÷ ${x} = ${y}`);
     case 3: {
-      const wrong = sum + (a%10+b%10 >= 10 && sum > 10 ? -10 : -1);
+      const lost = a%10+b%10 >= 10 && sum > 10 ? 10 : a%100+b%100 >= 100 ? 100 : 1, wrong = sum - lost;
       return item(`${a} + ${b} = ${wrong}`, '개구리의 답이 틀렸어요. 올바른 답을 써 주세요.', sum,
         '일의 자리부터 다시 더해 봐요. 10이 모였나요?', `${a} + ${b} = ${sum}`);
     }
-    case 4:
-      return item(`□ + □ = ${sum}`, '합이 맞는 두 수를 찾아요. 0도 쓸 수 있어요.', sum,
-        '한 수를 고르고 전체에서 그 수를 빼 보세요.', `${a} + ${b} = ${sum}`);
-    case 5: {
-      if (level < 4) return item(`${a} + ${b} = □ + ${b-1}`, '양쪽의 합을 같게 만들어요.', a+1,
-        '오른쪽에서 더하는 수가 1 줄었어요.', `${a+1} + ${b-1} = ${sum}`);
-      const factor = pick(2,4), other = pick(1,4);
-      return item(`${factor*2} × ${other} = □ × ${factor}`, '양쪽의 곱을 같게 만들어요.', other*2,
-        `왼쪽 곱을 ${factor}로 나눠 봐요.`, `${factor*2*other} ÷ ${factor} = ${other*2}`);
+    case 4: {
+      const t = level < 6 ? sum : pick(101,180), c = Math.min(99, Math.floor(t/2) + pick(0,8));
+      return item(`□ + □ = ${t}`, level < 6 ? '합이 맞는 두 수를 찾아요. 0도 쓸 수 있어요.' : '합이 맞는 두 자리 수를 두 개 찾아요.', t,
+        '한 수를 고르고 전체에서 그 수를 빼 보세요.', level < 6 ? `${a} + ${b} = ${t}` : `${c} + ${t-c} = ${t}`);
     }
-    case 6:
-      if (level >= 5) return item('사탕 나누기', `사탕 ${product}개를 ${x}명이 똑같이 나눠요. 한 명이 몇 개씩 가질까요?`, y,
-        `동그라미 ${x}개에 하나씩 나눠 그려 봐요.`, `${product} ÷ ${x} = ${y}`);
-      return item('사과 모으기', `사과가 ${a}개 있어요. 친구가 ${b}개 더 줬어요. 모두 몇 개일까요?`, sum,
-        '처음 있던 사과와 받은 사과를 함께 세어 봐요.', `${a} + ${b} = ${sum}`);
+    case 5: {
+      if (level < 4 || level >= 6 && random() < .5) { const k = level < 4 ? 1 : pick(2, Math.min(9, b-1) || 1), m = Math.min(k, b);
+        return item(`${a} + ${b} = □ + ${b-m}`, '양쪽의 합을 같게 만들어요.', a+m,
+          `오른쪽에서 더하는 수가 ${m} 줄었어요.`, `${a+m} + ${b-m} = ${sum}`); }
+      const factor = pick(2,4), other = level < 7 ? pick(1,4) : pick(6,25);
+      return item(`${factor*2} × ${other} = □ × ${factor}`, '양쪽의 곱을 같게 만들어요.', other*2,
+        `왼쪽 곱을 ${factor}${josa(factor,'으로')} 나눠 봐요.`, `${factor*2*other} ÷ ${factor} = ${other*2}`);
+    }
+    case 6: {
+      const l = STORIES.filter(s => level >= s[1] && level <= s[2]), s = l[pick(0,l.length-1)], cap = level < 6 ? 99 : 480, a1 = Math.min(a, pick(Math.floor(cap/2), cap)), b1 = Math.min(b, pick(Math.floor(cap/2), cap));
+      return item(s[0], ...s[3](a1, b1, x, y));
+    }
     case 7: {
-      const gap = pick(1,Math.min(9,Math.floor(limit/5)));
-      const start = pick(1,limit-4*gap);
-      const series = range(5,i=>start+i*gap);
-      return item(series.map((v,i)=>i===3?'□':v).join(', '), '같은 수만큼 커져요. 빈칸을 채워요.', series[3],
-        '두 번째 수에서 첫 번째 수를 빼면 얼마일까요?', `${series[2]} + ${gap} = ${series[3]}`);
+      const kind = level < 4 ? 0 : pick(0, level < 6 ? 2 : 3), big = level < 6 ? 9 : level < 10 ? 60 : 250;
+      const hole = pick(2,3), show = (series, prompt, hint, reason) => item(series.map((v,i)=>i===hole?'□':v).join(', '), prompt, series[hole], hint, reason);
+      if (kind === 1) { const gap = pick(2,big), last = pick(1,big), l = range(5,i=>last+(4-i)*gap); return show(l, '같은 수만큼 작아져요. 빈칸을 채워요.', '첫 번째 수에서 두 번째 수를 빼면 얼마일까요?', `${l[hole-1]} − ${gap} = ${l[hole]}`); }
+      if (kind === 2) { const st = pick(1,big), g = pick(1,level < 6 ? 3 : 9), l = [st]; range(4,i=>l.push(l[i]+g*(i+1))); return show(l, '커지는 수가 조금씩 늘어나요. 빈칸을 채워요.', `처음에는 ${g}만큼, 다음에는 ${g*2}만큼 커졌어요.`, `${l[hole-1]} + ${g*hole} = ${l[hole]}`); }
+      if (kind === 3) { const st = pick(1,level < 10 ? 9 : 25), m = pick(2,3), l = range(5,i=>st*m**i); return show(l, '같은 수를 곱해서 커져요. 빈칸을 채워요.', `두 번째 수는 첫 번째 수의 ${m}배예요.`, `${l[hole-1]} × ${m} = ${l[hole]}`); }
+      const gap = pick(1,level < 4 ? Math.min(9,Math.floor(limit/5)) : big), start = pick(1,level < 4 ? limit-4*gap : big*3), l = range(5,i=>start+i*gap);
+      return show(l, '같은 수만큼 커져요. 빈칸을 채워요.', '두 번째 수에서 첫 번째 수를 빼면 얼마일까요?', `${l[hole-1]} + ${gap} = ${l[hole]}`);
     }
   }
 }
-/* ========== 시계 놀이 · 돈 놀이 ==========
+/* ========== 시계 놀이 · 시장 놀이와 새 놀이 ==========
    P.life = { clock: { n: 끝낸 판, best: { 단계: 별 } }, money: … }. 한 판은 5문제, 단계는 모두 열려 있어요
    가게 놀이(shop)는 값을 정하는 화면(L.set)을 거쳐 shopOpen()이 이어지는 5문제를 만들어요. 용돈 기입장은 L = { k: 'book' }
    문제: { q 물음, sub, pic 그림, opts·ans 고르기 } · 바늘 돌리기 { hand: 목표 분, at: 지금 분 } · 돈 놓기 { pay: 낼 돈, set: 쓸 돈 } */
 const LIFE = {
   clock: { name: '시계 놀이', lv: ['정각과 30분', '5분 단위로 읽기', '1분 단위로 읽기', '바늘 돌려 맞추기', '몇 분 뒤, 몇 분 전', '걸린 시간', '달력 보기'] },
-  money: { name: '돈 놀이', lv: ['동전 세기', '동전과 지폐 세기', '값에 맞게 내기', '거스름돈 주기', '여러 개 사기', '가진 돈으로 사기'] },
+  money: { name: '시장 놀이', lv: ['동전 세기', '동전과 지폐 세기', '값에 맞게 내기', '거스름돈 주기', '여러 개 사기', '가진 돈으로 사기'] },
+  line: { name: '수직선 달리기', lv: ['10까지', '100까지', '1000까지', '10000까지', '0과 1 사이 분수', '10까지 소수'] },
+  pair: { name: '짝꿍 수 찾기', lv: ['10 만들기', '쉬운 100 만들기', '100 만들기', '1000 만들기', '곱해서 만들기'] },
+  gauge: { name: '재기 놀이', lv: ['자로 재기', '밀리미터까지 재기', '무게 재기', '들이 재기', '단위 바꾸기', '알맞은 단위 찾기'] },
+  graph: { name: '그래프 놀이', lv: ['표 읽기', '막대 쌓기', '그래프 읽기', '막대 견주기', '한 칸이 여럿인 그래프'] },
   shop: { name: '가게 놀이', lv: ['작은 가게', '바쁜 가게', '큰 가게'] },
 };
 const LIFE_N = 5;
+const LIFE_ICON = { clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2', money: 'M4 9l1.500-5h13L20 9M4 9v11h16V9M4 9a2.700 2.700 0 0 0 5.300 0 2.700 2.700 0 0 0 5.400 0A2.700 2.700 0 0 0 20 9M9.500 20v-6h5v6', line: 'M3 17h18M5 14v6M12 15v4M19 14v6M14 3.500a1.900 1.900 0 1 0 .1 0M14 7.500v3.500l3 2M14 8.500l-4 2', pair: 'M4 5h7v9H4zM13 10h7v9h-7zM6 9.500h3M15 14.500h3M16.500 13v3', gauge: 'M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4', graph: 'M4 20h16M6 20v-7h3v7M11 20V6h3v14M16 20v-10h3v10', num: 'M5 7h6M8 4v6M14 7h6M5.500 14.500l5 5M10.500 14.500l-5 5M14 17h6M17 14.200v.1M17 19.800v.1', house: 'M4 11l8-7 8 7M6 9.500V20h12V9.500M10 20v-6h4v6', think: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.7.600 1 1.200 1 2.100h5c0-.900.3-1.500 1-2.100A6 6 0 0 0 12 3', weak: 'M20 12a8 8 0 1 1-2.500-5.800M20 3v4.500h-4.500', pen: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3', book: 'M5 4h13v16H5zM8.500 4v16M12 8h3M12 12h3' };
+const pIco = k => `<svg viewBox="0 0 24 24" width="1.25em" height="1.25em" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${LIFE_ICON[k]}"/></svg>`;
 let L = null; // 지금 하는 판 { k, lv, i, zs, miss, first, marks, lock, out, tip }
 const lifeRec = (k, p = P) => { const a = p.life && typeof p.life === 'object' ? p.life[k] : null; return a && typeof a === 'object' && a.best ? a : { n: 0, best: {} }; };
 const hm = t => { const m = ((t % 720) + 720) % 720; return `${Math.floor(m / 60) || 12}시${m % 60 ? ` ${m % 60}분` : ''}`; };
@@ -2850,6 +2899,7 @@ function lifeMake(k, lv, rnd = Math.random) {
   const int = (a, b) => a + Math.floor(rnd() * (b - a + 1)), pick = a => a[int(0, a.length - 1)], mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = int(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   // 답 하나와 그럴듯한 틀린 답 셋. 같은 것은 빼고, 모자라면 more()로 채워요
   const choose = (ans, near, more, show) => { const o = [ans]; for (const x of mix(near)) if (o.length < 4 && x != null && !o.includes(x)) o.push(x); for (let i = 0; o.length < 4 && i < 200; i++) { const x = more(); if (x != null && !o.includes(x)) o.push(x); } const m = mix(o); return { opts: m.map(show), ans: m.indexOf(ans) }; };
+  if (LIFE_MAKE[k]) return LIFE_MAKE[k](lv, { int, pick, mix, choose });
   if (k === 'clock') {
     const h = int(1, 12), T = (h, m) => (h % 12) * 60 + m, five = () => pick([5, 10, 15, 20, 25, 35, 40, 45, 50, 55]);
     if (lv <= 3) {
@@ -2876,9 +2926,110 @@ function lifeMake(k, lv, rnd = Math.random) {
   if (!ok.length || ok.length === 4 || new Set(ps.map(x => x[1])).size < 4) return lifeMake(k, lv, rnd);
   return { key: 'w' + have + ps.map(x => x[1]), q: `<b>${won(have)}</b>으로 살 수 있는 <b>가장 비싼 것</b>은?`, pic: 'money', cs: { 1500: [1000, 500], 2000: [1000, 1000], 3000: [1000, 1000, 1000], 4000: [1000, 1000, 1000, 1000], 5000: [5000] }[have], tipText: `먼저 ${won(have)}보다 비싼 것을 빼고, 남은 것 가운데 가장 비싼 것을 골라요.`, opts: ps.map(x => item(...x)), ans: ps.indexOf(ok[0]), wide: 1 };
 }
+/* --- 셈 놀이와 생활 수학에 더한 놀이. 문제가 스스로 그림(live), 누르는 곳(foot), 끌기(drag), 채점(check)을 가져요 --- */
+const sText = (x, y, s, z = 20, c = '#1F3D2E', a = 'middle') => `<text x="${x}" y="${y}" font-size="${z}" font-weight="800" text-anchor="${a}" fill="${c}">${s}</text>`;
+const lineX = t => 50 + 500 * t;
+function lineSVG(z) {
+  const near = L.lock, at = lineX(z.at), tick = L.tip || near ? z.ticks : [], big = z.big;
+  return `<svg class="lsv" data-ldrag viewBox="0 0 600 400" role="img" aria-label="${z.lab[0]}부터 ${z.lab.at(-1)}까지 수직선"><rect width="600" height="400" fill="#EAF6EC"/><path d="M0 250h600v150H0z" fill="#BFE0A8"/><path d="M50 268h500" stroke="#8A5E33" stroke-width="12" stroke-linecap="round"/>
+    ${tick.map(t => `<path d="M${lineX(t)} 254v28" stroke="#8A5E33" stroke-width="4"/>`).join('')}${big.map((t, i) => `<path d="M${lineX(t)} 240v56" stroke="#8A5E33" stroke-width="7"/>${sText(lineX(t), 336, z.lab[i], z.lab[i].length > 5 ? 25 : 33)}`).join('')}
+    ${near ? `<path d="M${lineX(z.to)} 226v84" stroke="#2B8A55" stroke-width="7"/><circle cx="${lineX(z.to)}" cy="268" r="13" fill="#CDEFD9" stroke="#2B8A55" stroke-width="5"/>${sText(Math.max(60, Math.min(540, lineX(z.to))), 376, z.say, 30, '#1F7A47')}` : ''}
+    <g id="lrun" transform="translate(${at} 0)"><rect x="-75" y="90" width="150" height="230" fill="#fff" opacity=".01"/><image href="friends/${cur().animal}-1.webp" x="-68" y="102" width="136" height="136"/><path d="M0 242v52" stroke="#C6342B" stroke-width="6"/><circle cy="268" r="12" fill="#FFDA59" stroke="#C6342B" stroke-width="5"/></g></svg>`;
+}
+function linePut(z, t) { z.at = Math.max(0, Math.min(1, t)); document.getElementById('lrun')?.setAttribute('transform', `translate(${lineX(z.at)} 0)`); }
+function makeLine(lv, { int, pick }) {
+  const max = [0, 10, 100, 1000, 10000][lv]; let to, say, tts, lab, big = [0, .5, 1], ticks = range(11, i => i / 10);
+  if (lv <= 4) { const n = lv === 1 ? pick([1, 2, 3, 4, 6, 7, 8, 9]) : lv === 2 ? (() => { let x; do x = int(6, 95); while (x === 50); return x; })() : lv === 3 ? 10 * (() => { let x; do x = int(6, 95); while (x === 50); return x; })() + pick([0, 0, 5]) : 100 * (() => { let x; do x = int(6, 95); while (x === 50); return x; })(); to = n / max; say = comma(n); lab = [0, max / 2, max].map(comma); }
+  else if (lv === 5) { const [a, b] = pick([[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [1, 6], [5, 6], [1, 8], [3, 8], [5, 8], [7, 8]]); to = a / b; say = `${a}⁄${b}`; lab = ['0', '1']; big = [0, 1]; ticks = range(b + 1, i => i / b); }
+  else { const n = (() => { let x; do x = int(3, 97); while (x % 10 === 0 || x === 50); return x; })(); to = n / 100; say = (n / 10).toFixed(1); lab = ['0', '5', '10']; }
+  const svgSay = say.replace('⁄', '/');
+  return { key: 'n' + say, q: `<b>${say}</b>${josa(lv === 5 ? say.split('⁄')[0] : say, '은')} 어디쯤일까요?`, to, at: to > .5 ? .2 : .8, lab, big, ticks, say: svgSay, slow: 1,
+    tipText: lv === 5 ? `0부터 1까지를 ${say.split('⁄')[1]}칸으로 똑같이 나눴어요. 왼쪽부터 ${say.split('⁄')[0]}칸을 가요.` : '작은 눈금이 똑같이 열 칸이에요. 가까운 큰 수부터 찾아봐요.', live() { return lineSVG(this); },
+    foot: () => '<div class="lopt three"><button data-act="life-nudge" data-v="-1" aria-label="왼쪽으로 조금">◀</button><button data-act="life-nudge" data-v="1" aria-label="오른쪽으로 조금">▶</button><button class="go" data-act="life-ok">여기예요!</button></div>',
+    drag(x) { linePut(this, (x - 50) / 500); }, nudge(v) { linePut(this, this.at + v * (lv === 1 ? .05 : .01)); },
+    check() { const e = this.at - this.to, a = Math.abs(e); if (a <= .13) { this.cheer = a <= .02 ? '딱 맞았어!' : a <= .055 ? '아주 가까워!' : '가까워!'; if (a > .055) L.bad = true; return lifeRight(); } lifeWrong(e < 0 ? '조금 더 오른쪽이에요!' : '조금 더 왼쪽이에요!'); } };
+}
+function makePair(lv, { int, pick, mix }) {
+  const mul = lv === 5, T = mul ? pick([12, 18, 20, 24, 30, 36, 40, 48, 60]) : [0, 10, 100, 100, 1000][lv], per = 3, no = new Set();
+  let all = mul ? range(T, i => i + 1).filter(a => a > 1 && a < T / a && T % a === 0).map(a => [a, T / a]) : range(lv === 1 ? 4 : lv === 2 ? 9 : 49, i => lv === 1 ? [i + 1, 9 - i] : lv === 2 ? [5 + i * 5, 95 - i * 5] : lv === 3 ? [i + 1, 99 - i] : [(i + 1) * 10, 1000 - (i + 1) * 10]);
+  if (lv === 2) all = all.filter(p => p[0] !== p[1]); if (lv >= 3 && !mul) all = all.filter(p => p[0] > (lv === 3 ? 10 : 100) && p[0] % (lv === 3 ? 10 : 100));
+  const ps = mix(all).slice(0, Math.min(per, all.length)), cards = ps.flat(); cards.forEach(x => no.add(mul ? T / x : T - x));
+  for (let i = 0; cards.length < (lv === 1 ? 7 : 8) && i < 500; i++) { const b = pick(cards.slice(0, ps.length * 2)), x = mul ? b + int(-3, 3) : lv === 1 ? int(1, 9) : lv === 2 ? 5 * int(1, 19) : b + pick([10, -10, 1, -1]) * (lv === 4 ? 10 : 1); if (x > (mul ? 1 : 0) && x < T && !cards.includes(x) && !no.has(x) && (!mul || !cards.some(y => x * y === T)) && (mul || x * 2 !== T)) { cards.push(x); no.add(mul ? T / x : T - x); } }
+  const op = mul ? '×' : '+', word = mul ? '곱해서' : '더해서';
+  return { key: 'p' + T + mix(cards), q: `${word} <b>${comma(T)}</b>${josa(T, '이')} 되는 두 수를 골라요`, cards: mix(cards), T, got: [], sel: -1, n: ps.length, tipText: mul ? `한 수를 고르고 ${T}${josa(T, '을')} 그 수로 나눠 봐요.` : lv === 1 ? '손가락 열 개에서 고른 수만큼 접어 봐요.' : lv === 2 ? '10이 몇 개 있어야 100이 되는지 생각해 봐요.' : lv === 3 ? '일의 자리끼리 더해서 10이 되는 수를 먼저 찾아요.' : '100이 되는 두 수를 먼저 찾아요. 1000은 100이 열 개예요.',
+    live() { return `<div class="lpair">${this.cards.map((c, i) => `<button data-act="life-card" data-i="${i}" class="${this.got.includes(i) ? 'gone' : i === this.sel ? 'on' : ''}" ${this.got.includes(i) || L.lock ? 'disabled' : ''} aria-pressed="${i === this.sel}">${comma(c)}</button>`).join('')}</div>`; },
+    foot() { return `<div class="ltxt" aria-live="polite">${this.sel >= 0 ? `<b>${comma(this.cards[this.sel])}</b> ${op} ? = ${comma(T)}` : this.last || '카드 두 장을 차례로 눌러요'}<br><small>찾은 짝 ${this.got.length / 2}개 · 남은 짝 ${this.n - this.got.length / 2}개</small></div>`; },
+    card(i) { if (this.sel < 0 || this.sel === i) { this.sel = this.sel === i ? -1 : i; SFX.tap?.(); render(); return; } const a = this.cards[this.sel], b = this.cards[i], r = mul ? a * b : a + b; if (r === T) { this.got.push(this.sel, i); this.sel = -1; this.last = `${comma(a)} ${op} ${comma(b)} = ${comma(T)}`; if (this.got.length === this.n * 2) return lifeRight(); SFX.ok(); render(); } else { this.sel = -1; lifeWrong(`${comma(a)} ${op} ${comma(b)} = ${comma(r)}${josa(r, '이에요')}.`); render(); } } };
+}
+/* 재기: 자, 저울, 눈금 컵 */
+const CM = 49.5, RULE = [['연필', 60, '<path d="M0 0H{a}L{w} 30L{a} 60H0z" fill="#F2B93B"/><path d="M{a} 0L{w} 30L{a} 60z" fill="#F5DDB8"/><path d="M{b} 20L{w} 30L{b} 40z" fill="#333"/><rect width="30" height="60" rx="7" fill="#E8728A"/><path d="M30 20H{a}M30 40H{a}" stroke="#D99A22" stroke-width="3"/>'], ['크레파스', 56, '<rect width="{w}" height="56" rx="12" fill="#5C7CFA"/><rect x="28" width="{c}" height="56" fill="#8FA5FF"/><path d="M28 0v56M{d} 0v56" stroke="#3E56C4" stroke-width="4"/>'], ['초콜릿', 64, '<rect width="{w}" height="64" rx="9" fill="#7A4A2B"/><path d="M8 32H{e}" stroke="#5E351C" stroke-width="4"/><path d="M{f} 6v52M{g} 6v52M{h} 6v52" stroke="#5E351C" stroke-width="4"/>'], ['머리핀', 44, '<rect width="{w}" height="44" rx="22" fill="#E86FA6"/><circle cx="26" cy="22" r="11" fill="#FFD9E8"/><path d="M52 22H{e}" stroke="#FFD9E8" stroke-width="6" stroke-linecap="round"/>']];
+function rulerSVG(z) {
+  const w = z.len * CM, V = { a: w - 52, b: w - 18, c: w - 56, d: w - 28, e: w - 12, f: w / 4, g: w / 2, h: w * 3 / 4, w }, o = z.ob, mm = z.mm, done = L.lock;
+  return `<svg class="lsv" data-ldrag viewBox="0 0 640 380" role="img" aria-label="${o[0]}${josa(o[0], '과')} 자"><g transform="translate(${z.ox} ${150 - o[1]})">${o[2].replace(/\{(\w)\}/g, (_, k) => V[k].toFixed(1))}</g><path d="M${z.ox} ${70}v${z.ry - 70}M${z.ox + w} 70v${z.ry - 70}" stroke="#C6342B" stroke-width="3" stroke-dasharray="7 7" opacity="${L.tip || done ? 1 : .35}"/>
+    <g id="lrul" transform="translate(${z.rx} ${z.ry})"><rect x="-20" width="558" height="98" rx="10" fill="#FFE9A8" stroke="#B98A10" stroke-width="4"/>${range(mm ? 101 : 21, i => { const k = mm ? 10 : 2, x = i * CM / k; return `<path d="M${x.toFixed(2)} 2v${i % k === 0 ? 34 : mm && i % 5 ? 14 : 23}" stroke="#6B4C00" stroke-width="${i % k === 0 ? 4 : 1.8}"/>`; }).join('')}${range(11, i => sText(i * CM, 68, i, 26, '#4A3600')).join('')}${sText(520, 88, 'cm', 16, '#4A3600')}</g></svg>`;
+}
+function rulerPut(z, x, y) { z.rx = Math.max(-300, Math.min(500, x)); z.ry = Math.max(150, Math.min(275, y)); if (Math.hypot(z.rx - z.ox, (z.ry - 158) / 2) < 14) { z.rx = z.ox; z.ry = 158; } document.getElementById('lrul')?.setAttribute('transform', `translate(${z.rx} ${z.ry})`); }
+const SCALE = [['사과', 200, 350], ['지우개', 50, 100], ['공책', 200, 400], ['색연필', 150, 350], ['우유', 500, 950], ['공', 400, 700]];
+function scaleSVG(z) {
+  const deg = g => g * .33 - 0, P = (d, r) => [300 + r * Math.sin(d * Math.PI / 180), 268 - r * Math.cos(d * Math.PI / 180)].map(v => v.toFixed(1)), g = GOODS.find(x => x[0] === z.it);
+  return `<svg class="lsv" viewBox="0 0 600 440" role="img" aria-label="저울 위에 올린 ${z.it}"><path d="M190 150h220l34 270H156z" fill="#7FB8D8" stroke="#3E7FA3" stroke-width="5" stroke-linejoin="round"/><rect x="170" y="122" width="260" height="20" rx="10" fill="#C9D3D8" stroke="#8F979E" stroke-width="4"/><path d="M286 142h28v14h-28z" fill="#8F979E"/><svg x="248" y="16" width="104" height="104" viewBox="0 0 60 60">${g[3]}</svg><circle cx="300" cy="268" r="128" fill="#fff" stroke="#3E7FA3" stroke-width="6"/>
+    ${range(21, i => { const d = i * 16.5, [a, b] = P(d, 121), [c, e] = P(d, i % 2 ? 109 : 100); return `<path d="M${a} ${b}L${c} ${e}" stroke="#1F3D2E" stroke-width="${i % 2 ? 2 : 4}"/>`; }).join('')}${range(10, i => { const [x, y] = P(i * 33, 82); return sText(x, +y + 7, i * 100, 19); }).join('')}${sText(300, 238, 'g', 24, '#5C6158')}<path d="M300 268L${P(z.g * .33, 96).join(' ')}" stroke="#C6342B" stroke-width="7" stroke-linecap="round"/><circle cx="300" cy="268" r="11" fill="#1F3D2E"/></svg>`;
+}
+const cupSVG = z => `<svg class="lsv" viewBox="0 0 600 440" role="img" aria-label="눈금 컵에 담긴 물"><path d="M420 120h40q40 0 40 60v60q0 60-56 60h-24" fill="none" stroke="#9BC4D8" stroke-width="16"/><path d="M160 ${400 - z.ml * .32}H440V396q0 14-14 14H174q-14 0-14-14z" fill="#7CC3EE"/><path d="M160 ${400 - z.ml * .32}H440" stroke="#2F8BC4" stroke-width="5"/><path d="M160 40V396q0 14 14 14H426q14 0 14-14V40" fill="none" stroke="#5F93AC" stroke-width="8" stroke-linecap="round"/>${range(11, i => i ? `<path d="M168 ${400 - i * 32}h${i % 2 ? 34 : 56}" stroke="#1F3D2E" stroke-width="${i % 2 ? 3 : 5}"/>${i % 2 ? '' : sText(236, 408 - i * 32, i * 100, 24, '#1F3D2E', 'start')}` : '').join('')}${sText(410, 74, 'mL', 24, '#5C6158')}</svg>`;
+const WHICH = [['연필의 길이', 18, 'cm'], ['교실 문의 높이', 2, 'm'], ['개미의 길이', 5, 'mm'], ['서울에서 부산까지의 거리', 400, 'km'], ['수영장의 길이', 50, 'm'], ['손톱의 너비', 10, 'mm'], ['우산의 길이', 80, 'cm'], ['사과 한 개의 무게', 300, 'g'], ['쌀 한 포대의 무게', 20, 'kg'], ['코끼리의 무게', 5, 't'], ['달걀 한 개의 무게', 60, 'g'], ['책가방의 무게', 2, 'kg'], ['작은 우유갑에 든 우유', 200, 'mL'], ['욕조에 받은 물', 200, 'L'], ['숟가락에 담은 물', 10, 'mL'], ['큰 물병에 든 물', 2, 'L']], UNITS = [['mm', 'cm', 'm', 'km'], ['g', 'kg', 't'], ['mL', 'L']];
+function makeGauge(lv, { int, pick, mix, choose }) {
+  if (lv <= 2) { const ob = pick(RULE), mm = lv === 2, len = mm ? int(3, 8) + int(1, 9) / 10 : int(3, 9), n = Math.round(len * 10), show = x => mm ? `${Math.floor(x / 10)} cm ${x % 10} mm` : `${x / 10} cm`, near = mm ? [n + 1, n - 1, n + 10, n - 10, Math.floor(n / 10) * 10 + (10 - n % 10)] : [n + 10, n - 10, n + 20];
+    return { key: 'r' + ob[0] + n, q: `${ob[0]}의 길이는 <b>얼마</b>일까요?`, sub: '자를 끌어서 맞춰요', ob, mm, len, ox: 60, rx: 60 + pick([50, 75, -35]), ry: 252, tipText: '물건의 한쪽 끝에 0을 맞추고, 다른 끝의 눈금을 읽어요.' + (mm ? ' 작은 눈금 한 칸은 1 mm예요.' : ''), live() { return rulerSVG(this); }, grab(x, y) { if (y < this.ry - 20) return false; this.dx = x - this.rx; this.dy = y - this.ry; return true; }, drag(x, y) { rulerPut(this, x - this.dx, y - this.dy); },
+      ...choose(n, near.filter(x => x > 5 && (!mm || x % 10)), () => mm ? int(2, 9) * 10 + int(1, 9) : 10 * int(2, 10), show), wide: mm ? 1 : 0 }; }
+  if (lv === 3) { const [it, a, b] = pick(SCALE), g = 50 * int(a / 50, b / 50); return { key: 'w' + it + g, q: `${it}의 무게는 <b>몇 g</b>일까요?`, it, g, tipText: '큰 눈금은 100 g씩이에요. 큰 눈금 사이의 작은 눈금은 50 g이에요.', live() { return scaleSVG(this); }, ...choose(g, [g + 50, g - 50, g + 100, g - 100].filter(x => x > 0), () => 50 * int(1, 19), x => `${x} g`) }; }
+  if (lv === 4) { const ml = 100 * int(1, 10) - pick([0, 0, 50]); return { key: 'l' + ml, q: '물이 <b>몇 mL</b> 들어 있을까요?', ml, tipText: '긴 눈금은 200 mL씩, 짧은 눈금까지 세면 100 mL씩이에요. 눈금 가운데에 있으면 50 mL예요.', live() { return cupSVG(this); }, ...choose(ml, [ml + 100, ml - 100, ml + 50, ml - 50, ml + 200].filter(x => x > 0 && x <= 1000), () => 50 * int(1, 20), x => `${comma(x)} mL`) }; }
+  if (lv === 5) { const [A, B, k, m] = pick([['cm', 'mm', 10, 9], ['m', 'cm', 100, 9], ['km', 'm', 1000, 5], ['kg', 'g', 1000, 5], ['L', 'mL', 1000, 5], ['t', 'kg', 1000, 5]]), a = int(1, m), r = k === 10 ? int(1, 9) : k === 100 ? int(1, 19) * 5 : 50 * int(1, 19), n = a * k + r, back = pick([0, 1]), mixd = x => `${Math.floor(x / k)} ${A}${x % k ? ` ${x % k} ${B}` : ''}`, one = x => `${comma(x)} ${B}`, near = [a * k + (r * 10 < k ? r * 10 : Math.round(r / 10) || 1), a * k / 10 + r, (a + 1) * k + r, a * k * 10 + r, a > 1 ? (a - 1) * k + r : null].map(x => x && Number.isInteger(x) && x !== n && x >= k ? x : null), J = x => /[gt]$/.test(x) ? '은' : '는', E = x => /[gt]$/.test(x) ? '이에요' : '예요';
+    return { key: 'u' + n + B + back, q: back ? `<b>${one(n)}</b>${J(B)} 얼마와 같을까요?` : `<b>${mixd(n)}</b>${J(r ? B : A)} 몇 ${B}일까요?`, tipText: `1 ${A}${J(A)} ${one(k)}${E(B)}.`, live: () => `<div class="lunit"><b>1 ${A}</b><i>=</i><b>${one(k)}</b><p>${back ? one(n) : mixd(n)} = <u>?</u></p></div>`, ...choose(n, near, () => int(1, m) * k + (k === 10 ? int(1, 9) : k === 100 ? 5 * int(1, 19) : 50 * int(1, 19)), back ? mixd : one), wide: 1 }; }
+  const [w, n, u] = pick(WHICH), set = UNITS.find(x => x.includes(u)), full = [...set, ...mix(set === UNITS[0] ? [] : UNITS[0])].slice(0, 4); // 물은 무게로도 말할 수 있어서 무게와 들이는 섞지 않아요
+  const o = mix(full); return { key: 'e' + w, q: `${w}에 알맞은 <b>단위</b>는?`, tipText: ['mm는 아주 작은 길이, km는 아주 먼 거리를 잴 때 써요.', 'g은 가벼운 것, kg은 무거운 것, t은 아주 무거운 것을 잴 때 써요.', 'mL는 적은 양, L는 많은 양을 잴 때 써요.'][UNITS.indexOf(set)], live() { return `<div class="lunit"><p>${w}</p><b class="bigu">${n} <u>${L.lock ? u : '?'}</u></b></div>`; }, opts: o, ans: o.indexOf(u) };
+}
+/* 그래프: { t 조사한 것, u 세는 말, c [이름, 색], v 수 } */
+const SURV = [['좋아하는 과일', '명', [['사과', '#D7403A'], ['바나나', '#F2C230'], ['포도', '#7E57C2'], ['딸기', '#E8486B'], ['귤', '#F08A3C']]], ['좋아하는 계절', '명', [['봄', '#E86FA6'], ['여름', '#3FA7D6'], ['가을', '#E0702A'], ['겨울', '#7C93C9']]], ['학교에 가는 방법', '명', [['걷기', '#4C9A4E'], ['버스', '#3F7FD0'], ['자전거', '#F08A3C'], ['자동차', '#7E57C2']]], ['좋아하는 운동', '명', [['축구', '#4C9A4E'], ['수영', '#3FA7D6'], ['줄넘기', '#E8615A'], ['야구', '#B9824F'], ['태권도', '#5C7CFA']]], ['키우고 싶은 동물', '명', [['강아지', '#B9824F'], ['고양이', '#F08A3C'], ['토끼', '#E86FA6'], ['거북', '#4C9A4E']]], ['읽은 책', '권', [['월요일', '#5C7CFA'], ['화요일', '#E8615A'], ['수요일', '#3FA7D6'], ['목요일', '#4C9A4E'], ['금요일', '#F2B93B']]], ['이번 달 날씨', '일', [['맑음', '#F2B93B'], ['흐림', '#8F979E'], ['비', '#3F7FD0'], ['눈', '#7FB8D8']]]];
+const whoU = u => u === '명' ? '몇 명' : u === '권' ? '몇 권' : '며칠', cntU = (n, u) => `${n}${u}`;
+function graphSVG(S, vals, step = 1, hot = -1, goal = null) {
+  const n = S.c.length, w = 490 / n, top = 8, H = 300 / top;
+  return `<svg class="lsv${goal != null ? ' grb' : ''}" ${goal != null ? 'data-ldrag' : ''} viewBox="0 0 600 400" role="img" aria-label="${S.t} 막대그래프"><g stroke="#DDD6C2" stroke-width="2">${range(top + 1, i => `<path d="M76 ${336 - H * i}h500"/>`).join('')}</g>${range(top + 1, i => i % 2 ? '' : sText(62, 343 - H * i, i * step, 19, '#5C6158', 'end')).join('')}${sText(62, 20, S.u, 18, '#5C6158', 'end')}
+    ${S.c.map(([nm, col], k) => { const x = 86 + w * k + w * .15, W = w * .7, v = vals[k] / step; return (k === hot && !L.lock ? `<rect x="${86 + w * k}" y="30" width="${w}" height="306" fill="#FFF3CC"/>` : '') + range(Math.floor(v), i => `<rect x="${x}" y="${336 - H * (i + 1) + 2}" width="${W}" height="${H - 4}" rx="6" fill="${col}"/>`).join('') + (v % 1 ? `<rect x="${x}" y="${336 - H * v}" width="${W}" height="${H * (v % 1)}" fill="${col}"/>` : '') + sText(x + W / 2, 370, nm, n > 4 || nm.length > 3 ? 21 : 25); }).join('')}<path d="M76 26v310h500" stroke="#1F3D2E" stroke-width="5" fill="none"/></svg>`;
+}
+const tableHTML = S => `<div class="ltab"><b>${S.t}</b><table><tbody>${S.c.map((c, i) => `<tr><th><i style="background:${c[1]}"></i>${c[0]}</th><td>${cntU(S.v[i], S.u)}</td></tr>`).join('')}</tbody></table></div>`;
+function survey({ int, pick, mix }, step = 1, lo = 1, hi = 8) { const [t, u, c] = pick(step > 1 ? SURV.filter(x => x[1] === '명') : SURV), cs = mix(c).slice(0, 4), v = mix(range(hi - lo + 1, i => (i + lo) * step)).slice(0, cs.length); return { t, u, c: cs, v }; }
+function makeGraph(lv, X) {
+  if (lv === 2) return graphBuild(X);
+  const { int, pick, mix, choose } = X, step = lv === 5 ? pick([2, 5, 10]) : 1, S = survey(X, step), i = int(0, S.c.length - 1), ord = S.v.map((v, k) => [v, k]).sort((a, b) => b[0] - a[0]), nm = k => S.c[k][0], sum = S.v.reduce((a, b) => a + b, 0), unit = x => cntU(x, S.u), numQ = (key, q, a, tip) => ({ key: key + S.t + S.v, q, tipText: tip, ...choose(a, [a + step, a - step, a + 2 * step, ...S.v, step > 1 ? a / step : null].filter(x => x > 0 && x !== a && Number.isInteger(x)), () => step * int(1, 20), unit) }), nameQ = (key, q, k, tip) => ({ key: key + S.t + S.v, q, tipText: tip, opts: S.c.map(c => c[0]), ans: k });
+  const kind = lv === 1 ? pick(['n', 'max', 'min', 'sum']) : lv === 3 ? pick(['n', 'max', 'min', 'n']) : lv === 4 ? pick(['diff', 'sum2', 'second', 'diff']) : pick(['n', 'diff', 'n']), live = lv === 1 ? () => tableHTML(S) : () => graphSVG(S, S.v, step), see = lv === 1 ? '표' : '그래프', sub = S.t, base = { live, sub };
+  const top = `막대가 멈춘 곳에서 왼쪽 수를 봐요.${step > 1 ? ` 한 칸이 ${unit(step)}이에요.` : ''}`;
+  if (kind === 'n') return { ...base, ...numQ('n' + i, `<b>${nm(i)}</b>${josa(nm(i), '은')} ${whoU(S.u)}일까요?`, S.v[i], lv === 1 ? `표에서 ${nm(i)} 줄을 찾아요.` : top) };
+  if (kind === 'max') return { ...base, ...nameQ('x', `<b>가장 많은</b> 것은 무엇일까요?`, ord[0][1], lv === 1 ? '수가 가장 큰 줄을 찾아요.' : '가장 높은 막대를 찾아요.') };
+  if (kind === 'min') return { ...base, ...nameQ('m', `<b>가장 적은</b> 것은 무엇일까요?`, ord.at(-1)[1], lv === 1 ? '수가 가장 작은 줄을 찾아요.' : '가장 낮은 막대를 찾아요.') };
+  if (kind === 'second') return { ...base, ...nameQ('s', `<b>두 번째로 많은</b> 것은 무엇일까요?`, ord[1][1], '가장 높은 막대를 빼고, 남은 막대 가운데 가장 높은 것을 찾아요.') };
+  if (kind === 'sum') return { ...base, ...numQ('a', `모두 더하면 <b>${whoU(S.u)}</b>일까요?`, sum, S.v.join(' + ') + josa(S.v.at(-1), '을') + ' 셈해요.') };
+  const [a, b] = mix(range(S.c.length, x => x)).slice(0, 2).sort((x, y) => S.v[y] - S.v[x]), A = S.v[a], B = S.v[b];
+  if (kind === 'sum2') return { ...base, ...numQ('t' + a + b, `<b>${nm(a)}</b>${josa(nm(a), '과')} <b>${nm(b)}</b>${josa(nm(b), '을')} 더하면 ${whoU(S.u)}일까요?`, A + B, `${unit(A)}과 ${unit(B)}을 더해요.`) };
+  return { ...base, ...numQ('d' + a + b, `<b>${nm(a)}</b>${josa(nm(a), '은')} <b>${nm(b)}</b>보다 ${whoU(S.u)} 더 많을까요?`, A - B, `두 막대의 높이가 ${step > 1 ? `몇 칸 다른지 세고, 한 칸을 ${unit(step)}으로 셈해요.` : '몇 칸 다른지 세어 봐요.'}`) };
+}
+// 막대 쌓기: 조사한 것 하나로 네 막대를 차례로 쌓고, 마지막에 다 만든 그래프를 읽어요
+function graphBuild(X) {
+  const S = survey(X), now = S.c.map(() => 0), hi = S.v.indexOf(Math.max(...S.v));
+  const bar = (c, k) => ({ key: 'b' + k, q: `<b>${c[0]}</b>${josa(c[0], '을')} ${cntU(S.v[k], S.u)}만큼 쌓아요`, sub: S.t, tipText: `눈금 ${S.v[k]}에 닿을 때까지 한 칸씩 쌓아요.`, live() { return graphSVG(S, now, 1, k, S.v[k]); }, bar(v) { now[k] = Math.max(0, Math.min(8, v)); SFX.tap?.(); render(); }, drag(x, y) { const v = Math.max(0, Math.min(8, Math.ceil((336 - y) / 37.5))); if (v !== now[k]) this.bar(v); }, nudge(d) { this.bar(now[k] + d); },
+    foot: () => `<div class="ltxt">${S.c.map((x, i) => i === k ? `<b>${x[0]} ${cntU(S.v[i], S.u)}</b>` : `${x[0]} ${cntU(S.v[i], S.u)}`).join(' · ')}</div><div class="lopt three"><button data-act="life-nudge" data-v="-1">− 빼기</button><button data-act="life-nudge" data-v="1">＋ 쌓기</button><button class="go" data-act="life-ok">다 쌓았어요</button></div>`,
+    check() { if (now[k] === S.v[k]) return lifeRight(); lifeWrong(now[k] < S.v[k] ? '조금 더 쌓아야 해요!' : '너무 많이 쌓았어요!'); } });
+  return [...S.c.map(bar), { key: 'z', q: '다 만들었어요! <b>가장 많은</b> 것은 무엇일까요?', sub: S.t, tipText: '가장 높은 막대를 찾아요.', live: () => graphSVG(S, S.v), opts: S.c.map(c => c[0]), ans: hi }];
+}
+const LIFE_MAKE = { line: makeLine, pair: makePair, gauge: makeGauge, graph: makeGraph };
+// 그림을 손으로 끌기 (수직선, 자, 막대)
+let lifeDrag = null;
+const lifePt = (e, s) => { const m = s.getScreenCTM(); return m ? new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()) : null; };
+app.addEventListener('pointerdown', e => { const s = e.target.closest('[data-ldrag]'); if (!s || !L?.zs || L.lock || lifeDrag) return; const z = lifeZ(), p = lifePt(e, s); if (!p || !z.drag || z.grab && !z.grab(p.x, p.y)) return; e.preventDefault(); lifeDrag = { id: e.pointerId, z }; if (!z.grab) z.drag(p.x, p.y); });
+document.addEventListener('pointermove', e => { if (!lifeDrag || e.pointerId !== lifeDrag.id) return; const s = app.querySelector('[data-ldrag]'); if (!s || !L?.zs || L.lock || lifeZ() !== lifeDrag.z) { lifeDrag = null; return; } const p = lifePt(e, s); if (p) lifeDrag.z.drag(p.x, p.y); });
+for (const ev of ['pointerup', 'pointercancel']) document.addEventListener(ev, e => { if (lifeDrag?.id === e.pointerId) lifeDrag = null; });
 function startLife(k, lv) {
   if (k === 'shop') { startShop(lv); return; }
-  const zs = []; for (let i = 0; zs.length < LIFE_N && i < 300; i++) { const z = lifeMake(k, lv); if (i > 200 || !zs.some(x => x.key === z.key)) zs.push(z); }
+  const zs = k === 'graph' && lv === 2 ? lifeMake(k, lv) : []; for (let i = 0; zs.length < LIFE_N && i < 300; i++) { const z = lifeMake(k, lv); if (i > 200 || !zs.some(x => x.key === z.key)) zs.push(z); }
   L = { k, lv, i: 0, zs, miss: 0, first: 0, marks: [], lock: false, out: [], tip: false, paid: [] }; quiz = quiz || newQuiz(); go('life'); sayLife();
 }
 const lifeZ = () => L.zs[L.i], plainQ = z => z.q.replace(/<[^>]+>/g, '');
@@ -2890,25 +3041,25 @@ function vLife() {
   if (L && L.k && !L.zs) return vLifeList();
   if (!L) { view = 'quiz'; return vQuiz(); }
   const z = lifeZ(), paid = L.paid.reduce((a, b) => a + b, 0), G = LIFE[L.k];
-  const pic = z.hand != null ? clockSVG(z.at, { tip: L.tip, grab: true }) : z.pay ? `<div class="ltray"><div class="in" aria-label="놓은 돈">${L.paid.map((v, i) => `<button data-act="life-take" data-i="${i}" aria-label="${won(v)} 빼기">${moneySVG(v, .9)}</button>`).join('') || '<span class="muted">아래 돈을 눌러 놓아요</span>'}</div><b aria-live="polite">놓은 돈 ${won(paid)}</b></div>`
+  const pic = z.live ? z.live() : z.hand != null ? clockSVG(z.at, { tip: L.tip, grab: true }) : z.pay ? `<div class="ltray"><div class="in" aria-label="놓은 돈">${L.paid.map((v, i) => `<button data-act="life-take" data-i="${i}" aria-label="${won(v)} 빼기">${moneySVG(v, .9)}</button>`).join('') || '<span class="muted">아래 돈을 눌러 놓아요</span>'}</div><b aria-live="polite">놓은 돈 ${won(paid)}</b></div>`
     : { clock: () => clockSVG(z.t, { tip: L.tip }), two: () => `<div class="ltwo"><span>${clockSVG(z.t, { tip: L.tip })}시작</span><em aria-hidden="true">→</em><span>${clockSVG(z.t2, { tip: L.tip })}끝</span></div>`, cal: () => calHTML(z, L.tip), money: () => `<div class="lmoney">${z.cs.map(v => moneySVG(v, z.wide ? 1 : 1.25)).join('')}</div>`, goods: () => `<div class="lgoods">${z.body}</div>`, shop: () => z.body }[z.pic]();
-  const foot = z.hand != null ? `<div class="lopt three"><button data-act="life-turn" data-v="-5">− 5분</button><button data-act="life-turn" data-v="5">＋ 5분</button><button class="go" data-act="life-ok">확인</button></div>`
+  const foot = z.foot ? z.foot() : z.hand != null ? `<div class="lopt three"><button data-act="life-turn" data-v="-5">− 5분</button><button data-act="life-turn" data-v="5">＋ 5분</button><button class="go" data-act="life-ok">확인</button></div>`
     : z.pay ? `<div class="ltill">${z.set.map(v => `<button data-act="life-put" data-v="${v}" aria-label="${won(v)} 놓기">${moneySVG(v, .92)}</button>`).join('')}</div><div class="lopt two"><button data-act="life-clear">처음부터</button><button class="go" data-act="life-ok">확인</button></div>`
     : `<div class="lopt${z.wide ? ' wide' : ''}">${z.opts.map((o, i) => `<button data-act="life-pick" data-i="${i}" class="${L.lock && i === z.ans ? 'ok' : L.out.includes(i) ? 'out' : ''}" ${L.out.includes(i) || L.lock ? 'disabled' : ''}>${o}</button>`).join('')}</div>`;
-  return `${header()}<div class="scroll life${z.shop ? ' has-shop' : ''}"><div class="ltop"><button class="nzb" data-back data-act="life-list" data-k="${L.k}">${G.name}</button><span class="ldots" aria-label="${LIFE_N}문제 가운데 ${L.i + 1}번째">${range(LIFE_N, i => `<i class="${L.marks[i] || ''}${i === L.i ? ' now' : ''}"></i>`).join('')}</span><button class="btn soft sq" data-act="life-tip" aria-label="도움말 보기" aria-pressed="${L.tip}">💡</button><button class="btn soft sq" data-act="life-say" aria-label="다시 듣기">${SPK}</button></div>
+  return `${header()}<div class="scroll life${z.shop ? ' has-shop' : ''}"><div class="ltop"><button class="nzb" data-back data-act="life-list" data-k="${L.k}">${G.name}</button><span class="ldots" aria-label="${LIFE_N}문제 가운데 ${L.i + 1}번째">${range(LIFE_N, i => `<i class="${L.marks[i] || ''}${i === L.i ? ' now' : ''}"></i>`).join('')}</span><button class="btn soft sq" data-act="life-tip" aria-label="도움말 보기" aria-pressed="${L.tip}">${pIco('think')}</button><button class="btn soft sq" data-act="life-say" aria-label="다시 듣기">${SPK}</button></div>
     <h2 class="lq">${z.q}<small>${L.lv}단계 · ${z.sub || G.lv[L.lv - 1]}</small></h2>${z.shop ? `<div class="lshop">${z.shop}</div>` : ''}
-    <div class="lpic${L.lock ? ' ok' : ''}">${pic}${L.lock ? '<b class="lcheer">딩동댕!</b>' : ''}</div>
+    <div class="lpic${L.lock ? ' ok' : ''}">${pic}${L.lock ? `<b class="lcheer">${z.cheer || '딩동댕!'}</b>` : ''}</div>
     <div class="lfoot">${L.tip ? `<p class="ltip">${z.tipText}</p>` : ''}${foot}</div></div>${tabs()}`;
 }
 function vLifeList() {
   const G = LIFE[L.k], rec = lifeRec(L.k), next = G.lv.findIndex((_, i) => (rec.best[i + 1] || 0) < 3);
-  return `${header()}<div class="scroll lifelist"><div class="backrow"><button class="nzb" data-back data-act="tab" data-v="quiz">계산 놀이</button><h2>${G.name}</h2>${L.k === 'clock' ? '' : moneyTabs()}</div>
+  return `${header()}<div class="scroll lifelist"><div class="backrow"><button class="nzb" data-back data-act="tab" data-v="quiz">계산 놀이</button><h2>${G.name}</h2>${['money', 'shop'].includes(L.k) ? moneyTabs() : ''}</div>
     <div class="llv">${G.lv.map((n, i) => `<button data-act="life-go" data-lv="${i + 1}" class="${i === next ? 'next' : ''}"><b>${i + 1}단계</b><span>${n}</span><em aria-label="받은 별 ${rec.best[i + 1] || 0}개">${range(3, s => STAR(22, s < (rec.best[i + 1] || 0) ? '#F5B700' : '#E3DDCC')).join('')}</em></button>`).join('')}</div>
     <p class="muted center">${L.k === 'shop' ? '팔 물건과 값을 스스로 정해요. 값이 비싸면 손님이 그냥 가고, 너무 싸면 돈이 안 남아요.' : `쉬우면 다음 단계로 바로 가도 돼요. 한 판은 ${LIFE_N}문제예요.`}</p></div>${tabs()}`;
 }
 /* --- 가게 놀이: 물건을 사 와서 값을 정해 팔고, 얼마가 남았는지 셈해요 --- */
 const SHOP_LV = [null, { n: 5, c: [100, 300], step: 100, buy: [1, 1] }, { n: 8, c: [200, 600], step: 100, buy: [1, 2] }, { n: 12, c: [250, 900], step: 50, buy: [1, 3] }];
-const moneyTabs = () => `<div class="mtabs" role="group" aria-label="돈 놀이">${[['money', '단계 문제'], ['shop', '가게 놀이'], ['book', '용돈 기입장']].map(([k, n]) => `<button data-act="life-open" data-k="${k}" class="${L.k === k ? 'on' : ''}" aria-pressed="${L.k === k}">${n}</button>`).join('')}</div>`;
+const moneyTabs = () => `<div class="mtabs" role="group" aria-label="시장 놀이">${[['money', '단계 문제'], ['shop', '가게 놀이'], ['book', '용돈 기입장']].map(([k, n]) => `<button data-act="life-open" data-k="${k}" class="${L.k === k ? 'on' : ''}" aria-pressed="${L.k === k}">${n}</button>`).join('')}</div>`;
 function startShop(lv) {
   const V = SHOP_LV[lv], int = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), list = GOODS.slice(0, 6).sort(() => Math.random() - .5).slice(0, 3).map(g => { const c = V.step * int(V.c[0] / V.step, V.c[1] / V.step); return { g: GOODS.indexOf(g), c }; });
   // 손님: 살 개수와 '이 값까지는 산다'. 사 온 값의 1.3배에서 3배 사이
@@ -2995,7 +3146,7 @@ function bookAct(act, d) {
 function lifeWrong(msg) { L.miss++; L.bad = true; SFX.bad(); toast(msg, 3000); speak(msg); }
 function lifeRight() {
   L.marks[L.i] = L.bad ? 'no' : 'ok'; if (!L.bad) L.first++; L.lock = true; SFX.ok(); render(); const run = L;
-  setTimeout(() => { if (L !== run || view !== 'life') return; if (++L.i >= LIFE_N) { finishLife(); return; } Object.assign(L, { lock: false, out: [], tip: false, bad: false, paid: [] }); render(); sayLife(); }, 1100);
+  setTimeout(() => { if (L !== run || view !== 'life') return; if (++L.i >= LIFE_N) { finishLife(); return; } Object.assign(L, { lock: false, out: [], tip: false, bad: false, paid: [] }); render(); sayLife(); }, lifeZ().slow ? 2000 : 1100);
 }
 function lifeAct(act, d) {
   if (act === 'life-open' || act === 'life-list') { const k = d.k, open = () => { L = { k }; go('life'); }; if (act === 'life-list' && L?.zs && view === 'life') { lifeLeave(open); return; } open(); return; }
@@ -3006,6 +3157,9 @@ function lifeAct(act, d) {
   if (act === 'life-say') { sayLife(); return; }
   if (act === 'life-tip') { if (L.tip) { speak(z.tipText); return; } L.tip = L.bad = true; L.miss++; render(); speak(z.tipText); return; }
   if (act === 'life-pick') { if (+d.i === z.ans) return lifeRight(); L.out.push(+d.i); lifeWrong('다시 한번 살펴봐요!'); render(); return; }
+  if (act === 'life-card') { z.card?.(+d.i); return; }
+  if (act === 'life-nudge') { SFX.tap?.(); z.nudge?.(+d.v); return; }
+  if (z.check) { z.check(); return; }
   if (act === 'life-turn') { z.at = (z.at + +d.v + 720) % 720; SFX.tap?.(); turnHands(z.at); return; }
   if (act === 'life-put') { if (L.paid.length >= 20) { toast('돈이 너무 많아요. 큰 돈으로 바꿔 봐요!'); return; } L.paid.push(+d.v); L.paid.sort((a, b) => b - a); render(); return; }
   if (act === 'life-take') { L.paid.splice(+d.i, 1); render(); return; }
@@ -3043,9 +3197,10 @@ function vLifeResult(r) {
     '', '', r.newBadges, `<div class="rpScore">${range(3, i => STAR(26, i < r.give ? '#F5B700' : '#E3DDCC')).join('')}<b class="result-summary">별 ${r.give}개</b></div>`);
 }
 function vIdeas() {
-  return `${header()}<div class="scroll note-scroll">
+  return `${header()}<div class="scroll lifelist">
     <div class="backrow"><button class="nzb" data-back data-act="tab" data-v="quiz">계산 놀이</button><h2>생각하는 문제</h2></div>
-    ${ideas.map((name,i)=>`<button class="btn ${i===2 && unlocked()<4 ? 'dis' : 'pri'}" data-act="idea" data-i="${i}" ${i===2 && unlocked()<4 ? 'disabled' : ''}>${name}${i===2 && unlocked()<4 ? ' · 4단계부터' : ''}</button>`).join('')}
+    <div class="llv">${ideas.map((name,i)=>{const n=P.album.ideas[i]||0,no=i===2&&unlocked()<4;return `<button data-act="idea" data-i="${i}" ${no?'disabled':''}><span>${name}${no?' <small>4단계부터</small>':''}</span><em aria-label="맞힌 문제 ${n}개">${range(3,k=>STAR(22,n>=[1,5,10][k]?'#F5B700':'#E3DDCC')).join('')}</em></button>`;}).join('')}</div>
+    <p class="muted center">1개, 5개, 10개를 맞히면 별이 하나씩 켜져요. 문제는 ${unlocked()}단계에 맞춰 나와요.</p>
     </div>${tabs()}`;
 }
 function startIdea(type, previous) {
@@ -3066,7 +3221,7 @@ function fieldNames(ex) {
 }
 function specialBoxes(ex) {
   const pair=ex.type===4;
-  const count=pair ? 4 : ex.task ? String(ex.answer).length : 2;
+  const count=pair ? 4 : ex.task ? String(ex.answer).length : Math.max(2, String(ex.answer).length);
   const width=count>3 ? Math.min(84,332/count) : 100;
   return range(count,i=>({x:200+(i-(count-1)/2)*width,width,group:pair && i>=2 ? 1 : 0}));
 }
@@ -5569,18 +5724,22 @@ function newQuiz(q) {
   return Object.assign({ mode, lv }, makeProblem(lv));
 }
 const qTitle = () => exTitle(quiz.a, quiz.op, quiz.b);
+let qGrp = 0; // 첫 화면 놀이 묶음: 0 셈 놀이 1 생활 수학 2 공책
 function vQuiz() {
   const L = unlocked(), ws = weakList();
   if (!quiz || quiz.done || quiz.lv>L ||
       (quiz.mode==='weak' && (quiz.kind ? !ws.some(w=>w.key===quiz.kind) : ws.length>0))) quiz=newQuiz(quiz);
   if (quiz.mode === 'weak') return vWeak(ws);
-  const side = (act, icon, t, n) => `<button data-act="${act}"><i aria-hidden="true">${icon}</i><span>${t}</span>${n ? `<b class="badge" aria-label="${n}가지">${n}</b>` : ''}</button>`;
+  const side = (act, k, t, sub, n) => `<button data-act="${act}"><i aria-hidden="true">${pIco(k)}</i><span>${t}</span><small>${sub}</small>${n ? `<b class="badge" aria-label="${n}가지">${n}</b>` : ''}</button>`, play = (k, sub) => side(`life-open" data-k="${k}`, k, LIFE[k].name, sub);
   return `${header()}<div class="scroll qhome">
     <button class="qlv" data-act="lv-pick" aria-haspopup="dialog">${quiz.lv}단계 · ${LEVELS[quiz.lv].name} <span aria-hidden="true">▾</span></button>
-    <div class="board"><small>${quiz.weakPick ? `약한 문제 · ${esc(quiz.weakPick)}` : '오늘의 문제'}</small><b style="--n:${Math.max(5, qTitle().length)}">${qTitle()}</b></div>
-    <div class="qgo"><button class="btn line" data-act="quiz-new">다른 문제</button><button class="btn pri" data-act="quiz-explain"><span aria-hidden="true">▶</span> 풀어 보기</button></div>
-    <nav class="qside" aria-label="다른 계산 놀이">
-      ${side('life-open" data-k="clock', CLOCK, '시계 놀이')}${side('life-open" data-k="money', WON, '돈 놀이')}${side('tab" data-v="ideas', '💡', '생각하는 문제')}${side('quiz-mode" data-v="weak', '↻', '자꾸 틀리는 문제', ws.length)}${side('practice', '✎', '자유 연습장')}${side('journal', '📒', '수학 공책')}
+    <div class="board"><div class="qeq"><small>${quiz.weakPick ? `약한 문제 · ${esc(quiz.weakPick)}` : '오늘의 문제'}</small><b style="--n:${Math.max(5, qTitle().length)}">${qTitle()}</b></div>
+      <div class="qgo"><button class="btn pri" data-act="quiz-explain"><span aria-hidden="true">▶</span> 풀어 보기</button><button class="btn line" data-act="quiz-new">다른 문제</button></div></div>
+    <div class="qgrp" role="group" aria-label="놀이 묶음">${['셈 놀이', '생활 수학', '공책'].map((t, i) => `<button data-act="quiz-grp" data-i="${i}" class="${i === qGrp ? 'on' : ''}" aria-pressed="${i === qGrp}">${pIco(['num', 'house', 'book'][i])}${t}</button>`).join('')}</div>
+    <nav class="qside" aria-label="${['셈 놀이', '생활 수학', '공책'][qGrp]}">
+      ${[() => play('line', '어디쯤에서 멈출까') + play('pair', '더하면 딱 100') + side('tab" data-v="ideas', 'think', '생각하는 문제', '여덟 가지') + side('quiz-mode" data-v="weak', 'weak', '자꾸 틀리는 문제', ws.length ? `${ws.length}가지 모였어요` : '틀리면 모여요', ws.length),
+        () => play('clock', '시각과 달력') + play('money', '사고팔고 셈하기') + play('gauge', '길이, 무게, 들이') + play('graph', '조사하고 쌓기'),
+        () => side('practice', 'pen', '자유 연습장', '마음대로 써 보기') + side('journal', 'book', '수학 공책', '풀었던 것 보기')][qGrp]()}
     </nav></div>${tabs()}`;
 }
 function vWeak(ws) {
@@ -5984,7 +6143,7 @@ app.addEventListener('click', e => {
     'hist-close': () => { histOpen = false; render(); },
     'hist-clear': () => { askBox({ title: '계산 기록을 모두 지울까요?', text: '별과 도장은 그대로예요.', yes: '지우기' }, () => { P.hist = []; saveP(); render(); }); },
     'hist-pick': () => { const h = P.hist[d.i]; histOpen = false; slot = 'd'; C = h.op === 'mix' ? newCalc(mixToks(h.a).map(String)) : { a: String(h.a), op: h.op, b: String(h.b), res: null, pre: h.pre }; keyEquals(true); render(); },
-    'lv-pick': pickLevel,
+    'lv-pick': pickLevel, 'quiz-grp': () => { qGrp = +d.i; SFX.tap?.(); render(); },
     'quiz-mode': () => { quiz = newQuiz({ mode: d.v, lv: quiz?.lv }); render(); },
     'weak-pick': () => { quiz = newQuiz({ mode: 'weak', lv: quiz.lv, kind: d.k }); render(); },
     'quiz-new': () => { quiz = newQuiz(quiz); render(); },

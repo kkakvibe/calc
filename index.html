@@ -912,6 +912,18 @@ body.res-on #app:not(.resbk) .cheer{padding:8px;gap:8px;flex-direction:row;justi
   .life .lmoney,.life .lgoods,.life .ltill,.life .ltray .in{--s:clamp(1.4px,calc(100vmin/560),2px)}.life .ltill{--s:clamp(1.2px,calc(100vmin/660),1.7px)}.life .lq{font-size:calc(32*var(--s))}}
 @media(orientation:landscape) and (max-height:520px){#app.v-life.shell>.scroll.life{gap:6px 14px;padding:6px 0}.lq{font-size:19px}.lq small{display:none}.lopt button{min-height:44px;font-size:18px}.ltip{font-size:14px;padding:5px 10px}.lfoot{gap:6px}.good svg{width:32px!important}.life .lshop{grid-column:1;grid-row:1;padding:3px 10px}.life.has-shop .lpic{grid-row:2/5}.lshop svg{max-height:34px}.good b{font-size:15px}.ltray{padding:5px}.lopt.wide button{padding:1px 6px}}
 
+/* 가게 놀이 · 용돈 기입장 */
+.mtabs{margin-left:auto;display:flex;gap:4px;padding:4px;border-radius:16px;background:#DDE9DF}.mtabs button{min-height:44px;padding:0 14px;border-radius:12px;font-weight:800;font-size:max(15px,calc(18*var(--s,1px)));color:#24543A;background:none;white-space:nowrap}.mtabs .on{background:var(--pri);color:#fff}
+.shp{position:relative;width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;background:#EAF4EC;overflow:hidden}.shp .awn{position:absolute;inset:0 0 auto;height:13cqh;background:repeating-linear-gradient(90deg,#D7423D 0 9cqw,#fff 9cqw 18cqw);border-radius:0 0 14px 14px}.shp .smid{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;gap:3cqw;padding-top:14cqh}.shp .smid img{height:min(46cqh,44cqw);width:auto}.sgn{align-self:center;background:#fff;border:3px solid #2F6B4A;border-radius:14px;padding:6px 12px;font-weight:800;font-size:clamp(16px,6cqw,30px);color:#24543A;white-space:nowrap}.stb{flex:none;min-height:21cqh;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1cqw;padding:6px;background:#B9824F;border-top:8px solid #8f6036}.stb svg{width:min(13cqw,17cqh)!important;height:auto;display:block}.stb em{font-style:normal;font-weight:800;color:#fff}.ssay{position:absolute;right:4cqw;top:17cqh;background:#fff;border-radius:16px;padding:6px 14px;font-size:clamp(15px,5cqw,24px);color:#1F3D2E;box-shadow:0 3px 8px #0002}
+.ssum{width:min(84cqw,520px);font-size:clamp(19px,7cqw,34px);color:#1F3D2E}.ssum p{display:flex;justify-content:space-between;margin:0;padding:2.4cqh 0;font-weight:700}.ssum .t{border-top:4px solid #2F6B4A;font-weight:800;color:#B92D25}.sline{font-size:calc(19*var(--s));color:#1F3D2E}
+.sgd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sgd button{display:grid;justify-items:center;gap:2px;padding:8px 4px;background:#fff;border:2.5px solid var(--line);border-radius:18px;color:#1F3D2E}.sgd .on{border-color:var(--pri);background:#EAF4EC}.sgd b{font-size:calc(19*var(--s))}.sgd small{font-size:max(13px,calc(15*var(--s)));color:#5C6158;text-align:center;line-height:1.3}
+.sprice{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:6px}.sprice b{text-align:center;font-size:calc(31*var(--s));color:#1F3D2E}.sprice button{height:54px;border-radius:14px;background:var(--pri);color:#fff;font-size:28px;font-weight:800}.sprice button:disabled{opacity:.35}.life .lopt.one{grid-template-columns:1fr;flex:none!important}.ssay+.smid .sgn{align-self:flex-end;margin-bottom:5cqh}
+#app.v-life.shell>.scroll.lifelist.abook{max-width:1500px}.abk{display:grid;gap:14px}.ab1,.abh,.abg,.abw{background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px 16px}.ab1 h3{margin:0 0 6px;font-size:max(18px,calc(21*var(--s)));color:#24543A}.abl{display:flex;flex-direction:column}.abl button{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1.5px solid #ECE7D8;text-align:left;color:#1F3D2E;min-height:58px;background:none}.abl i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:20px;font-weight:800;color:#fff;background:#2F8F5A}.abl i.out{background:#C6442F}.abl span{flex:1;min-width:0}.abl b{display:block;font-size:max(17px,calc(19*var(--s)));overflow-wrap:anywhere}.abl small{font-size:14px;color:#5C6158}.abl em{font-style:normal;font-weight:800;font-size:max(17px,calc(20*var(--s)));color:#1F7A47;white-space:nowrap}.abl em.out{color:#B23A22}.abn{padding:24px 0;text-align:center;color:#5C6158;font-size:17px;line-height:1.6}
+.ab2{display:flex;flex-direction:column;gap:12px}.abh{text-align:center}.abh small,.abg small{display:block;font-size:15px;color:#5C6158;font-weight:700}.abh b{font-size:max(32px,calc(42*var(--s)));color:#24543A}.abg{text-align:left;color:#1F3D2E;width:100%}.abg b{font-size:max(19px,calc(22*var(--s)))}.abg em{display:block;font-style:normal;font-size:16px;color:#24543A;font-weight:700;margin-top:6px}.abb{display:block;height:18px;border-radius:99px;background:#DDE9DF;overflow:hidden;margin-top:8px}.abb i{display:block;height:100%;background:var(--pri)}.abw p{display:flex;justify-content:space-between;margin:4px 0;font-size:17px;color:#1F3D2E}.abt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.abt .btn{min-height:58px;font-size:21px}
+@media(orientation:landscape) and (min-width:760px){.abk{grid-template-columns:1.25fr 1fr;align-items:start}.ab2{position:sticky;top:0}}
+.abf .sheet{max-width:560px;width:min(94vw,560px);max-height:94dvh;overflow:auto}.fam{display:block;text-align:center;font-size:36px;color:#24543A}.fpad{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;background:#e9efe4;border-radius:18px;padding:8px;--s:1px}.fpad button{min-width:48px;min-height:48px;display:grid;place-items:center;background:none;padding:2px}.fpad .fcl{padding:0 12px;background:#fff;border-radius:12px;font-weight:800;font-size:16px}.fnm,.fnd{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;justify-content:center}.fnm button,.fnd button{min-height:46px;padding:0 14px;border-radius:14px;background:#fff;border:2px solid var(--line);font-weight:700;font-size:17px;color:#1F3D2E}.fnd button{flex:1}.abf .on{background:var(--pri)!important;color:#fff!important;border-color:var(--pri)!important}.fnm input{flex:1 1 150px;min-width:0;min-height:46px;border:2px solid var(--line);border-radius:14px;padding:0 12px;font:inherit;font-size:17px;background:#fff;color:#1F3D2E}.fdt{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;font-weight:700;font-size:17px}.fdt input{min-height:46px;font:inherit;border:2px solid var(--line);border-radius:14px;padding:0 10px;background:#fff;color:#1F3D2E}.ferr{min-height:1.4em;margin:6px 0 0;text-align:center;color:#B23A22;font-weight:700}
+@media(max-width:699px){.lifelist .backrow{flex-wrap:wrap}.mtabs{width:100%;margin:6px 0 0}.mtabs button{flex:1;padding:0 4px}}
+
 /* 숫자 버튼 (부모님 확인·PIN) */
 .npad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(8*var(--pk));width:100%}
 .npad button{min-height:calc(54*var(--pk));padding:0;border:0;border-radius:calc(15*var(--pk));background:#dfeee4;color:#24543A;font-weight:800;font-size:calc(25*var(--pk));line-height:1;box-shadow:none}
@@ -1043,7 +1055,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.24.15.10';
+const VERSION = 'v26.12.25.09.14';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -2136,7 +2148,7 @@ brainNames.forEach((name,i)=>goal('생각하는 힘','brain-'+i,name,['↶','?',
  ['거꾸로 계산하기','사라진 숫자','곱셈과 나눗셈','틀린 계산 고치기','답 만들기','같은 답 찾기','이야기 문제','규칙 찾기'][i]+' 10문제 맞히기',10,p=>p.album.ideas[i]));
 goal('생각하는 힘','brain-all','생각의 천재','8','#92499A','생각하는 문제 8종을 각각 10문제씩 맞히기',80,p=>p.album.ideas.reduce((n,v)=>n+Math.min(v,10),0));
 const lifeBest=(p,k,a,b)=>range(b-a+1,i=>(lifeRec(k,p).best[a+i]||0)>=3).filter(Boolean).length;
-for(const [k,x,L] of [['clock','시계 놀이',[['첫 시계','1판',1],['시계 친구','10판',10],['시계 읽기 박사',1,3],['시간 계산 박사',4,6],['달력 박사',7,7]]],['money','돈 놀이',[['첫 장보기','1판',1],['장보기 친구','10판',10],['돈 세기 박사',1,2],['거스름돈 박사',3,4],['알뜰 박사',5,6]]]])
+for(const [k,x,L] of [['clock','시계 놀이',[['첫 시계','1판',1],['시계 친구','10판',10],['시계 읽기 박사',1,3],['시간 계산 박사',4,6],['달력 박사',7,7]]],['money','돈 놀이',[['첫 장보기','1판',1],['장보기 친구','10판',10],['돈 세기 박사',1,2],['거스름돈 박사',3,4],['알뜰 박사',5,6]]],['shop','가게 놀이',[['첫 가게','1판',1],['단골 가게','10판',10],['작은 가게 박사',1,1],['바쁜 가게 박사',2,2],['큰 가게 박사',3,3]]]])
   L.forEach(([name,a,b],i)=>typeof a==='string'?goal('시계와 돈',`life-${k}-${i}`,name,b===1?(k==='clock'?'시':'원'):a,k==='clock'?'#2F7FA8':'#C67B0A',`${x}를 ${b}판 끝까지 하기`,b,p=>lifeRec(k,p).n)
     :goal('시계와 돈',`life-${k}-${i}`,name,a===b?String(a):a+'~'+b,k==='clock'?'#2F7FA8':'#C67B0A',`${x} ${a===b?a:`${a}~${b}`}단계에서 별 3개${a===b?'':'씩'} 받기`,b-a+1,p=>lifeBest(p,k,a,b)));
 for(const [id,name,sym,desc,n,key] of [
@@ -2410,6 +2422,7 @@ function readBackup(txt) {
     const d = o.data['p.' + p.id];
     must(obj(d) && Array.isArray(d.stamps) && d.stamps.every(s => obj(s) && (s.f === undefined || Array.isArray(s.f) && s.f.length === 2 && s.f.every(nat) && s.f[0] < 10)));
     for (const k of ['badges', 'log', 'weak', 'kindsDone']) must(d[k] === undefined || obj(d[k]));
+    must(d.allow === undefined || obj(d.allow) && Array.isArray(d.allow.list) && d.allow.list.length <= 500 && d.allow.list.every(x => obj(x) && typeof x.id === 'string' && /^\d{4}-\d\d-\d\d$/.test(x.d) && ['in', 'out'].includes(x.t) && nat(x.amt) && typeof x.name === 'string') && (d.allow.goal == null || obj(d.allow.goal) && nat(d.allow.goal.amt) && typeof d.allow.goal.name === 'string'));
     must(d.life === undefined || obj(d.life) && Object.values(d.life).every(x => obj(x) && nat(x.n) && obj(x.best) && Object.values(x.best).every(nat)));
     for (const k of ['wallet', 'starsTotal', 'solvedTotal', 'startLv', 'titleMax']) must(d[k] === undefined || nat(d[k]));
     must((d.startLv ?? 1) >= 1 && (d.startLv ?? 1) < LEVELS.length && (d.pace === undefined || Object.hasOwn(PACES, d.pace)));
@@ -2800,10 +2813,12 @@ function ideaProblem(type, level = unlocked(), random = Math.random) {
 }
 /* ========== 시계 놀이 · 돈 놀이 ==========
    P.life = { clock: { n: 끝낸 판, best: { 단계: 별 } }, money: … }. 한 판은 5문제, 단계는 모두 열려 있어요
+   가게 놀이(shop)는 값을 정하는 화면(L.set)을 거쳐 shopOpen()이 이어지는 5문제를 만들어요. 용돈 기입장은 L = { k: 'book' }
    문제: { q 물음, sub, pic 그림, opts·ans 고르기 } · 바늘 돌리기 { hand: 목표 분, at: 지금 분 } · 돈 놓기 { pay: 낼 돈, set: 쓸 돈 } */
 const LIFE = {
   clock: { name: '시계 놀이', lv: ['정각과 30분', '5분 단위로 읽기', '1분 단위로 읽기', '바늘 돌려 맞추기', '몇 분 뒤, 몇 분 전', '걸린 시간', '달력 보기'] },
   money: { name: '돈 놀이', lv: ['동전 세기', '동전과 지폐 세기', '값에 맞게 내기', '거스름돈 주기', '여러 개 사기', '가진 돈으로 사기'] },
+  shop: { name: '가게 놀이', lv: ['작은 가게', '바쁜 가게', '큰 가게'] },
 };
 const LIFE_N = 5;
 let L = null; // 지금 하는 판 { k, lv, i, zs, miss, first, marks, lock, out, tip }
@@ -2862,6 +2877,7 @@ function lifeMake(k, lv, rnd = Math.random) {
   return { key: 'w' + have + ps.map(x => x[1]), q: `<b>${won(have)}</b>으로 살 수 있는 <b>가장 비싼 것</b>은?`, pic: 'money', cs: { 1500: [1000, 500], 2000: [1000, 1000], 3000: [1000, 1000, 1000], 4000: [1000, 1000, 1000, 1000], 5000: [5000] }[have], tipText: `먼저 ${won(have)}보다 비싼 것을 빼고, 남은 것 가운데 가장 비싼 것을 골라요.`, opts: ps.map(x => item(...x)), ans: ps.indexOf(ok[0]), wide: 1 };
 }
 function startLife(k, lv) {
+  if (k === 'shop') { startShop(lv); return; }
   const zs = []; for (let i = 0; zs.length < LIFE_N && i < 300; i++) { const z = lifeMake(k, lv); if (i > 200 || !zs.some(x => x.key === z.key)) zs.push(z); }
   L = { k, lv, i: 0, zs, miss: 0, first: 0, marks: [], lock: false, out: [], tip: false, paid: [] }; quiz = quiz || newQuiz(); go('life'); sayLife();
 }
@@ -2869,11 +2885,13 @@ const lifeZ = () => L.zs[L.i], plainQ = z => z.q.replace(/<[^>]+>/g, '');
 const sayLife = () => speak(plainQ(lifeZ()));
 const calHTML = (z, tip) => `<div class="lcal"><b>${z.mo}월</b><div>${[...'일월화수목금토'].map(w => `<i>${w}</i>`).join('')}${range(z.first, () => '<span></span>').join('')}${range(z.last, i => `<span class="${tip && z.hit === i + 1 ? 'hit' : ''}">${i + 1}</span>`).join('')}</div></div>`;
 function vLife() {
+  if (L?.k === 'book') return vBook();
+  if (L?.set) return vShopSet();
   if (L && L.k && !L.zs) return vLifeList();
   if (!L) { view = 'quiz'; return vQuiz(); }
   const z = lifeZ(), paid = L.paid.reduce((a, b) => a + b, 0), G = LIFE[L.k];
   const pic = z.hand != null ? clockSVG(z.at, { tip: L.tip, grab: true }) : z.pay ? `<div class="ltray"><div class="in" aria-label="놓은 돈">${L.paid.map((v, i) => `<button data-act="life-take" data-i="${i}" aria-label="${won(v)} 빼기">${moneySVG(v, .9)}</button>`).join('') || '<span class="muted">아래 돈을 눌러 놓아요</span>'}</div><b aria-live="polite">놓은 돈 ${won(paid)}</b></div>`
-    : { clock: () => clockSVG(z.t, { tip: L.tip }), two: () => `<div class="ltwo"><span>${clockSVG(z.t, { tip: L.tip })}시작</span><em aria-hidden="true">→</em><span>${clockSVG(z.t2, { tip: L.tip })}끝</span></div>`, cal: () => calHTML(z, L.tip), money: () => `<div class="lmoney">${z.cs.map(v => moneySVG(v, z.wide ? 1 : 1.25)).join('')}</div>`, goods: () => `<div class="lgoods">${z.body}</div>` }[z.pic]();
+    : { clock: () => clockSVG(z.t, { tip: L.tip }), two: () => `<div class="ltwo"><span>${clockSVG(z.t, { tip: L.tip })}시작</span><em aria-hidden="true">→</em><span>${clockSVG(z.t2, { tip: L.tip })}끝</span></div>`, cal: () => calHTML(z, L.tip), money: () => `<div class="lmoney">${z.cs.map(v => moneySVG(v, z.wide ? 1 : 1.25)).join('')}</div>`, goods: () => `<div class="lgoods">${z.body}</div>`, shop: () => z.body }[z.pic]();
   const foot = z.hand != null ? `<div class="lopt three"><button data-act="life-turn" data-v="-5">− 5분</button><button data-act="life-turn" data-v="5">＋ 5분</button><button class="go" data-act="life-ok">확인</button></div>`
     : z.pay ? `<div class="ltill">${z.set.map(v => `<button data-act="life-put" data-v="${v}" aria-label="${won(v)} 놓기">${moneySVG(v, .92)}</button>`).join('')}</div><div class="lopt two"><button data-act="life-clear">처음부터</button><button class="go" data-act="life-ok">확인</button></div>`
     : `<div class="lopt${z.wide ? ' wide' : ''}">${z.opts.map((o, i) => `<button data-act="life-pick" data-i="${i}" class="${L.lock && i === z.ans ? 'ok' : L.out.includes(i) ? 'out' : ''}" ${L.out.includes(i) || L.lock ? 'disabled' : ''}>${o}</button>`).join('')}</div>`;
@@ -2884,9 +2902,95 @@ function vLife() {
 }
 function vLifeList() {
   const G = LIFE[L.k], rec = lifeRec(L.k), next = G.lv.findIndex((_, i) => (rec.best[i + 1] || 0) < 3);
-  return `${header()}<div class="scroll lifelist"><div class="backrow"><button class="nzb" data-back data-act="tab" data-v="quiz">계산 놀이</button><h2>${G.name}</h2></div>
+  return `${header()}<div class="scroll lifelist"><div class="backrow"><button class="nzb" data-back data-act="tab" data-v="quiz">계산 놀이</button><h2>${G.name}</h2>${L.k === 'clock' ? '' : moneyTabs()}</div>
     <div class="llv">${G.lv.map((n, i) => `<button data-act="life-go" data-lv="${i + 1}" class="${i === next ? 'next' : ''}"><b>${i + 1}단계</b><span>${n}</span><em aria-label="받은 별 ${rec.best[i + 1] || 0}개">${range(3, s => STAR(22, s < (rec.best[i + 1] || 0) ? '#F5B700' : '#E3DDCC')).join('')}</em></button>`).join('')}</div>
-    <p class="muted center">쉬우면 다음 단계로 바로 가도 돼요. 한 판은 ${LIFE_N}문제예요.</p></div>${tabs()}`;
+    <p class="muted center">${L.k === 'shop' ? '팔 물건과 값을 스스로 정해요. 값이 비싸면 손님이 그냥 가고, 너무 싸면 돈이 안 남아요.' : `쉬우면 다음 단계로 바로 가도 돼요. 한 판은 ${LIFE_N}문제예요.`}</p></div>${tabs()}`;
+}
+/* --- 가게 놀이: 물건을 사 와서 값을 정해 팔고, 얼마가 남았는지 셈해요 --- */
+const SHOP_LV = [null, { n: 5, c: [100, 300], step: 100, buy: [1, 1] }, { n: 8, c: [200, 600], step: 100, buy: [1, 2] }, { n: 12, c: [250, 900], step: 50, buy: [1, 3] }];
+const moneyTabs = () => `<div class="mtabs" role="group" aria-label="돈 놀이">${[['money', '단계 문제'], ['shop', '가게 놀이'], ['book', '용돈 기입장']].map(([k, n]) => `<button data-act="life-open" data-k="${k}" class="${L.k === k ? 'on' : ''}" aria-pressed="${L.k === k}">${n}</button>`).join('')}</div>`;
+function startShop(lv) {
+  const V = SHOP_LV[lv], int = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), list = GOODS.slice(0, 6).sort(() => Math.random() - .5).slice(0, 3).map(g => { const c = V.step * int(V.c[0] / V.step, V.c[1] / V.step); return { g: GOODS.indexOf(g), c }; });
+  // 손님: 살 개수와 '이 값까지는 산다'. 사 온 값의 1.3배에서 3배 사이
+  L = { k: 'shop', lv, set: { list, at: 0, n: V.n, step: V.step, p: list[0].c, cust: range(lv + 3, () => ({ w: int(...V.buy), k: 1.3 + Math.random() * 1.7 })) } }; quiz = quiz || newQuiz(); go('life'); speak('무엇을 얼마에 팔까요?');
+}
+const shopScene = (g, n, sign, say = '') => `<div class="shp"><i class="awn"></i>${say ? `<b class="ssay">${say}</b>` : ''}<div class="smid"><img src="friends/${cur().animal}-1.webp" alt="" draggable="false"><span class="sgn">${sign}</span></div><div class="stb">${range(Math.min(n, 12), () => goodSVG(GOODS[g])).join('') || '<em>다 팔렸어요</em>'}</div></div>`;
+function vShopSet() {
+  const S = L.set, it = S.list[S.at];
+  return `${header()}<div class="scroll life shopset"><div class="ltop"><button class="nzb" data-back data-act="life-list" data-k="shop">가게 놀이</button></div>
+    <h2 class="lq">무엇을 <b>얼마</b>에 팔까요?<small>${L.lv}단계 · ${LIFE.shop.lv[L.lv - 1]} · ${S.n}개를 사 와요</small></h2>
+    <div class="lpic">${shopScene(it.g, S.n, `한 개 ${won(S.p)}`)}</div>
+    <div class="lfoot"><div class="sgd">${S.list.map((x, i) => `<button data-act="life-good" data-i="${i}" class="${i === S.at ? 'on' : ''}" aria-pressed="${i === S.at}">${goodSVG(GOODS[x.g])}<b>${GOODS[x.g][0]}</b><small>사 오는 값<br>${won(x.c)}</small></button>`).join('')}</div>
+      <div class="sprice"><button data-act="life-price" data-v="-1" aria-label="값 내리기" ${S.p <= S.step ? 'disabled' : ''}>−</button><b aria-live="polite">${won(S.p)}</b><button data-act="life-price" data-v="1" aria-label="값 올리기" ${S.p >= it.c * 5 ? 'disabled' : ''}>＋</button></div>
+      <p class="ltip">${S.p < it.c ? '사 온 값보다 싸면 돈을 잃어요.' : S.p === it.c ? '사 온 값 그대로 팔면 남는 돈이 없어요.' : S.p > it.c * 3 ? '너무 비싸면 손님이 그냥 갈지도 몰라요.' : `한 개를 팔면 ${won(S.p - it.c)}이 남아요.`}</p>
+      <div class="lopt one"><button class="go" data-act="life-shop">가게 열기</button></div></div></div>${tabs()}`;
+}
+function shopOpen() {
+  const S = L.set, { g, c } = S.list[S.at], p = S.p, name = GOODS[g][0], sales = []; let left = S.n, no = 0;
+  for (const u of S.cust) { if (p > Math.round(c * u.k)) { no++; continue; } const w = Math.min(u.w, left); if (!w) break; sales.push(w); left -= w; }
+  if (!sales.length) { const m = '비싸서 아무도 안 샀어요. 값을 조금 내려 봐요!'; toast(m, 3500); speak(m); SFX.bad(); return; }
+  const sold = S.n - left, inn = sold * p, out = S.n * c, gain = inn - out, rnd = a => a[Math.floor(Math.random() * a.length)], cnt = ['', '한', '두', '세'];
+  const opt = (ans, near) => { const o = [ans]; for (const x of near.sort(() => Math.random() - .5)) if (o.length < 4 && x > 0 && !o.includes(x)) o.push(x); for (let i = 1; o.length < 4; i++) if (!o.includes(ans + i * S.step)) o.push(ans + i * S.step); o.sort(() => Math.random() - .5); return { opts: o.map(won), ans: o.indexOf(ans) }; };
+  const wA = Math.max(...sales), wB = rnd(sales), due = wB * p, note = [1000, 5000, 10000, 50000].find(x => x > due), hun = S.step, sc = (n, sign, say) => shopScene(g, n, sign, say), give = won(note), chg = note - due;
+  const change = note < 50000 && chg < 10000 ? { q: '<b>거스름돈</b>을 놓아 주세요', shop: `<b class="sline">${name} ${wB}개 ${won(due)}</b><em>받은 돈</em>${moneySVG(note, .95)}`, pay: chg, set: (chg >= 5000 ? [100, 500, 1000, 5000] : [100, 500, 1000]).concat(chg % 100 ? [50] : []).sort((a, b) => a - b), tipText: `${won(due)}에서 ${give}까지 얼마가 더 있어야 하는지 세어 봐요.` } : { q: `손님이 <b>${cnt[wB]} 개</b>를 샀어요. 얼마를 받을까요?`, pic: 'shop', body: sc(S.n - wB, `한 개 ${won(p)}`, `${cnt[wB]} 개 주세요!`), tipText: `${won(p)}을 ${wB}번 더해요.`, ...opt(due, [due + hun, due - hun, due + p, p]) };
+  L = { ...L, set: null, i: 0, miss: 0, first: 0, marks: [], lock: false, out: [], tip: false, paid: [], zs: [
+    { q: `한 개에 ${won(c)}씩 <b>${S.n}개</b>를 사 왔어요. 모두 얼마를 냈을까요?`, pic: 'shop', body: sc(S.n, `사 온 값 ${won(c)}`), tipText: `${won(c)}을 ${S.n}번 더해요. ${c / 100}${josa(String(c / 100), '을')} ${S.n}번 더하고 100을 곱해도 돼요.`, ...opt(out, [out + c, out - c, out + hun, out - hun, S.n * p]) },
+    { q: `손님이 ${name} <b>${cnt[wA]} 개</b>를 골랐어요. 얼마를 받을까요?`, pic: 'shop', body: sc(S.n - wA, `한 개 ${won(p)}`, `${cnt[wA]} 개 주세요!`), tipText: wA === 1 ? '팻말에 적힌 한 개 값을 봐요.' : `${won(p)}을 ${wA}번 더해요.`, ...opt(wA * p, [wA * p + hun, wA * p - hun, wA * c, (wA + 1) * p]) },
+    change,
+    { q: `모두 <b>${sold}개</b>를 팔았어요. 판 돈은 얼마일까요?`, sub: no ? `손님 ${no}명은 비싸다고 그냥 갔어요` : left ? `${left}개는 남았어요` : '하나도 안 남기고 다 팔았어요', pic: 'shop', body: sc(left, `한 개 ${won(p)}`, '가게 문 닫을 시간!'), tipText: `${won(p)}을 ${sold}번 더해요.`, ...opt(inn, [inn + p, inn - p, inn + hun, inn - hun, out]) },
+    { q: gain < 0 ? '사 온 돈보다 판 돈이 적어요. <b>얼마를 잃었을까요?</b>' : gain ? '사 온 돈을 빼면 <b>얼마가 남을까요?</b>' : '사 온 돈을 빼면 얼마가 남을까요?', pic: 'shop', body: `<div class="ssum"><p><span>판 돈</span><b>${won(inn)}</b></p><p><span>사 온 돈</span><b>${won(out)}</b></p><p class="t"><span>${gain < 0 ? '잃은 돈' : '남은 돈'}</span><b>?</b></p></div>`, tipText: gain < 0 ? '사 온 돈에서 판 돈을 빼요.' : '판 돈에서 사 온 돈을 빼요.', ...(gain ? opt(Math.abs(gain), [Math.abs(gain) + hun, Math.abs(gain) - hun, inn, out, Math.abs(gain) + 500]) : { opts: ['0원', won(hun), won(inn), won(inn + out)], ans: 0 }) }],
+    tale: gain > 0 ? `${won(gain)}을 벌었어요!${left ? ` ${left}개가 남았으니 값을 조금 내려 봐도 좋아요.` : ' 다 팔렸으니 값을 조금 올려 봐도 좋아요.'}` : gain ? `${won(-gain)}을 잃었어요. ${p <= c ? '다음에는 사 온 값보다 비싸게 팔아 봐요.' : '비싸서 많이 못 팔았어요. 다음에는 값을 내려 봐요.'}` : '사 온 만큼만 팔아서 남은 돈이 없어요.' };
+  render(); sayLife();
+}
+function shopAct(act, d) {
+  const S = L?.set; if (!S || !['life-good', 'life-price', 'life-shop'].includes(act)) return false;
+  if (act === 'life-shop') shopOpen(); else { if (act === 'life-good') { S.at = +d.i; S.p = S.list[S.at].c; } else S.p = Math.max(S.step, S.p + S.step * +d.v); SFX.tap?.(); render(); } return true;
+}
+/* --- 용돈 기입장: P.allow = { goal: { name, amt } | null, list: [{ id, d 날짜, t 'in'|'out', amt, name, need }] }. 이 기기에만 남고, 별은 주지 않아요(꾸며 적지 않게) --- */
+const BOOK_IN = ['용돈', '선물 받은 돈', '심부름한 돈', '세뱃돈'], BOOK_OUT = ['간식', '학용품', '장난감', '책', '선물'], BOOK_MAX = 500, BOOK_AMT = 10000000;
+const bookToday = () => today().split('-').map(x => x.padStart(2, '0')).join('-');
+const bookOf = () => { const a = P.allow && typeof P.allow === 'object' ? P.allow : {}; return { goal: a.goal && a.goal.amt > 0 ? a.goal : null, list: Array.isArray(a.list) ? a.list : [] }; };
+const bookSum = l => l.reduce((n, x) => n + (x.t === 'in' ? x.amt : -x.amt), 0), minus = n => (n < 0 ? '−' : '') + won(Math.abs(n));
+const bookDay = d => { const [y, m, n] = d.split('-').map(Number); return `${m}월 ${n}일 ${'일월화수목금토'[new Date(y, m - 1, n).getDay()]}`; };
+function vBook() {
+  const B = bookOf(), have = bookSum(B.list), G = B.goal, pc = G ? Math.max(0, Math.min(100, Math.floor(have * 100 / G.amt))) : 0, out = B.list.filter(x => x.t === 'out'), need = out.filter(x => x.need).reduce((n, x) => n + x.amt, 0), want = out.filter(x => !x.need).reduce((n, x) => n + x.amt, 0);
+  return `${header()}<div class="scroll lifelist abook"><div class="backrow"><button class="nzb" data-back data-act="tab" data-v="quiz">계산 놀이</button><h2>용돈 기입장</h2>${moneyTabs()}</div>
+    <div class="abk"><div class="ab1"><h3>적은 것</h3>${B.list.length ? `<div class="abl">${B.list.map(x => `<button data-act="life-bdel" data-id="${esc(x.id)}" aria-label="${esc(x.name)} ${won(x.amt)}, 지우기"><i class="${x.t}">${x.t === 'in' ? '＋' : '−'}</i><span><b>${esc(x.name)}</b><small>${bookDay(x.d)}${x.t === 'out' ? (x.need ? ' · 꼭 필요한 것' : ' · 갖고 싶은 것') : ''}</small></span><em class="${x.t}">${x.t === 'in' ? '＋' : '−'}${won(x.amt)}</em></button>`).join('')}</div><p class="muted center">잘못 적은 것은 눌러서 지워요</p>` : '<p class="abn">받은 돈과 쓴 돈을 적어 봐요.<br>첫 줄은 지금 가지고 있는 돈으로 시작하면 좋아요.</p>'}</div>
+    <div class="ab2"><div class="abh"><small>지금 있는 돈</small><b>${minus(have)}</b></div>
+      <button class="abg" data-act="life-goal">${G ? `<small>이 돈의 이름</small><b>${esc(G.name)}</b><span class="abb"><i style="width:${pc}%"></i></span><em>${have >= G.amt ? '다 모았어요!' : `${won(G.amt)}까지 ${won(G.amt - have)} 더 모으면 돼요`}</em>` : '<b>모으고 싶은 돈에 이름 붙이기</b><em>예: 로봇 사는 돈, 선물 사는 돈</em>'}</button>
+      ${out.length ? `<div class="abw"><p><span>꼭 필요한 것</span><b>${won(need)}</b></p><p><span>갖고 싶은 것</span><b>${won(want)}</b></p></div>` : ''}
+      <div class="abt"><button class="btn pri" data-act="life-in">받았어요</button><button class="btn line" data-act="life-out">썼어요</button></div></div></div></div>${tabs()}`;
+}
+// 적는 창. kind: in 받은 돈, out 쓴 돈, goal 목표
+function bookForm(kind) {
+  const B = bookOf(), F = { amt: 0, name: '', need: null, d: bookToday() }, o = document.createElement('div'), back = document.activeElement, names = { in: BOOK_IN, out: BOOK_OUT, goal: ['로봇 사는 돈', '책 사는 돈', '선물 사는 돈'] }[kind];
+  if (kind === 'goal' && B.goal) Object.assign(F, B.goal);
+  o.className = 'dim mid abf'; o.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="적기"><h2>${{ in: '얼마를 받았나요?', out: '얼마를 썼나요?', goal: '얼마를 모을까요?' }[kind]}</h2><b class="fam" aria-live="polite"></b><div class="fpad">${[10, 50, 100, 500, 1000, 5000, 10000].map(v => `<button data-m="${v}" aria-label="${won(v)} 더하기">${moneySVG(v, .8)}</button>`).join('')}<button data-m="0" class="fcl">지우기</button></div>
+    <div class="fnm">${names.map(n => `<button data-n="${n}">${n}</button>`).join('')}<input maxlength="12" autocomplete="off" aria-label="이름 직접 쓰기" placeholder="직접 쓰기" value="${esc(F.name)}"></div>${kind === 'out' ? '<div class="fnd"><button data-w="1">꼭 필요한 것</button><button data-w="0">갖고 싶은 것</button></div>' : ''}${kind === 'goal' ? '' : `<label class="fdt">날짜 <input type="date" value="${F.d}" max="${F.d}"></label>`}<p class="ferr" role="alert"></p><div class="bts"><button class="btn line" data-x>${kind === 'goal' && B.goal ? '목표 지우기' : '취소'}</button><button class="btn pri" data-ok>${kind === 'goal' ? '정하기' : '적기'}</button></div></section>`;
+  const $ = q => o.querySelector(q), paint = () => { $('.fam').textContent = won(F.amt); o.querySelectorAll('[data-n]').forEach(b => b.classList.toggle('on', b.dataset.n === F.name)); o.querySelectorAll('[data-w]').forEach(b => { b.classList.toggle('on', F.need === +b.dataset.w); b.setAttribute('aria-pressed', F.need === +b.dataset.w); }); $('.ferr').textContent = ''; };
+  const close = () => { o.remove(); try { back?.isConnected && back.focus({ preventScroll: true }); } catch (e) {} }, bad = m => { $('.ferr').textContent = m; speak(m); }, save = a => { P.allow = { ...B, ...a }; saveP(); close(); SFX.ok(); render(); };
+  o.addEventListener('input', e => { if (e.target.type === 'date') F.d = e.target.value; else { F.name = e.target.value.trim(); paint(); } });
+  o.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') close(); });
+  o.addEventListener('click', e => {
+    if (e.target === o) return; const b = e.target.closest('button'); if (!b) return; const D = b.dataset;
+    if ('m' in D) { F.amt = +D.m ? Math.min(BOOK_AMT, F.amt + +D.m) : 0; SFX.tap?.(); paint(); return; }
+    if (D.n) { F.name = D.n; $('.fnm input').value = D.n; paint(); return; }
+    if (D.w) { F.need = +D.w; paint(); return; }
+    if ('x' in D) { if (kind === 'goal' && B.goal) save({ goal: null }); else close(); return; }
+    if (!F.amt) return bad('돈을 눌러 얼마인지 정해요.'); if (!F.name) return bad(kind === 'goal' ? '돈에 이름을 붙여 봐요.' : kind === 'in' ? '어떤 돈인지 골라요.' : '무엇에 썼는지 골라요.');
+    if (kind === 'goal') return save({ goal: { name: F.name, amt: F.amt } });
+    if (kind === 'out' && F.need == null) return bad('꼭 필요한 것이었는지, 갖고 싶은 것이었는지 골라요.');
+    if (!/^\d{4}-\d\d-\d\d$/.test(F.d) || F.d > bookToday()) return bad('날짜를 다시 골라요.');
+    if (kind === 'out' && F.amt > bookSum(B.list)) return bad(`지금 있는 돈은 ${minus(bookSum(B.list))}이에요. 받은 돈을 먼저 적어요.`);
+    if (B.list.length >= BOOK_MAX) return bad('기입장이 가득 찼어요. 오래된 것을 지워 주세요.');
+    const x = { id: 'a' + Date.now().toString(36), d: F.d, t: kind, amt: F.amt, name: F.name, ...(kind === 'out' ? { need: F.need } : {}) }; save({ list: [x, ...B.list].sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0) });
+  });
+  document.body.append(o); paint(); $('[data-x]').focus();
+}
+function bookAct(act, d) {
+  if (L?.k !== 'book' || !['life-in', 'life-out', 'life-goal', 'life-bdel'].includes(act)) return false;
+  if (act === 'life-bdel') { const B = bookOf(), x = B.list.find(y => y.id === d.id); if (x) askBox({ title: '이 줄을 지울까요?', text: `${bookDay(x.d)} ${x.name} ${won(x.amt)}. 되돌릴 수 없어요.`, yes: '지우기' }, () => { P.allow = { ...B, list: B.list.filter(y => y !== x) }; saveP(); render(); }); }
+  else bookForm(act.slice(5)); return true;
 }
 function lifeWrong(msg) { L.miss++; L.bad = true; SFX.bad(); toast(msg, 3000); speak(msg); }
 function lifeRight() {
@@ -2897,6 +3001,7 @@ function lifeAct(act, d) {
   if (act === 'life-open' || act === 'life-list') { const k = d.k, open = () => { L = { k }; go('life'); }; if (act === 'life-list' && L?.zs && view === 'life') { lifeLeave(open); return; } open(); return; }
   if (act === 'life-go') { startLife(L.k, +d.lv); return; }
   if (act === 'life-again') { startLife(+d.lv ? lastReward.life.k : 'clock', +d.lv); return; }
+  if (shopAct(act, d) || bookAct(act, d)) return;
   if (!L?.zs || L.lock) return; const z = lifeZ();
   if (act === 'life-say') { sayLife(); return; }
   if (act === 'life-tip') { if (L.tip) { speak(z.tipText); return; } L.tip = L.bad = true; L.miss++; render(); speak(z.tipText); return; }
@@ -2933,7 +3038,7 @@ function finishLife() {
 }
 function vLifeResult(r) {
   const { k, lv, first } = r.life, G = LIFE[k], nx = r.give === 3 && lv < G.lv.length ? lv + 1 : lv;
-  return resultPage(`${G.name} ${lv}단계`, esc(together(cur().name)) + (first === LIFE_N ? '다 맞혔어!' : '끝까지 해냈어!'), `${LIFE_N}문제 중 ${first}개를 한 번에 맞혔어요`, rewardCard(r),
+  return resultPage(`${G.name} ${lv}단계`, esc(together(cur().name)) + (first === LIFE_N ? '다 맞혔어!' : '끝까지 해냈어!'), r.life.tale || `${LIFE_N}문제 중 ${first}개를 한 번에 맞혔어요`, rewardCard(r),
     `<button class="btn line rpBack" data-back data-act="life-list" data-k="${k}">‹ 단계 고르기로 돌아가기</button><button class="btn soft" data-act="life-again" data-lv="${nx}">${nx > lv ? `${nx}단계 ›` : '한 판 더'}</button>`,
     '', '', r.newBadges, `<div class="rpScore">${range(3, i => STAR(26, i < r.give ? '#F5B700' : '#E3DDCC')).join('')}<b class="result-summary">별 ${r.give}개</b></div>`);
 }
@@ -5765,7 +5870,7 @@ function vReport() {
     <article class="card"><h3>날짜별 푼 문제 <small>눌러서 자세히 보기</small></h3>
       <div class="daychart" role="group" aria-label="날짜별 푼 문제">${lg.map((x, i) => `<button data-act="day-info" data-k="${days[i].k}" aria-label="${x.w}요일 ${x.n}문제">${x.n}<i style="height:${Math.max(3, Math.round(x.n / mx * 76))}px"></i>${i === 6 ? '오늘' : x.w}</button>`).join('')}</div></article>
     <article class="card"><h3>단계별 한 번에 맞힌 비율</h3>
-      ${pcs.length ? pcs.map(([L, [t, f]]) => { const pc = Math.round(100 * f / t); return `<div class="lvbar"><span>${L}단계 <small>${t}문제</small></span><div><i style="width:${pc}%;background:${pc >= 80 ? 'var(--pri)' : 'var(--eq)'}"></i></div><b>${pc}%</b></div>`; }).join('') : '<p class="muted">아직 푼 문제가 없어요</p>'}${['clock', 'money'].map(k => { const [t, f] = lg.reduce((a, x) => { const v = x.life?.[k] || [0, 0]; return [a[0] + v[0], a[1] + v[1]]; }, [0, 0]), pc = t && Math.round(100 * f / t); return t ? `<div class="lvbar"><span>${LIFE[k].name} <small>${t}문제</small></span><div><i style="width:${pc}%;background:${pc >= 80 ? 'var(--pri)' : 'var(--eq)'}"></i></div><b>${pc}%</b></div>` : ''; }).join('')}</article></section>
+      ${pcs.length ? pcs.map(([L, [t, f]]) => { const pc = Math.round(100 * f / t); return `<div class="lvbar"><span>${L}단계 <small>${t}문제</small></span><div><i style="width:${pc}%;background:${pc >= 80 ? 'var(--pri)' : 'var(--eq)'}"></i></div><b>${pc}%</b></div>`; }).join('') : '<p class="muted">아직 푼 문제가 없어요</p>'}${['clock', 'money', 'shop'].map(k => { const [t, f] = lg.reduce((a, x) => { const v = x.life?.[k] || [0, 0]; return [a[0] + v[0], a[1] + v[1]]; }, [0, 0]), pc = t && Math.round(100 * f / t); return t ? `<div class="lvbar"><span>${LIFE[k].name} <small>${t}문제</small></span><div><i style="width:${pc}%;background:${pc >= 80 ? 'var(--pri)' : 'var(--eq)'}"></i></div><b>${pc}%</b></div>` : ''; }).join('')}</article></section>
     <section><article class="card"><h3>어떤 점이 달라졌나요?</h3><b class="win">잘하고 있어요</b><p>${P.weakDone.length ? `‘${esc(P.weakDone[0].name)}’${josa(P.weakDone[0].name, '을')} 세 번 이어서 한 번에 맞혀 졸업했어요!` : n ? `최근 7일 동안 ${n}문제 중 ${first}문제를 한 번에 맞혔어요.` : '문제를 풀면 잘한 점을 알려 드려요.'}</p>
       <b class="try">더 연습해요</b><p>${hard ? `‘${esc(hard.name)}’${josa(hard.name, '을')} ${hard.n}번 헷갈렸어요.` : '조금 더 풀면 자주 헷갈리는 계산을 알려 드려요.'}</p></article>
     <article class="card coach"><h3>오늘은 이렇게 도와주세요</h3><p>${hard ? `“${esc(hard.last[0] || hard.name)}${josa(hard.last[0] || hard.name, '은')} 어떻게 풀었어?” 하고 먼저 물어보고, 풀이 보기를 함께 넘겨 봐 주세요.` : '“오늘 푼 문제 하나만 설명해 줄래?” 하고 물어봐 주세요. 말로 설명하면 더 오래 기억해요.'}</p>${hard ? `<button class="btn pri" data-act="coach-go" data-k="${hard.key}">이 계산 연습하기</button>` : ''}</article>

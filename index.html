@@ -1093,6 +1093,31 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 /* 부모님 기록 화면 끝 */
 :root{--ra:#2F7145;--rs:#eaf4ec;--rb:#b9d8c3}
 .tnote{display:block;font-size:.8em!important;font-weight:600!important;line-height:1.35;opacity:.82;word-break:keep-all}
+/* 어떻게 써요? */
+#app.v-ask.shell>.scroll{--s:clamp(1px,calc(100vmin/800),1.4px);zoom:1;max-width:1500px;padding:calc(12*var(--s)) 0;display:flex;flex-direction:column;gap:calc(12*var(--s))}.v-ask .backrow{flex:none}.v-ask .backrow h2{flex:1;min-width:0;word-break:keep-all}.v-ask .cnt{color:#2F7145;white-space:nowrap}
+.lis{flex:none;border:2px solid #2F7145;background:#fff;color:#24543A;border-radius:99px;padding:0 20px;min-height:44px;font:inherit;font-weight:800}
+.akw{flex:1;min-height:0;display:grid;gap:calc(14*var(--s));color:#1F3D2E}.akw.two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.akw.one{grid-template-rows:minmax(0,1fr) auto}
+.akw .p{background:#fff;border:2px solid var(--line);border-radius:calc(24*var(--s));padding:calc(16*var(--s));display:flex;flex-direction:column;gap:calc(14*var(--s));align-items:center;justify-content:safe center;min-width:0;min-height:0;overflow:auto}.akw .l{align-items:stretch;justify-content:flex-start}
+.akw small{font-size:max(15px,calc(18*var(--s)));color:#5C6158;font-weight:700;line-height:1.45;word-break:keep-all}
+.akw button{font:inherit;font-weight:800;border-radius:calc(16*var(--s));border:2px solid var(--line);background:#fff;color:#1F3D2E;font-size:max(16px,calc(21*var(--s)));line-height:1.2;padding:0 calc(14*var(--s));min-height:max(46px,calc(54*var(--s)));word-break:keep-all;flex:none}
+.akw .g{background:#2F7145;color:#fff;border-color:#2F7145}.akw .s{background:#e3efe5;border-color:#e3efe5}.akw .p>.g,.akw .sd>button{width:100%}
+.akw .r{display:flex;gap:calc(10*var(--s));width:100%;flex:none}.akw .r>*{flex:1;padding:0 6px}.akw .w{display:flex;gap:calc(10*var(--s));flex-wrap:wrap}
+.akw .ii{display:flex;gap:10px;width:100%;flex:none}.akw input{flex:1;width:100%;min-width:0;box-sizing:border-box;border:3px solid #2F7145;border-radius:calc(18*var(--s));text-align:center;font:inherit;font-weight:900;color:inherit;font-size:calc(46*var(--s));padding:calc(8*var(--s));background:#FFFEFA}.akw input::placeholder{color:#8A917F;font-size:.62em;font-weight:700}
+.akw .mic{width:calc(80*var(--s));padding:0;display:grid;place-items:center;background:#2F7145;border-color:#2F7145}.akw .mic.on{background:#C2352D}.mic svg{width:60%;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}.mic rect{fill:#fff}
+.akw .pad{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(9*var(--s));width:100%;flex:1}.akw .pad button{font-size:calc(30*var(--s));padding:0;min-width:0}.akw .pad .sm{font-size:max(16px,calc(20*var(--s)))}.akw .w2{grid-column:span 2}
+.pv,.pg{display:flex;gap:calc(12*var(--s));justify-content:center;max-width:100%}.pv{gap:calc(26*var(--s));flex-wrap:wrap;width:100%}.pc{--c:#2F7145;width:calc(104*var(--s));box-sizing:border-box;text-align:center;border-radius:calc(18*var(--s));border:3px solid var(--c);overflow:hidden;background:#fff}.p1{--c:#B35A12}.p2{--c:#8A6A00}.p3{--c:#23709A}
+.pc em{display:block;font-style:normal;font-weight:800;background:var(--c);color:#fff;font-size:calc(21*var(--s));padding:calc(3*var(--s))}.pc b{display:block;font-weight:900;font-size:calc(68*var(--s));line-height:1.2}.pc u{display:block;text-decoration:none;font-weight:800;font-size:max(13px,calc(21*var(--s)));padding-bottom:calc(6*var(--s));color:#444;white-space:nowrap}.pc.z{border-style:dashed}.pc.z b{color:#B83A24}
+.akw .rd{font-size:calc(38*var(--s));font-weight:900;text-align:center;line-height:1.25;word-break:keep-all}.rd span+span{color:#5C6158;font-size:.8em;margin-left:.3em}
+.wy{background:#FFF6DC;border-radius:calc(18*var(--s));padding:calc(10*var(--s)) calc(18*var(--s));font-size:max(16px,calc(20*var(--s)));font-weight:700;line-height:1.5;word-break:keep-all;text-align:center}.wy span{display:block}.wy span+span{margin-top:.3em}
+.akw .pap{padding:calc(10*var(--s));background:#FFFEFA;overflow:hidden}.pap .akp{flex:1;width:100%;height:0;min-height:0;touch-action:none;cursor:crosshair}.akp rect{fill:#FFFEFA;stroke:#B9D8C3;stroke-width:1.4}.akp .gd{stroke:#DCEBE0;stroke-width:1.2;stroke-dasharray:4 4;fill:none}.akp .gh{fill:none;stroke:#CDD2C6;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.akp circle{fill:#E4572E}.akp .ink path{fill:none;stroke:#22352B;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.akp text{text-anchor:middle;font-weight:800;fill:#4B6354}
+.akp .b0{fill:#2F7145;opacity:.09;stroke:none}.akp .b1{fill:#E8833A;opacity:.09;stroke:none}.akp .ca{fill:#fff;stroke:#C2352D;stroke-width:2;stroke-dasharray:4 3}.akp .an{fill:#fff;stroke-width:2.4;stroke-dasharray:7 6}.akp .ln{stroke:#22352B;stroke-width:5;stroke-linecap:round}
+.st{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.akw .st button{width:calc(60*var(--s));min-height:calc(60*var(--s));padding:0;font-size:calc(34*var(--s))}.akw .st .on{border:4px solid #2F7145;background:#e3efe5}.akw .st .ok{background:#2F7145;color:#fff}
+@media(orientation:portrait){.akw.two{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.akw.a{grid-template-rows:auto minmax(0,1fr)}.akw .pad{flex:none}.akw .pad button{min-height:max(46px,calc(62*var(--s)))}.akw .sd{gap:calc(10*var(--s));padding:calc(12*var(--s))}}
+@media(max-width:599px){.pg{width:100%;gap:6px}.pc{flex:1;width:auto;max-width:25%}.v-ask .backrow{gap:8px}.v-ask .backrow h2{font-size:17px}.lis{padding:0 14px}.akw .st{gap:4px}.akw .st button{width:min(calc(56*var(--s)),10.2vw)}}
+@media(orientation:landscape) and (max-height:560px){#app.v-ask.shell>.scroll{gap:6px;padding:6px 0}.akw .p{padding:7px 10px;gap:6px}.akw button{min-height:38px;font-size:15px}.akw .pad{gap:5px}.akw .pad button{min-height:32px;font-size:19px}.akw input{font-size:22px;padding:2px}.akw .st button{min-height:36px;width:36px;font-size:20px}.pc b{font-size:38px}.pc .akp{height:46px}.wy{font-size:14px;padding:5px 12px;line-height:1.35}.akw .rd{font-size:22px}}
+/* 낮은 화면: 줄여 넣지 않고 쓰는 판을 크게 둔 채 화면을 밀어 봐요 */
+@media(orientation:portrait) and (max-height:760px){.v-ask .scroll{overflow-y:auto}.akw{flex:1 0 auto}.akw .p{overflow:visible}.akw.two:not(.a){grid-template-rows:auto auto;align-content:start}.akw .pap{height:250px;box-sizing:border-box}.akw .sd small{display:none}.akw .sd,.akw .in,.akw .l{padding:10px;gap:8px}.akw .wy{padding:7px 12px;font-size:15px;line-height:1.4}.akw .rd{font-size:26px}.akw button{min-height:44px}.akw .pad button{min-height:44px}.akw .in input{font-size:32px;padding:4px}}
+@media(orientation:landscape) and (max-height:560px){.v-ask .scroll{overflow-y:auto}.akw{flex:1 0 auto}.akw .p{overflow:visible}.akw .pap{height:max(186px,calc(100svh - 200px));box-sizing:border-box;align-self:start;position:sticky;top:0}.akw .sd small{display:none}.akw .sd .wy{font-size:13.5px;padding:4px 10px}.pc u{font-size:12px;padding:0}.pc em{font-size:14px;padding:0}}
 </style>
 </head>
 <body>
@@ -1101,7 +1126,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.27.10.17';
+const VERSION = 'v26.12.29.18.57';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -1827,10 +1852,10 @@ function loadRoot() {
   return r;
 }
 let R = loadRoot();
-let G = Object.assign({ sound: true, voice: true, vhigh: true, vname: '', taps: true, celebrate: true, intro: true, lessMotion: false, orient: R.profiles.length ? 'portrait' : 'auto' }, store.get('global', {}));
+let G = Object.assign({ sound: true, voice: true, vhigh: true, vname: '', taps: true, celebrate: true, intro: true, lessMotion: false, mic: false, orient: R.profiles.length ? 'portrait' : 'auto' }, store.get('global', {}));
 if (G.sfx === false) G.taps = G.celebrate = G.intro = false; // 예전 '효과음' 끄기를 이어 감
 delete G.sfx;
-const newProfileData = () => ({ album:newAlbum(), penSolves: 0, practicePages: 0, practiceCorrect: false, ideaDone: {}, book: { round: 0, got: [], inf: [] }, badges: {}, kindsDone: {}, solvedTotal: 0, perfectTotal: 0, gradTotal: 0, remDone: false, hist: [], weak: {}, weakDone: [], log: {}, tlOn: true, tlMin: 30, tlMode: 'rest', tlRun: null, wallet: 0, starsTotal: 0, stamps: [], titleMax: 0, pace: 'normal', titles10: true, news: {}, rate: 10, startLv: 1, daily: { d: '', stars: 0, done: [] } });
+const newProfileData = () => ({ album:newAlbum(), penSolves: 0, practicePages: 0, ask: [], askN: 0, practiceCorrect: false, ideaDone: {}, book: { round: 0, got: [], inf: [] }, badges: {}, kindsDone: {}, solvedTotal: 0, perfectTotal: 0, gradTotal: 0, remDone: false, hist: [], weak: {}, weakDone: [], log: {}, tlOn: true, tlMin: 30, tlMode: 'rest', tlRun: null, wallet: 0, starsTotal: 0, stamps: [], titleMax: 0, pace: 'normal', titles10: true, news: {}, rate: 10, startLv: 1, daily: { d: '', stars: 0, done: [] } });
 const loadP = id => { const raw = store.get('p.' + id, {}), d = Object.assign(newProfileData(), raw);
   if (raw.stamps && raw.tlOn === undefined) d.tlOn = false; // 예전 기록은 놀이 시간을 켜지 않음
   if(!raw.album)d.album=migrateAlbum(d);
@@ -2214,6 +2239,8 @@ goal('특별 도전','all-finds','숫자 보물왕','◆','#9B5D19','숨은 숫�
 goal('특별 도전','make10','열 만들기 요정','10','#B34876','두 수를 더해 10을 다섯 가지 방법으로 만들기. 순서만 바꾸면 같은 방법이에요.',5,p=>p.album.ten.length);
 goal('특별 도전','make100','백 만들기 마법사','100','#755BB2','두 수를 더해 100을 세 가지 방법으로 만들기. 순서만 바꾸면 같은 방법이에요.',3,p=>p.album.hundred.length);
 [10,25,50,75,90].forEach((n,i)=>goal('수집가','collect'+n,['초보 수집가','꼬마 수집가','황금 수집가','다이아 수집가','전설의 수집가'][i],String(n),['#9A603B','#536E85','#C67B0A','#238599','#824BB2'][i],'배지 '+n+'개 모으기',n,badgeCount));
+for(const [n,name] of [[1,'첫 물음'],[10,'궁금한 수 탐험가'],[30,'수 쓰기 박사']])
+  goal('첫걸음','ask'+n,name,n===1?'?':String(n),'#2F7145','‘어떻게 써요?’에서 '+n+'번 따라 쓰기',n,p=>p.askN);
 BADGES.push(...bonus);
 function meter(b,p=P){
   if(b.progress)return b.progress(p);
@@ -2310,7 +2337,7 @@ function toast(msg, ms = 2800) {
 function go(v) {
   journal = null;
   if (view === 'reward' && v !== 'notebook') notebook = null;
-  hush(); view = v; render(); try { app.querySelector('.scroll')?.scrollTo(0, 0); } catch (e) {} }
+  hush(); askStop(); akPen = null; view = v; render(); try { app.querySelector('.scroll')?.scrollTo(0, 0); } catch (e) {} }
 
 const CHIP = {
   s: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8 4.8 17.6l1-5.8L1.5 7.7l5.9-.8z" fill="#F2B705"/></svg>',
@@ -2357,7 +2384,7 @@ function fitHeader() { growTitle(); fitLines(); }
 const NAV = [['calc', '계산기', 'M5 2.5h14v19H5zM8 6h8v3.5H8zM8.5 13.5h.01M12 13.5h.01M15.5 13.5h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01'], ['quiz', '계산 놀이', 'M7 3v8M3 7h8M14 7h7M4.5 15.5l5 5M9.5 15.5l-5 5M14 18h7M17.5 14.6h.01M17.5 21.4h.01'],
   ['stamps', '도감', 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1'], ['parent', '부모님', 'M9 10V7a4 4 0 0 1 8 0v3M7 10h12q2 0 2 2v7q0 2-2 2H7q-2 0-2-2v-7q0-2 2-2zm6 4v3'], ['off', '끄기', 'M12 2v9M6 5a9 9 0 1 0 12 0']];
 function tabs() {
-  const at = view === 'reward' ? (lastReward.back === 'calc' ? 'calc' : 'quiz') : view === 'notebook' || view === 'ideas' || view === 'life' ? 'quiz' : view;
+  const at = view === 'reward' ? (lastReward.back === 'calc' ? 'calc' : 'quiz') : view === 'notebook' || view === 'ideas' || view === 'life' || view === 'ask' ? 'quiz' : view;
   return `<nav class="stab" aria-label="메뉴">${NAV.map(([k, n, path]) => `<button class="${k === 'off' ? 'off' : at === k ? 'on' : ''}${k === 'stamps' && view !== k && (P.album.unread.length || P.news?.board) ? ' news' : ''}" data-act="${k === 'off' ? 'off-ask' : 'tab'}" data-v="${k}" ${at === k ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg><span>${n}</span></button>`).join('')}</nav>`;
 }
 // 가운데 카드 확인 창 (브라우저 기본 창 대신). 안전한 쪽이 왼쪽, 되돌리기 어려운 쪽이 오른쪽
@@ -2521,7 +2548,7 @@ function render() {
   closeInk();
   if (!R.profiles.length) { if (view !== 'pedit') startEdit(); }
   else if (!cur()) { R.current = R.profiles[0].id; saveR(); P = loadP(R.current); }
-  const V = { who: vWho, pedit: vEdit, calc: vCalc, quiz: vQuiz, ideas: vIdeas, life: vLife, stamps: vStamps, parent: vParent, follow: vFollow, notebook: vNotebook, reward: vReward }[view] || vCalc;
+  const V = { who: vWho, pedit: vEdit, calc: vCalc, quiz: vQuiz, ideas: vIdeas, life: vLife, ask: vAsk, stamps: vStamps, parent: vParent, follow: vFollow, notebook: vNotebook, reward: vReward }[view] || vCalc;
   app.className = 'v-' + view; document.body.classList.toggle('less', !!G.lessMotion);
   if (journal && (journal.owner!==R.current || (journal.parent && !parentOk))) journal=null;
   // 머리줄 얼굴은 그대로면 다시 그리지 않음(깜빡임 막기). 설정을 누를 때는 보던 자리를 지킴
@@ -2910,7 +2937,7 @@ const LIFE = {
   shop: { name: '가게 놀이', lv: ['작은 가게', '바쁜 가게', '큰 가게'] },
 };
 const LIFE_N = 5;
-const LIFE_ICON = { fig: 'M12 3L3.500 19h17zM12 3v16M12 11l4.200 8', clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2', money: 'M4 9l1.500-5h13L20 9M4 9v11h16V9M4 9a2.700 2.700 0 0 0 5.300 0 2.700 2.700 0 0 0 5.400 0A2.700 2.700 0 0 0 20 9M9.500 20v-6h5v6', line: 'M3 17h18M5 14v6M12 15v4M19 14v6M14 3.500a1.900 1.900 0 1 0 .1 0M14 7.500v3.500l3 2M14 8.500l-4 2', pair: 'M4 5h7v9H4zM13 10h7v9h-7zM6 9.500h3M15 14.500h3M16.500 13v3', gauge: 'M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4', graph: 'M4 20h16M6 20v-7h3v7M11 20V6h3v14M16 20v-10h3v10', up: 'M3 20l6-11 4 6 3-4 5 9zM9 9V3l5 2-5 2', near: 'M3 17h18M6 14v6M12 14v6M18 14v6M6 8h12M9 5L6 8l3 3M15 5l3 3-3 3', mean: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 3v9l7 5M12 12l-8 4', factor: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', ratio: 'M7 5a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5M17 14a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5M18 5L6 19', area: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9', num: 'M5 7h6M8 4v6M14 7h6M5.500 14.500l5 5M10.500 14.500l-5 5M14 17h6M17 14.200v.1M17 19.800v.1', house: 'M4 11l8-7 8 7M6 9.500V20h12V9.500M10 20v-6h4v6', think: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.7.600 1 1.200 1 2.100h5c0-.900.3-1.500 1-2.100A6 6 0 0 0 12 3', weak: 'M20 12a8 8 0 1 1-2.500-5.800M20 3v4.500h-4.500', pen: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3', book: 'M5 4h13v16H5zM8.500 4v16M12 8h3M12 12h3' };
+const LIFE_ICON = { ask: 'M3 5h6l-3.200 4a3.300 3.300 0 1 1-3.200 5M14 8.500a3.200 3.200 0 1 1 4.500 2.900c-1.300.6-1.500 1.300-1.500 2.600M17 18h.01', fig: 'M12 3L3.500 19h17zM12 3v16M12 11l4.200 8', clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2', money: 'M4 9l1.500-5h13L20 9M4 9v11h16V9M4 9a2.700 2.700 0 0 0 5.300 0 2.700 2.700 0 0 0 5.400 0A2.700 2.700 0 0 0 20 9M9.500 20v-6h5v6', line: 'M3 17h18M5 14v6M12 15v4M19 14v6M14 3.500a1.900 1.900 0 1 0 .1 0M14 7.500v3.500l3 2M14 8.500l-4 2', pair: 'M4 5h7v9H4zM13 10h7v9h-7zM6 9.500h3M15 14.500h3M16.500 13v3', gauge: 'M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4', graph: 'M4 20h16M6 20v-7h3v7M11 20V6h3v14M16 20v-10h3v10', up: 'M3 20l6-11 4 6 3-4 5 9zM9 9V3l5 2-5 2', near: 'M3 17h18M6 14v6M12 14v6M18 14v6M6 8h12M9 5L6 8l3 3M15 5l3 3-3 3', mean: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 3v9l7 5M12 12l-8 4', factor: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', ratio: 'M7 5a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5M17 14a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5M18 5L6 19', area: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9', num: 'M5 7h6M8 4v6M14 7h6M5.500 14.500l5 5M10.500 14.500l-5 5M14 17h6M17 14.200v.1M17 19.800v.1', house: 'M4 11l8-7 8 7M6 9.500V20h12V9.500M10 20v-6h4v6', think: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.7.600 1 1.200 1 2.100h5c0-.900.3-1.500 1-2.100A6 6 0 0 0 12 3', weak: 'M20 12a8 8 0 1 1-2.500-5.800M20 3v4.500h-4.500', pen: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3', book: 'M5 4h13v16H5zM8.500 4v16M12 8h3M12 12h3' };
 const pIco = k => `<svg viewBox="0 0 24 24" width="1.25em" height="1.25em" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${LIFE_ICON[k]}"/></svg>`;
 let L = null; // 지금 하는 판 { k, lv, i, zs, miss, first, marks, lock, out, tip }
 const lifeRec = (k, p = P) => { const a = p.life && typeof p.life === 'object' ? p.life[k] : null; return a && typeof a === 'object' && a.best ? a : { n: 0, best: {} }; };
@@ -5987,9 +6014,140 @@ function vQuiz() {
       ${[() => play('line', '어디쯤에서 멈출까') + play('pair', '더하면 딱 100') + side('tab" data-v="ideas', 'think', '생각하는 문제', '여덟 가지') + side('quiz-mode" data-v="weak', 'weak', '자꾸 틀리는 문제', ws.length ? `${ws.length}가지 모였어요` : '틀리면 모여요', ws.length),
         () => play('clock', '시각과 달력') + play('money', '사고팔고 셈하기') + play('gauge', '길이, 무게, 들이') + play('graph', '조사하고 쌓기'),
         () => play('factor', '타일로 만들기') + play('ratio', '주스와 100칸') + play('area', '자르고 쌓기') + play('fig', '접고 돌리기') + play('near', '언덕과 장보기') + play('mean', '블록과 회전판'),
-        () => side('practice', 'pen', '자유 연습장', '마음대로 써 보기') + side('journal', 'book', '수학 공책', '풀었던 것 보기')][qGrp]()}
+        () => side('ask', 'ask', '어떻게 써요?', '수와 식 쓰는 법') + side('practice', 'pen', '자유 연습장', '마음대로 써 보기') + side('journal', 'book', '수학 공책', '풀었던 것 보기')][qGrp]()}
     </nav></div>${tabs()}`;
 }
+/* --- 어떻게 써요?: 수나 덧셈·뺄셈 식을 물어보면 쓰는 모양과 읽는 법을 보여 주고 따라 써요.
+   P.ask = [{ t 물어본 것, n 쓴 횟수, d 날짜 }], 새것이 앞. 쓴 글씨는 저장하지 않아요.
+   말로 묻기(G.mic)는 목소리가 구글·애플 같은 회사의 음성 인식 서버로 가서, 부모님이 켜야만 돼요 --- */
+const ASK_KEEP = 30, ASK_MAX = 99999999, SRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+let AK = null, arec = null, akPen = null; // AK { s 'ask' | 'num' | 'write' | 'col' | 'done', x 적던 글, q { a, op, b }, k 선 [칸, [[x, y]]], at 지금 칸, hide }
+// 따라 쓰는 숫자 모양. 첫 점에 시작하는 곳을 찍어요
+const WRITE_PATH = { ...NUM_PATH, 1: 'M50 16 L50 84', 4: 'M52 16 L28 62 L76 62 M62 40 L62 86', 5: 'M38 16 L34 44 C48 36 72 40 70 64 C68 90 38 88 30 76 M38 16 L70 16', 8: 'M66 28 C62 12 34 12 34 32 C34 50 68 50 68 68 C68 88 32 88 32 68 C32 50 66 48 66 28', 9: 'M68 28 C60 10 30 14 30 38 C30 60 66 60 68 36 L68 28 C70 60 66 76 44 85' };
+const PLACE = ['일', '십', '백', '천', '만', '십만', '백만', '천만'];
+// 큰 수 읽기: 네 자리씩 끊고 만 단위로 띄어 써요 (한글 맞춤법 제44항)
+const sinoBig = n => { if (!n) return '영'; const h = Math.floor(n / 1e4), l = n % 1e4; return [h ? (h === 1 ? '' : sino(h)) + '만' : '', l ? sino(l) : ''].filter(Boolean).join(' '); };
+const N10 = ['', '열', '스물', '서른', '마흔', '쉰', '예순', '일흔', '여든', '아흔'];
+const nativeNum = n => n > 0 && n < 100 ? N10[Math.floor(n / 10)] + (n % 10 ? NUM_NAME[n % 10] : '') : '';
+const N_ONE = { 하나: 1, 한: 1, 둘: 2, 두: 2, 셋: 3, 세: 3, 넷: 4, 네: 4, 다섯: 5, 여섯: 6, 일곱: 7, 여덟: 8, 아홉: 9 };
+// 네 자리까지: '이천삼', '3백25'. 숫자만 나열한 '이삼'은 어떤 수인지 몰라서 읽지 않아요
+function part4(t) {
+  const m = t.match(/^(?:([1-9일이삼사오육칠팔구])?(천))?(?:([1-9일이삼사오육칠팔구])?(백))?(?:([1-9일이삼사오육칠팔구])?(십))?([일이삼사오육칠팔구]|\d{1,4})?$/); if (!m || !t) return NaN;
+  const v = c => c ? SINO.indexOf(c) > 0 ? SINO.indexOf(c) : +c : 1, unit = m[6] ? 10 : m[4] ? 100 : m[2] ? 1000 : 1e4, r = m[7] ? v(m[7]) : 0;
+  return m[7] && /^0./.test(m[7]) || r >= unit ? NaN : (m[2] ? v(m[1]) * 1000 : 0) + (m[4] ? v(m[3]) * 100 : 0) + (m[6] ? v(m[5]) * 10 : 0) + r;
+}
+function korNum(s) {
+  const t = s.replace(/[\s,]/g, ''); if (/^\d+$/.test(t)) return +t; if (/^[영공]$/.test(t)) return 0; if (t === '스무') return 20;
+  const w = t.match(/^(열|스물|서른|마흔|쉰|예순|일흔|여든|아흔)?(하나|한|둘|두|셋|세|넷|네|다섯|여섯|일곱|여덟|아홉)?$/); if (t && w) return (w[1] ? N10.indexOf(w[1]) * 10 : 0) + (w[2] ? N_ONE[w[2]] : 0);
+  const p = t.split('만'); if (p.length > 2) return NaN; if (p.length === 1) return part4(t);
+  return (p[0] ? part4(p[0]) : 1) * 1e4 + (p[1] ? part4(p[1]) : 0);
+}
+// 물어본 글을 { a } 또는 { a, op, b }로. 못 읽으면 { no: 알려 줄 말 }
+function askRead(raw) {
+  const t = String(raw).normalize('NFC').replace(/(?:[은는을를]|이라고|라고)?\s*(?:어떻게|어떡해|어떻해).*$/, '').replace(/[\s=?？!]+$/, '').replace(/[은는을를]$/, '').replace(/더하기|＋/g, '+').replace(/빼기|[−–—]/g, '-').trim(), later = w => ({ no: `${w} 쓰는 법은 준비하고 있어요. 수나 덧셈, 뺄셈을 물어봐요!` });
+  if (!t) return { no: '궁금한 수나 식을 넣어 봐요!' };
+  if (/[×xX*÷]|곱하기|나누기/.test(t)) return later('곱셈과 나눗셈'); if (/[./⁄]|분의|\d\s*점|[영일이삼사오육칠팔구]\s*점/.test(t)) return later('분수와 소수'); if (/[시분초원]$|\d\s*(cm|mm|km|m|kg|g|L|mL)$/i.test(t)) return later('시각과 돈, 단위');
+  const p = t.split(/([+-])/), n = p.filter((x, i) => !(i % 2)).map(x => korNum(x));
+  if (p.length > 3) return { no: '식은 수 두 개로 물어봐요. 48 + 27처럼요!' };
+  if (n.some(x => !Number.isFinite(x))) return { no: '어떤 수인지 모르겠어요. 325나 삼백이십오처럼 넣어 봐요!' };
+  if (p.length === 1) return n[0] > ASK_MAX ? { no: '수가 너무 커요. 천만 자리까지 넣어 봐요!' } : { a: n[0] };
+  if (n.some(x => x > 9999)) return { no: '식에는 네 자리 수까지 넣어 봐요!' };
+  return p[1] === '-' && n[0] < n[1] ? { no: '뺄셈은 큰 수를 앞에 넣어 봐요!' } : { a: n[0], op: p[1], b: n[1] };
+}
+const askTxt = q => q.op ? `${q.a} ${OPS[q.op]} ${q.b}` : String(q.a), askSay = m => { toast(m, 3500); speak(m); };
+const askVoice = q => q.op ? `${sinoBig(q.a)} ${q.op === '+' ? '더하기' : '빼기'} ${sinoBig(q.b)}` : sinoBig(q.a);
+const askStop = () => { const x = arec; arec = null; try { x?.abort(); } catch (e) {} };
+const askNew = (x = '') => { askStop(); akPen = null; AK = { s: 'ask', x, k: [], at: 0 }; };
+function askShow(raw) { const q = askRead(raw); if (q.no) { askSay(q.no); return; } askStop(); AK = { s: q.op ? 'col' : 'num', x: '', q, k: [], at: 0 }; go('ask'); speak(askVoice(q)); }
+function askListen() {
+  if (arec) { askStop(); render(); return; }
+  if (!SRec) { askSay('이 기기에서는 말로 물어볼 수 없어요. 숫자를 눌러 물어봐요!'); return; }
+  if (!navigator.onLine) { askSay('말로 물어보려면 인터넷이 필요해요. 숫자를 눌러 물어봐요!'); return; }
+  hush(); const x = new SRec(), again = '잘 못 들었어요. ‘이천삼 어떻게 써요?’처럼 말해 봐요!'; let part = [], over = false; x.lang = 'ko-KR'; x.maxAlternatives = 5; x.interimResults = true; arec = x;
+  const mine = () => arec === x && view === 'ask' && AK?.s === 'ask', end = m => { over = true; arec = null; render(); if (m) askSay(m); };
+  const take = () => { over = true; const t = part.find(v => !askRead(v).no) || part[0]; askStop(); AK.x = t.trim().slice(0, 24); if (askRead(t).no) render(); askShow(t); };
+  x.onresult = e => { if (!mine() || over) return; const r = e.results[e.results.length - 1], l = [...r].map(a => a.transcript).filter(t => t.trim()); if (l.length) part = l; if (r.isFinal !== false && part.length) take(); };
+  x.onerror = e => { if (!mine() || over) return; if (part.length) { take(); return; } end({ 'not-allowed': '마이크가 꺼져 있어요. 부모님이 마이크를 허용해 주세요.', 'service-not-allowed': '이 기기에서는 말로 물어볼 수 없어요.', 'audio-capture': '마이크를 찾지 못했어요.', network: '인터넷이 약해서 못 들었어요.', aborted: '' }[e.error] ?? again); };
+  x.onend = () => { if (!mine() || over) return; part.length ? take() : end(again); };
+  try { x.start(); } catch (e) { end('이 기기에서는 말로 물어볼 수 없어요.'); return; }
+  setTimeout(() => { if (arec === x) try { x.stop(); } catch (e) {} }, 9000); render();
+}
+// 모눈 칸 그림. 점선은 칸의 가운데
+const akCell = (x, y) => `<rect x="${x}" y="${y}" width="100" height="100"/><path class="gd" d="M${x + 50} ${y}v100M${x} ${y + 50}h100"/>`;
+const akNum = (d, x, y) => { const [, sx, sy] = WRITE_PATH[d].match(/^M(\S+) (\S+)/); return `<g transform="translate(${x} ${y})"><path class="gh" d="${WRITE_PATH[d]}"/><circle r="5" cx="${sx}" cy="${sy}"/></g>`; };
+const akInk = i => AK.k.filter(k => k[0] === i).map(([, q]) => `<path d="M${q.map(p => p.join(' ')).join('L')}${q.length < 2 ? 'h.1' : ''}"/>`).join('');
+const akLab = (x, y, t, s = 30) => `<text x="${x}" y="${y}" font-size="${s}">${t}</text>`;
+// 세로셈 칸: 오른쪽 끝이 일의 자리. 줄은 0 자리 이름, 1 위 수, 2 아래 수, 3 답
+function akGrid({ a, op, b }) {
+  const A = String(a), B = String(b), n = Math.max(A.length, B.length, op === '+' ? String(a + b).length : 0), w = n + 1, X = p => (w - 1 - p) * 100, cells = [], over = [], loan = []; let c = 0;
+  range(n, p => { const x = +(A[A.length - 1 - p] || 0), y = +(B[B.length - 1 - p] || 0); if (op === '+') { c = x + y + c > 9 ? 1 : 0; if (c && p + 1 < n) over.push(p + 1); } else { const low = x - c < y; if (low) loan.push(p); c = low ? 1 : 0; } });
+  [A, B].forEach((s, r) => [...s].forEach((d, i) => cells.push({ d: +d, x: X(s.length - 1 - i), y: (r + 1) * 100 })));
+  return { w, n, X, cells, over, loan };
+}
+const colWhy = ({ a, op, b }, g) => [a > 9 || b > 9 ? '같은 자리끼리 줄을 맞춰 써요. 오른쪽 끝이 일의 자리예요.' : '두 수를 위아래로 줄을 맞춰 써요.', String(a).length !== String(b).length ? '자릿수가 다르면 오른쪽 끝부터 맞춰요.' : '',
+  g.over.length ? '빨간 동그라미는 받아올린 1을 작게 적는 곳이에요.' : op === '+' && String(a + b).length > Math.max(String(a).length, String(b).length) ? '일의 자리부터 더해요. 맨 앞에서 받아올린 1은 답의 맨 앞에 써요.' : '', g.loan.length ? '빨간 동그라미는 빌려 온 10을 작게 적는 곳이에요. 빌려준 자리는 1만큼 작아져요.' : ''].filter(Boolean);
+function numWhy(n) {
+  const s = String(n), z = [...s].map((d, i) => d === '0' ? PLACE[s.length - 1 - i] : '').filter(Boolean), out = [];
+  if (n < 10) return [n ? '한 자리 수예요. 숫자 하나로 써요.' : '아무것도 없을 때 0을 써요.'];
+  if (z.length) { const small = +s.replace(/0/g, ''); out.push(`${z.slice(0, -1).join(', ')}${z.length > 1 ? josa(z.at(-2), '과') + ' ' : ''}${z.at(-1)}의 자리는 비었어요. 빈자리에 0을 써야 ${s[0]}${josa(s[0], '이')} ${PLACE[s.length - 1]}의 자리에 있어요.`, `0을 빼고 쓰면 ${small}, ${sinoBig(small)}${josa(sinoBig(small), '이')} 돼요.`); }
+  else out.push(`왼쪽이 가장 큰 자리예요. ${PLACE[s.length - 1]}의 자리부터 차례로 써요.`);
+  if (n > 9999) out.push('네 자리씩 끊으면 읽기 쉬워요. 앞쪽 뒤에 ‘만’을 붙여요.');
+  return out;
+}
+const akCards = (s, body) => `<div class="pv">${[s.slice(0, -4), s.slice(-4)].filter(Boolean).map((g, j, L) => `<div class="pg">${[...g].map((d, i) => { const at = (j < L.length - 1 ? i : s.length - g.length + i), p = s.length - 1 - at; return `<div class="pc${d === '0' && s.length > 1 ? ' z' : ''} p${p % 4}"><em>${PLACE[p]}</em>${body(d, at, p)}</div>`; }).join('')}</div>`).join('')}</div>`;
+const akBack = (t, act, h, r = '') => `<div class="backrow"><button class="nzb" data-back data-act="${act}"${act === 'tab' ? ' data-v="quiz"' : ''}>${t}</button><h2>${h}</h2>${r}</div>`, akHear = '<button class="lis" data-act="ak-hear">듣기</button>';
+const akWhy = l => l.length ? `<div class="wy">${l.map(t => `<span>${t}</span>`).join('')}</div>` : '';
+function vAsk() {
+  if (!AK) askNew();
+  const page = (top, h) => `${header()}<div class="scroll">${top}${h}</div>${tabs()}`, { q } = AK, tool = `<div class="r"><button class="s" data-act="ak-undo">지우기</button><button class="s" data-act="ak-clear">다시 쓰기</button><button class="s" data-act="ak-hide" aria-pressed="${!!AK.hide}">${AK.hide ? '숫자 보기' : '숨기기'}</button></div>`;
+  if (AK.s === 'num') { const s = String(q.a), nat = nativeNum(q.a), rd = sinoBig(q.a);
+    return page(akBack('다른 것 묻기', 'ak-new', `${rd}${josa(rd, '은')} 이렇게 써요`, akHear), `<div class="akw one"><div class="p">${akCards(s, (d, i, p) => `<b>${d}</b><u>${d === '0' ? s.length > 1 ? '없어요' : '영' : sinoBig(d * 10 ** p)}</u>`)}<div class="rd"><b>${s}</b> <span>${rd}</span>${nat ? ` <span>${nat}</span>` : ''}</div>${akWhy(numWhy(q.a))}</div><button class="g" data-act="ak-write">따라 써 볼래요</button></div>`); }
+  if (AK.s === 'write') { const s = String(q.a), p = s.length - 1 - AK.at, last = AK.at === s.length - 1;
+    return page(akBack('다른 것 묻기', 'ak-new', '따라 쓰기', akHear), `<div class="akw two"><div class="p pap"><svg class="akp" id="akP" viewBox="-2 -2 104 104" role="img" aria-label="${PLACE[p]}의 자리 쓰는 곳">${akCell(0, 0)}${AK.hide ? '' : akNum(s[AK.at], 0, 0)}<g class="ink">${akInk(AK.at)}</g></svg></div>
+      <div class="p sd"><div class="st" role="group" aria-label="자리 고르기">${[...s].map((d, i) => `<button data-act="ak-at" data-i="${i}" class="${i === AK.at ? 'on' : AK.k.some(k => k[0] === i) ? 'ok' : ''}" aria-label="${PLACE[s.length - 1 - i]}의 자리" aria-pressed="${i === AK.at}">${AK.hide ? '' : d}</button>`).join('')}</div>
+      <div class="rd">${PLACE[p]}의 자리${AK.hide ? '' : ` <b>${s[AK.at]}</b>`}</div><small>${AK.hide ? `${sinoBig(q.a)}${josa(sinoBig(q.a), '을')} 안 보고 써 봐요` : '주황 점에서 시작해요'}</small>${tool}<button class="g" data-act="${last ? 'ak-done' : 'ak-at'}" data-i="${AK.at + 1}">${last ? '다 썼어요' : '다음 숫자'}</button></div></div>`); }
+  if (AK.s === 'done') { const s = String(q.a);
+    return page(akBack('다른 것 묻기', 'ak-new', '잘 썼어요!', akHear), `<div class="akw one"><div class="p">${akCards(s, (d, i) => `<svg class="akp" viewBox="0 0 100 100" role="img" aria-label="내가 쓴 ${d}"><g class="ink">${akInk(i)}</g></svg><u>${d}</u>`)}<div class="rd"><b>${s}</b> <span>${sinoBig(q.a)}</span></div><small>내가 쓴 것과 아래 숫자를 견주어 봐요</small></div><div class="r"><button class="s" data-act="ak-again">안 보고 쓰기</button><button class="g" data-act="ak-new">다른 것 묻기</button></div></div>`); }
+  if (AK.s === 'col') { const g = akGrid(q), W = g.w * 100, dot = [...g.over, ...g.loan];
+    return page(akBack('다른 것 묻기', 'ak-new', `${askTxt(q)}, ${AK.done ? '잘 썼어요!' : '이렇게 써요'}`, akHear), `<div class="akw two"><div class="p pap"><svg class="akp" id="akP" viewBox="-3 -3 ${W + 6} 406" role="img" aria-label="${askTxt(q)} 세로셈 쓰는 곳">${range(g.w, x => range(4, y => akCell(x * 100, y * 100)).join('')).join('')}
+      ${range(g.n, p => `<rect class="b${p % 2}" x="${g.X(p)}" y="0" width="100" height="400"/>${akLab(g.X(p) + 50, 44, PLACE[p])}`).join('')}${AK.hide ? '' : dot.map(p => `<circle class="ca" cx="${g.X(p) + 50}" cy="76" r="15"/>`).join('') + g.cells.map(c => akNum(c.d, c.x, c.y)).join('') + `<path class="gh" d="M30 250h40${q.op === '+' ? 'M50 230v40' : ''}"/>`}
+      <path class="ln" d="M6 300h${W - 12}"/>${range(g.n, p => `<rect class="an" x="${g.X(p) + 12}" y="314" width="76" height="72" rx="10"/>`).join('')}<g class="ink">${akInk(0)}</g></svg></div>
+      <div class="p sd">${akWhy(colWhy(q, g))}${tool}${AK.done ? '' : '<button class="g" data-act="ak-done">다 썼어요</button>'}<button class="${AK.done ? 'g' : ''}" data-act="ak-solve">답은 내가 풀어 볼래요</button></div></div>`); }
+  const on = !!arec, ask = P.ask, chip = (t, c) => `<button class="${c}" data-act="ak-old" data-t="${esc(t)}">${esc(t)}</button>`;
+  return page(akBack('계산 놀이', 'tab', '어떻게 써요?', ask.length ? `<b class="cnt">물어본 것 ${ask.length}개</b>` : ''), `<div class="akw two a"><div class="p in"><div class="ii"><input id="akT" inputmode="none" maxlength="24" autocomplete="off" value="${esc(AK.x)}" placeholder="궁금한 수나 식" aria-label="궁금한 수나 식">${G.mic ? `<button class="mic${on ? ' on' : ''}" data-act="ak-mic" aria-label="${on ? '그만 듣기' : '말로 물어보기'}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>` : ''}</div>
+    <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0, '+', '−'].map(t => `<button data-act="ak-key" data-v="${t}"${t === '+' ? ' class="s" aria-label="더하기"' : t === '−' ? ' class="s" aria-label="빼기"' : ''}>${t}</button>`).join('')}<button class="s sm" data-act="ak-kor">한글</button><button class="s sm w2" data-act="ak-del">지우기</button></div><button class="g" data-act="ak-go">보여 주세요</button></div>
+    <div class="p l"><small>${on ? '듣고 있어요. 말해 봐요!' : '이렇게 물어봐요'}</small><div class="w">${['325', '이천삼', '48 + 27', '52 − 18'].map(t => chip(t, 's')).join('')}</div><small>${ask.length ? '내가 물어본 것 (누르면 다시 봐요)' : '물어본 것이 여기에 모여요'}</small><div class="w">${ask.map(a => chip(a.t, '')).join('')}</div></div></div>`);
+}
+// 쓰는 판
+const akCanInk = () => view === 'ask' && AK && (AK.s === 'write' || AK.s === 'col') && !AK.done, akCellNow = () => AK.s === 'write' ? AK.at : 0;
+const akPt = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(document.getElementById('akP').getScreenCTM().inverse()); return [Math.round(p.x * 2) / 2, Math.round(p.y * 2) / 2]; };
+const akDraw = () => { const g = document.querySelector('#akP .ink'); if (g) g.innerHTML = akInk(akCellNow()); };
+document.addEventListener('pointerdown', e => { const s = e.target.closest?.('#akP'); if (!s || akPen || !akCanInk() || AK.k.length >= 600) return; e.preventDefault(); akPen = { id: e.pointerId, q: [akPt(e)] }; AK.k.push([akCellNow(), akPen.q]); try { s.setPointerCapture(e.pointerId); } catch (x) {} akDraw(); });
+document.addEventListener('pointermove', e => { if (akPen?.id !== e.pointerId || !document.getElementById('akP')) return; const p = akPt(e), z = akPen.q.at(-1); if (Math.hypot(p[0] - z[0], p[1] - z[1]) < 1) return; akPen.q.push(p); akDraw(); });
+for (const ev of ['pointerup', 'pointercancel']) document.addEventListener(ev, e => { if (akPen?.id === e.pointerId) akPen = null; });
+function askDone() {
+  const t = askTxt(AK.q);
+  if (AK.s === 'write') { const i = [...t].findIndex((d, i) => !AK.k.some(k => k[0] === i)); if (i >= 0) { AK.at = i; render(); askSay('아직 안 쓴 숫자가 있어요.'); return; } }
+  else if (akGrid(AK.q).cells.some(c => !AK.k.some(([, q]) => q.some(p => p[0] >= c.x && p[0] < c.x + 100 && p[1] >= c.y && p[1] < c.y + 100)))) { askSay('아직 안 쓴 숫자가 있어요.'); return; }
+  const dy = daily(), give = dy.done.includes('ask') ? 0 : 2, o = P.ask.find(a => a.t === t); if (give) dy.done.push('ask');
+  const b = settle(dy, give, '어떻게 써요?', () => { P.ask = [{ t, n: (o?.n || 0) + 1, d: today() }, ...P.ask.filter(a => a !== o)].slice(0, ASK_KEEP); P.askN++; }), nb = b.got.newBadges;
+  if (AK.s === 'write') AK.s = 'done'; else AK.done = true;
+  render(); SFX.win(); const m = `다 썼어요!${give ? ` 별 ${give}개를 받았어요.` : ''}${nb.length ? ` 새 배지 ${nb.length}개를 받았어요!` : ''}`; toast(m, 3500); speak(m); giftStage(b);
+}
+const askKey = v => { AK.x = (AK.x + v).slice(0, 24); akShow(); }, akShow = () => { const e = document.getElementById('akT'); if (e) { e.value = AK.x; e.scrollLeft = 1e4; } };
+document.addEventListener('input', e => { if (e.target.id === 'akT' && AK) AK.x = e.target.value; });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'akT' && !e.isComposing) { e.preventDefault(); askShow(AK.x); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden && arec) { askStop(); render(); } });
+const AKACT = {
+  ask: () => { askNew(); go('ask'); }, 'ak-new': () => { askNew(); go('ask'); }, 'ak-mic': askListen, 'ak-go': () => askShow(AK.x), 'ak-old': d => askShow(d.t),
+  'ak-key': d => askKey(/\d/.test(d.v) ? d.v : ` ${d.v} `), 'ak-del': () => { AK.x = AK.x.replace(/ ?.\s*$/, ''); akShow(); },
+  'ak-kor': () => { const e = document.getElementById('akT'); e.inputMode = 'text'; e.blur(); e.focus(); },
+  'ak-hear': () => speak(askVoice(AK.q), true), 'ak-write': () => { Object.assign(AK, { s: 'write', k: [], at: 0, hide: false }); render(); }, 'ak-again': () => { Object.assign(AK, { s: 'write', k: [], at: 0, hide: true }); render(); },
+  'ak-at': d => { AK.at = +d.i; akPen = null; render(); }, 'ak-hide': () => { AK.hide = !AK.hide; render(); }, 'ak-done': askDone,
+  'ak-undo': () => { const i = AK.k.findLastIndex(k => k[0] === akCellNow()); if (i >= 0 && !AK.done) { AK.k.splice(i, 1); akDraw(); } }, 'ak-clear': () => { AK.k = AK.k.filter(k => k[0] !== akCellNow()); if (AK.done) { AK.done = false; render(); } else akDraw(); },
+  'ak-solve': () => openExplain(AK.q.a, AK.q.op, AK.q.b, true),
+};
+
 function vWeak(ws) {
   const w = P.weak[quiz.kind];
   return `${header()}<div class="scroll">
@@ -6035,7 +6193,7 @@ function vWho() {
 }
 function clearLesson() {
   C={a:'',op:null,b:'',res:null}; quiz=null; sheet=null; FO=null;
-  lastReward=null; notebook=null; journal=null; histOpen=false; lastGrad='';
+  askNew(); lastReward=null; notebook=null; journal=null; histOpen=false; lastGrad='';
 }
 function startEdit() { edit = { name: R.profiles.length ? '' : otherName(), animal: AVS[0], bg: BGS[5][0], startLv: 1 }; view = 'pedit'; }
 // 다른 놀자 앱에 만든 사람이 있으면 그 이름을 이름 칸에 미리 적어 둬요 (SERIES 5)
@@ -6242,7 +6400,7 @@ function vSettings() {
       (P.tlOn ? `<div class="tlset"><button class="stp" data-act="tl-step" data-v="-1" aria-label="1분 줄이기">−</button><div class="tlw"><input type="range" id="tlr" min="1" max="60" step="1" value="${tm}" aria-label="놀이 시간 (분)" aria-valuetext="${tm}분"><div class="tlticks">${[1, 15, 30, 45, 60].map(v => `<span style="left:${(v - 1) / 59 * 100}%">${v}분</span>`).join('')}</div></div><button class="stp" data-act="tl-step" data-v="1" aria-label="1분 늘리기">＋</button><span id="tlface">${tlFace(tm, 84)}</span><b id="tlv">${tm}분</b></div>` + row('시간이 다 되면', seg('tl-mode', P.tlMode, [['tell', '알려 주기만'], ['rest', '쉬게 하기']]), '하던 것이 있으면 끝날 때까지 기다려요') : ''),
     row('화면 방향', seg('orient', G.orient, ORIENTS.map(([k]) => [k, ORIENT_SHORT[k]]))) +
       row('전체 소리', onoff(['tog', 'sound'], !!G.sound), '끄면 아래 소리가 모두 멈춰요') +
-      [['조작 효과음', 'taps', ''], ['축하 효과음', 'celebrate', ''], ['시작 멜로디', 'intro', ''], ['음성 안내', 'voice', canSpeak ? '' : '이 기기에서는 쓸 수 없어요'], ['움직임 줄이기', 'lessMotion', '']].map(([n, k, t]) => row(n, onoff(['tog', k], !!G[k]), t)).join('') +
+      [['조작 효과음', 'taps', ''], ['축하 효과음', 'celebrate', ''], ['시작 멜로디', 'intro', ''], ['음성 안내', 'voice', canSpeak ? '' : '이 기기에서는 쓸 수 없어요'], ['말로 물어보기', 'mic', SRec ? '‘어떻게 써요?’에서 마이크를 써요. 아이 목소리가 구글이나 애플 같은 회사의 음성 인식으로 보내져요. 이 앱은 목소리를 저장하지 않아요. 인터넷이 필요해요' : '이 기기에서는 쓸 수 없어요'], ['움직임 줄이기', 'lessMotion', '']].map(([n, k, t]) => row(n, onoff(['tog', k], !!G[k]), t)).join('') +
       (canSpeak ? row('목소리 높이', seg('vhigh', !!G.vhigh, [[false, '보통'], [true, '조금 높게']])) + (koVoices().length > 1 ? row('목소리 고르기', `<select id="vsel" aria-label="목소리 고르기">${koVoices().map(v => `<option ${v === koVoice ? 'selected' : ''} value="${esc(v.name)}">${esc(v.name)}</option>`).join('')}</select>`, '기기에 따라 똑같이 들릴 수 있어요') : '') + row('목소리 들어 보기', '<button class="nzw" data-act="voice-test">들어 보기</button>') : ''),
     row('앱으로 설치하기', isApp() ? '<b>앱으로 설치돼 있어요</b>' : installEvt ? '<button class="btn soft" data-act="install">설치하기</button>' : '<small>크롬 메뉴(⋮)에서 ‘홈 화면에 추가’를 눌러요</small>') +
       (saveIssue ? row('저장 상태', '<b>저장 실패</b>', '기록을 파일로 내보내 두세요') : '') +
@@ -6451,7 +6609,7 @@ app.addEventListener('click', e => {
     'ed-prev': () => { edit.step = 1; render(); },
     'ed-save': () => saveEdit(),
     gate: () => verifyParent(document.getElementById('gate'), gate, () => { parentOk = true; gate = null; Object.assign(par, { tab: 'rec', sec: 0 }); render(); }),
-    tog: () => { if (!['sound', 'voice', 'taps', 'celebrate', 'intro', 'lessMotion'].includes(d.v)) return; G[d.v] = !G[d.v]; store.set('global', G); if (!G.sound || !G.voice) hush(); render(); },
+    tog: () => { if (!['sound', 'voice', 'taps', 'celebrate', 'intro', 'lessMotion', 'mic'].includes(d.v)) return; G[d.v] = !G[d.v]; store.set('global', G); if (!G.sound || !G.voice) hush(); render(); },
     'pin-set': () => { if (parentOk) gateBox(() => pinSetup()); },
     'pin-off': () => { if (parentOk && pinData()) gateBox(() => { store.del(PIN); render(); }); },
     export: () => { if (parentOk) exportRecords(); },
@@ -6512,7 +6670,7 @@ app.addEventListener('click', e => {
     reset: () => { if (!d.ok) { askBox({ title: `${cur().name}의 기록을 지울까요?`, html: '별, 도장, 친구, 배지가 모두 지워져요.<br>다른 사람의 기록은 그대로예요. 되돌릴 수 없어요.', yes: '기록 지우기' }, () => gateBox(() => { d.ok = '1'; el.click(); }, true)); return; } store.del(UNDO); clearLesson(); const keep = { paperPlain:P.paperPlain, pace: P.pace, rate: P.rate, all: P.all, startLv: P.startLv }; P = Object.assign(newProfileData(), keep); cur().fit = 0; saveR(); saveP(); toast('기록을 지웠어요'); render(); },
     install: () => { installEvt.prompt(); installEvt = null; render(); },
   };
-  (A[act] || (() => {}))();
+  (A[act] || (() => AKACT[act]?.(d)))();
 });
 // 부모님 탭을 떠나면 다시 확인
 const _go = go; go = v => { if (v !== 'parent') parentOk = false; _go(v); };
@@ -6607,7 +6765,7 @@ setInterval(() => {
   const el = document.getElementById('tlMini'); if (el) el.innerHTML = tlMiniHTML();
   const left = tlLeft();
   if (!r.warned && left > 0 && left <= 3e5 && P.tlMin + r.extra / 60e3 > 5) { r.warned = true; toast(`<span class="t5">${tlFace(5, 44, false)}<span><b>5분 뒤에 쉬는 시간이에요</b><small>남은 시간 동안 재미있게 놀아요</small></span></span>`, 5000); speak('5분 뒤에 쉬는 시간이에요.'); }
-  if (left > 0 || view === 'parent' && parentOk || document.querySelector('.stage,.gatewin') || view === 'follow' || (view === 'life' && L?.zs) || (view === 'notebook' && !notebook.done && !notebook.ex.blank && !notebook.ex.copy) || tlUpOpen) return;
+  if (left > 0 || view === 'parent' && parentOk || document.querySelector('.stage,.gatewin') || view === 'follow' || (view === 'life' && L?.zs) || (akCanInk() && AK.k.length) || (view === 'notebook' && !notebook.done && !notebook.ex.blank && !notebook.ex.copy) || tlUpOpen) return;
   if (P.tlMode === 'tell') { if (!r.told) { r.told = true; saveP(); hush(); speak('놀이 시간이 다 됐어요. 이제 쉬어 볼까요?'); notice('놀이 시간이 다 됐어요', `${P.tlMin + Math.round(r.extra / 60e3)}분 동안 열심히 했어요. 이제 쉬어 볼까요?`); } return; }
   hush(); speak('놀이 시간이 끝났어요.'); sheet = null; orientOpen = false; offStep = ''; tlUpOpen = true; saveP(); render();
 }, 1000);

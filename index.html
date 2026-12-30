@@ -1118,6 +1118,14 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 /* 낮은 화면: 줄여 넣지 않고 쓰는 판을 크게 둔 채 화면을 밀어 봐요 */
 @media(orientation:portrait) and (max-height:760px){.v-ask .scroll{overflow-y:auto}.akw{flex:1 0 auto}.akw .p{overflow:visible}.akw.two:not(.a){grid-template-rows:auto auto;align-content:start}.akw .pap{height:250px;box-sizing:border-box}.akw .sd small{display:none}.akw .sd,.akw .in,.akw .l{padding:10px;gap:8px}.akw .wy{padding:7px 12px;font-size:15px;line-height:1.4}.akw .rd{font-size:26px}.akw button{min-height:44px}.akw .pad button{min-height:44px}.akw .in input{font-size:32px;padding:4px}}
 @media(orientation:landscape) and (max-height:560px){.v-ask .scroll{overflow-y:auto}.akw{flex:1 0 auto}.akw .p{overflow:visible}.akw .pap{height:max(186px,calc(100svh - 200px));box-sizing:border-box;align-self:start;position:sticky;top:0}.akw .sd small{display:none}.akw .sd .wy{font-size:13.5px;padding:4px 10px}.pc u{font-size:12px;padding:0}.pc em{font-size:14px;padding:0}}
+/*fx>*/header .ori:not(#x#y#z){overflow:visible!important}header .ori:not(#x#y#z)::before{content:"";position:absolute;inset:-4px -5px;z-index:0}header .ori:not(#x#y#z){position:relative!important}html body header .avtag.avtag{font-size:max(12px,calc(12*var(--cu,1px)))}.how li,.how dt,.how dd{font-size:max(14px,.95em)}
+.board .lv .histbtn{position:relative;width:38px;height:34px;font-size:17px;border-radius:12px}.board .lv .histbtn::after{content:"";position:absolute;inset:-6px 0 -6px -8px}
+.qhome .qtop{display:flex;gap:calc(12*var(--s));align-items:stretch;min-width:0}.qhome .qtop .qlv{min-width:0;overflow:hidden;text-overflow:ellipsis}.qhome .qask{flex:none;margin-left:auto;display:flex;align-items:center;gap:8px;background:#FFDA59;border:2px solid #E3BF55;border-radius:calc(16*var(--s));padding:0 calc(16*var(--s));font-size:calc(18*var(--s));color:#1F3D2E;white-space:nowrap}.qhome .qask i{font-style:normal;font-weight:900}
+@media(orientation:portrait){.qhome .qtop .qlv{flex:1;padding:0 12px;font-size:15.5px;text-align:left}.qhome .qask{font-size:15.5px;padding:0 12px}}@media(orientation:landscape){.qhome .qask{margin-left:0}}@media(orientation:landscape) and (max-height:560px){.qhome .qtop{height:44px;align-self:center}.qhome .qtop>button{min-height:0}}@media(orientation:portrait) and (max-height:760px){.qhome .qtop>button{min-height:40px}#app.v-quiz.shell>.scroll.qhome{gap:7px;padding:6px 0}}/*<fx*/
+/*fy>*/#app{word-break:keep-all;overflow-wrap:break-word}#toast,.toast,.ctoast{word-break:keep-all;overflow-wrap:break-word}/*<fy*/
+/*fz>*/@media(min-width:600px) and (min-height:600px){.sheet:has(.explain-actions){zoom:1.25;max-height:calc(var(--H)*.92/1.25)}.sheet:has(.explain-actions)>.row>b{font-size:20px}html .sh .ori{font-size:12.5px!important}.histbtn{min-width:46px;min-height:44px}}@media(orientation:landscape) and (min-height:600px){.dim:has(>.sheet .explain-actions){align-items:center}.dim>.sheet:has(.explain-actions){border-radius:26px;border-bottom:3px solid var(--pri)}}/*<fz*/
+/*ga>*/@media(orientation:portrait) and (max-width:599px){#app .qhome .qtop .qlv{font-size:14.5px!important;line-height:1.2;white-space:normal;word-break:keep-all;padding:4px 10px;overflow:visible}}/*<ga*/
+/*gb>*/@media(orientation:landscape) and (max-height:500px){ body.res-on #app .resultPlus:has(>:is(.award-strip,.nzgf)):has(>.nzwl){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start}body.res-on #app .resultPlus:has(>:is(.award-strip,.nzgf))>*{grid-column:1/-1}body.res-on #app .resultPlus:has(>:is(.award-strip,.nzgf))>:is(.nzwl,.award-strip,.nzgf:not([open])){grid-column:auto!important;min-width:0;align-self:stretch;overflow:hidden}body.res-on #app:not(.resbk) .resultPlus{width:min(780px,95vw)!important}body.res-on #app .rpW{gap:6px}body.res-on #app .rpW button{min-height:40px;padding:3px 9px;font-size:15px}body.res-on #app .rpW button .th{width:28px;height:28px}body.res-on #app .rpCoach{padding:7px 10px;gap:5px}body.res-on #app .rpCoach small{display:none}body.res-on #app:not(.resbk) .rpActions button,body.res-on #app:not(.resbk) .rpActions .rpBack{min-height:46px}#app .qhome .qtop .qlv{font-size:13px!important;line-height:1.2;white-space:normal;word-break:keep-all;padding:3px 9px;min-height:44px;overflow:visible}}/*<gb*/
 /*ak2>*/
 /* 어떻게 써요? 2: 시각·돈·단위 */
 .akw .un{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;align-content:safe center;gap:calc(22*var(--s))}.ua{container-type:inline-size}.ua,.ub{display:flex;flex-direction:column;align-items:center;gap:calc(14*var(--s));min-width:0}.ub>*{width:100%;box-sizing:border-box}
@@ -1151,14 +1159,11 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 .fop .ubar{max-height:38px}
 @media(orientation:landscape) and (max-height:560px){.akw.fop .pap{height:max(calc(var(--h)*48px + 14px),205px)}}
 /*<ak5*/
-/*fx>*/header .ori:not(#x#y#z){overflow:visible!important}header .ori:not(#x#y#z)::before{content:"";position:absolute;inset:-4px -5px;z-index:0}header .ori:not(#x#y#z){position:relative!important}html body header .avtag.avtag{font-size:max(12px,calc(12*var(--cu,1px)))}.how li,.how dt,.how dd{font-size:max(14px,.95em)}
-.board .lv .histbtn{position:relative;width:38px;height:34px;font-size:17px;border-radius:12px}.board .lv .histbtn::after{content:"";position:absolute;inset:-6px 0 -6px -8px}
-.qhome .qtop{display:flex;gap:calc(12*var(--s));align-items:stretch;min-width:0}.qhome .qtop .qlv{min-width:0;overflow:hidden;text-overflow:ellipsis}.qhome .qask{flex:none;margin-left:auto;display:flex;align-items:center;gap:8px;background:#FFDA59;border:2px solid #E3BF55;border-radius:calc(16*var(--s));padding:0 calc(16*var(--s));font-size:calc(18*var(--s));color:#1F3D2E;white-space:nowrap}.qhome .qask i{font-style:normal;font-weight:900}
-@media(orientation:portrait){.qhome .qtop .qlv{flex:1;padding:0 12px;font-size:15.5px;text-align:left}.qhome .qask{font-size:15.5px;padding:0 12px}}@media(orientation:landscape){.qhome .qask{margin-left:0}}@media(orientation:landscape) and (max-height:560px){.qhome .qtop{height:44px;align-self:center}.qhome .qtop>button{min-height:0}}@media(orientation:portrait) and (max-height:760px){.qhome .qtop>button{min-height:40px}#app.v-quiz.shell>.scroll.qhome{gap:7px;padding:6px 0}}/*<fx*/
-/*fy>*/#app{word-break:keep-all;overflow-wrap:break-word}#toast,.toast,.ctoast{word-break:keep-all;overflow-wrap:break-word}/*<fy*/
-/*fz>*/@media(min-width:600px) and (min-height:600px){.sheet:has(.explain-actions){zoom:1.25;max-height:calc(var(--H)*.92/1.25)}.sheet:has(.explain-actions)>.row>b{font-size:20px}html .sh .ori{font-size:12.5px!important}.histbtn{min-width:46px;min-height:44px}}@media(orientation:landscape) and (min-height:600px){.dim:has(>.sheet .explain-actions){align-items:center}.dim>.sheet:has(.explain-actions){border-radius:26px;border-bottom:3px solid var(--pri)}}/*<fz*/
-/*ga>*/@media(orientation:portrait) and (max-width:599px){#app .qhome .qtop .qlv{font-size:14.5px!important;line-height:1.2;white-space:normal;word-break:keep-all;padding:4px 10px;overflow:visible}}/*<ga*/
-/*gb>*/@media(orientation:landscape) and (max-height:500px){ body.res-on #app .resultPlus:has(>:is(.award-strip,.nzgf)):has(>.nzwl){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start}body.res-on #app .resultPlus:has(>:is(.award-strip,.nzgf))>*{grid-column:1/-1}body.res-on #app .resultPlus:has(>:is(.award-strip,.nzgf))>:is(.nzwl,.award-strip,.nzgf:not([open])){grid-column:auto!important;min-width:0;align-self:stretch;overflow:hidden}body.res-on #app:not(.resbk) .resultPlus{width:min(780px,95vw)!important}body.res-on #app .rpW{gap:6px}body.res-on #app .rpW button{min-height:40px;padding:3px 9px;font-size:15px}body.res-on #app .rpW button .th{width:28px;height:28px}body.res-on #app .rpCoach{padding:7px 10px;gap:5px}body.res-on #app .rpCoach small{display:none}body.res-on #app:not(.resbk) .rpActions button,body.res-on #app:not(.resbk) .rpActions .rpBack{min-height:46px}#app .qhome .qtop .qlv{font-size:13px!important;line-height:1.2;white-space:normal;word-break:keep-all;padding:3px 9px;min-height:44px;overflow:visible}}/*<gb*/
+/*ak6>*/
+/* 어떻게 써요? 6: 분수·소수의 곱셈·나눗셈 */
+.uar{display:block;max-width:100%;width:calc(330*var(--s));max-height:calc(190*var(--s));margin:0 auto}.ubs small{text-align:center}
+.akw .pad button{white-space:nowrap;letter-spacing:-.03em}
+/*<ak6*/
 </style>
 </head>
 <body>
@@ -1167,7 +1172,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.30.19.30';
+const VERSION = 'v26.12.30.23.54';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -6139,9 +6144,9 @@ function korNum(s) {
 }
 // 물어본 글을 { a } 또는 { a, op, b }로. 못 읽으면 { no: 알려 줄 말 }
 function askRead(raw) {
-  const t = String(raw).normalize('NFC').replace(/(?:[은는을를]|이라고|라고)?\s*(?:어떻게|어떡해|어떻해).*$/, '').replace(/[\s=?？!]+$/, '').replace(/[은는을를]$/, '').replace(/㎝/g, 'cm').replace(/㎜/g, 'mm').replace(/㎞/g, 'km').replace(/㎏/g, 'kg').replace(/ℓ/g, 'L').replace(/더하기|＋/g, '+').replace(/빼기|[−–—]/g, '-').replace(/곱하기|[×xX✕]/g, '*').replace(/나누기/g, '÷').trim(), later = w => ({ no: `${w} 쓰는 법은 준비하고 있어요. 수나 덧셈, 시각, 돈을 물어봐요!` });
+  const t = String(raw).normalize('NFC').replace(/(?:[은는을를]|이라고|라고)?\s*(?:어떻게|어떡해|어떻해).*$/, '').replace(/[\s=?？!]+$/, '').replace(/[은는을를]$/, '').replace(/㎝/g, 'cm').replace(/㎜/g, 'mm').replace(/㎞/g, 'km').replace(/㎏/g, 'kg').replace(/ℓ/g, 'L').replace(/더하기|＋/g, '+').replace(/빼기|[−–—]/g, '-').replace(/곱하기|[×xX✕]/g, '*').replace(/나누기/g, '÷').trim();
   if (!t) return { no: '궁금한 수나 식을 넣어 봐요!' };
-  const ops = /[-+*÷]/.test(t), fr = /[/⁄]|분의/.test(t), dc = /\d\s*\.|\.\s*\d|[\d영공일이삼사오육칠팔구십백천만]\s*점/.test(t); if ((fr || dc) && /[*÷]/.test(t)) return later('분수와 소수의 곱셈, 나눗셈'); if (fr) return ops ? askFop(t.split(/([-+])/)) : askFrac(t); const un = askUnit(t); if (un) return un; if (dc) return askDec(t, t.split(/([-+])/));
+  const ops = /[-+*÷]/.test(t), fr = /[/⁄]|분의/.test(t), dc = /\d\s*\.|\.\s*\d|[\d영공일이삼사오육칠팔구십백천만]\s*점/.test(t); if (fr) return ops ? askFop(t.split(/([-+*÷])/)) : askFrac(t); const un = askUnit(t); if (un) return un; if (dc) return askDec(t, t.split(/([-+*÷])/));
   const p = t.split(/([-+*÷])/), n = p.filter((x, i) => !(i % 2)).map(x => korNum(x));
   if (p.length > 3) return { no: '식은 수 두 개로 물어봐요. 48 + 27처럼요!' };
   if (n.some(x => !Number.isFinite(x))) return { no: '어떤 수인지 모르겠어요. 325나 삼백이십오처럼 넣어 봐요!' };
@@ -6265,6 +6270,7 @@ function askDec(t, p) {
   const v = [p[0], p[2]].map(x => { const D = decRead(x), n = D ? 0 : korNum(x); return D ? D.ns : Number.isNaN(n) ? '' : String(n); });
   if (p.length > 3) return { no: '식은 수 두 개로 물어봐요. 2.35 + 1.4처럼요!' }; if (v.includes('')) return { no: '어떤 식인지 모르겠어요. 2.35 + 1.4처럼 넣어 봐요!' };
   if (v.some(x => +x >= 1000)) return { no: '소수 식은 점 앞을 세 자리까지 넣어 봐요!' }; if (p[1] === '-' && +v[0] < +v[1]) return { no: '뺄셈은 큰 수를 앞에 넣어 봐요!' };
+  if (/[*÷]/.test(p[1])) return askDecMul(v[0], p[1] === '*' ? '*' : '/', v[1]);
   return { a: v[0], op: p[1], b: v[1], dec: true };
 }
 const akFrHTML = q => `${q.w ? `<b class="fw">${q.w}</b>` : ''}<span class="akf"><b>${q.n}</b><u></u><b>${q.d}</b></span>`;
@@ -6311,15 +6317,18 @@ function askFop(p) {
   if (p.length !== 3) return { no: '식은 수 두 개로 물어봐요. 5분의 1 + 5분의 3처럼요!' };
   const [a, b] = [p[0], p[2]].map(x => { x = x.trim(); if (/[/⁄]|분의/.test(x)) return askFrac(x); const w = korNum(x); return !x || Number.isNaN(w) ? { no: '어떤 식인지 모르겠어요. 5분의 1 + 5분의 3처럼 넣어 봐요!' } : { w, n: 0, d: 1, txt: String(w), say: sinoBig(w) }; });
   if (a.no || b.no) return { no: a.no || b.no }; const v = f => f.w + f.n / f.d;
-  if ([a, b].some(f => f.d > 20 || f.n > 40 || f.w > 20)) return { no: '분수 식은 20까지 넣어 봐요!' }; if (p[1] === '-' && v(a) < v(b) - 1e-9) return { no: '뺄셈은 큰 수를 앞에 넣어 봐요!' };
-  const f = ({ w, n, d }) => ({ w, n, d }); return { u: 'fop', a: f(a), op: p[1], b: f(b), txt: `${a.txt} ${OPS[p[1]]} ${b.txt}`, say: `${a.say} ${AK_WORD[p[1]]} ${b.say}`, t: [] };
+  if ([a, b].some(f => f.d > 20 || f.n > 40 || f.w > 20)) return { no: '분수 식은 20까지 넣어 봐요!' }; if (p[1] === '*' && !(v(a) * v(b)) || p[1] === '÷' && !v(b)) return { no: '분수 곱셈과 나눗셈은 0을 빼고 넣어 봐요!' }; if (p[1] === '-' && v(a) < v(b) - 1e-9) return { no: '뺄셈은 큰 수를 앞에 넣어 봐요!' };
+  const f = ({ w, n, d }) => ({ w, n, d }), op = p[1] === '÷' ? '/' : p[1]; if ('*/'.includes(op) && fmGrid({ a, op, b }).W > 850) return { no: '수가 길어요. 조금 짧은 분수로 넣어 봐요!' }; return { u: 'fop', a: f(a), op, b: f(b), txt: `${a.txt} ${OPS[op]} ${b.txt}`, say: `${a.say} ${AK_WORD[op]} ${b.say}`, t: [] };
 }
 const fopMix = q => [q.a, q.b].map(f => f.n ? `${f.w ? f.w + '_' : ''}${f.n}⁄${f.d}` : f.w).join(` ${OPS[q.op]} `);
+// 따라 쓰는 수 하나를 x에 놓고 끝 자리를 돌려줘요
+function fopPut(cells, f, x) { if (f.w) [...String(f.w)].forEach(c => { cells.push({ d: +c, x, y: 45, w: 150, h: 150, z: 1.5 }); x += 150; }); if (!f.n) return x; if (f.w) x += 14; const N = String(f.n), D = String(f.d), k = Math.max(N.length, D.length); cells.push({ bar: 1, x, y: 103, w: k * 100, h: 34 }); [[N, 0], [D, 140]].forEach(([s, y]) => [...s].forEach((c, i) => cells.push({ d: +c, x: x + (k - s.length) * 50 + i * 100, y }))); return x + k * 100; }
 // 판 배치: 첫 줄은 따라 쓰는 식, 아래 수가 다르면 둘째 줄에 같게 만든 식, 마지막에 답 칸
-function fopGrid({ a, op, b }) {
+function fopGrid({ a, op, b }, alt = AK?.alt) {
+  if ('*/'.includes(op)) return fmGrid({ a, op, b }, alt);
   const g = (x, y) => y ? g(y, x % y) : x, L = a.d * b.d / g(a.d, b.d), diff = a.n && b.n && a.d !== b.d, one = !a.n && a.w === 1 && op === '-' && !b.w, whole = (a.w || b.w) && !one, cells = [], ops = [], boxes = [], lines = [], tags = [], texts = [], kw = L > 9 ? 130 : 100; let W = 0;
   const oper = (x, y, c) => ops.push({ x: x + 8, y: y + 120, c }), eq = (x, y) => lines.push([x + 12, y + 111, 36], [x + 12, y + 129, 36]);
-  const put = (f, x) => { if (f.w) [...String(f.w)].forEach(c => { cells.push({ d: +c, x, y: 45, w: 150, h: 150, z: 1.5 }); x += 150; }); if (!f.n) return x; if (f.w) x += 14; const N = String(f.n), D = String(f.d), k = Math.max(N.length, D.length); cells.push({ bar: 1, x, y: 103, w: k * 100, h: 34 }); [[N, 0], [D, 140]].forEach(([s, y]) => [...s].forEach((c, i) => cells.push({ d: +c, x: x + (k - s.length) * 50 + i * 100, y }))); return x + k * 100; };
+  const put = (f, x) => fopPut(cells, f, x);
   const fb = (x, y, c, den) => { boxes.push({ x: x + 6, y: y + 8, w: kw - 12, h: 92, c }, { x: x + 6, y: y + 140, w: kw - 12, h: 92, c }); lines.push([x, y + 120, kw]); if (den) texts.push([x + kw / 2, y + 206, den]); return x + kw; };
   let y = 0, x = put(a, 0); oper(x, 0, op); x = put(b, x + 60); W = x;
   if (diff) { y = 310; const wt = (f, x) => { if (!f.w) return x; texts.push([x + String(f.w).length * 30, y + 152, String(f.w), 92]); return x + String(f.w).length * 60 + 8; }, t = (f, x, c) => { tags.push([x + kw / 2, y - 46, `× ${L / f.d}`, c]); return fb(x, y, c, L); }; x = t(a, wt(a, 0), '#B35A12'); lines.push([x + 12, y + 120, 36]); if (op === '+') lines.push([x + 30, y + 102, 0, 36]); x = t(b, wt(b, x + 60), '#23709A'); W = Math.max(W, x); }
@@ -6328,6 +6337,7 @@ function fopGrid({ a, op, b }) {
   return { W, H: y + 240, L, diff, one, whole, cells, ops, boxes, lines, tags, texts };
 }
 function fopWhy({ a, op, b }, g) {
+  if ('*/'.includes(op)) return fmWhy({ a, op, b }, g);
   const w = op === '+' ? '더해요' : '빼요', wo = g.whole ? ['<b>자연수끼리, 분수끼리</b> 따로 ' + w + '.'] : [];
   if (g.diff) wo.push(`아래 수가 다르면 <b>같게 만들어요.</b> ${a.d}${josa(a.d, '과')} ${b.d}${josa(b.d, '을')} 모두 ${g.L}${josa(g.L, '으로')} 맞추고, 위의 수에도 같은 수를 곱해요.`);
   else if (g.one) wo.push(`<b>1은 ${g.L}분의 ${g.L}${josa(g.L, '과')} 같아요.</b> 아래 수를 ${g.L}${josa(g.L, '으로')} 맞추면 뺄 수 있어요.`);
@@ -6336,16 +6346,80 @@ function fopWhy({ a, op, b }, g) {
   if (g.whole && op === '-' && a.n / a.d < b.n / b.d) wo.push(`앞의 분수가 모자라면 자연수에서 1을 빌려 와요. 1은 ${g.L}분의 ${g.L}${josa(g.L, '이에요')}.`);
   return wo;
 }
+const fopOp = ({ x, y, c }, k) => `<path class="${k}" d="${c === '*' ? `M${x + 6} ${y - 16}l32 32m0 -32l-32 32` : `M${x + 4} ${y}h36${c === '+' ? `M${x + 22} ${y - 18}v36` : ''}`}"/>${c === '/' ? [-18, 18].map(d => `<circle cx="${x + 22}" cy="${y + d}" r="6" style="fill:${k === 'gh' ? '#7F8A80' : INK}"/>`).join('') : ''}`;
+const fopSvg = (g, t) => `<svg class="akp" id="akP" viewBox="-10 -4 ${Math.max(g.W, 300) + 20} ${g.H + 8}" role="img" aria-label="${t} 쓰는 곳">${g.cells.filter(c => !c.bar).map(c => `<g transform="translate(${c.x} ${c.y}) scale(${c.z || 1})">${akCell(0, 0)}</g>`).join('')}${g.boxes.map(k => `<rect class="an" x="${k.x}" y="${k.y}" width="${k.w}" height="${k.h}" rx="12" style="stroke:${k.c}"/>`).join('')}
+    ${AK.hide ? '' : g.cells.map(c => c.bar ? `<path class="gh" d="M${c.x + 4} 120h${c.w - 8}"/><circle r="5" cx="${c.x + 4}" cy="120"/>` : `<g transform="translate(${c.x} ${c.y}) scale(${c.z || 1})">${akNum(c.d, 0, 0)}</g>`).join('') + g.ops.map(o => fopOp(o, 'gh')).join('') + g.tags.map(([x, y, t, c, z]) => { const w = z || (t.length > 3 ? 132 : 88); x = Math.min(Math.max(x, w / 2 - 6), Math.max(g.W, 300) + 6 - w / 2); return `<rect x="${x - w / 2}" y="${y}" width="${w}" height="38" rx="19" style="fill:${c};stroke:none"/><text x="${x}" y="${y + 28}" font-size="24" style="fill:#fff">${t}</text>`; }).join('') + g.texts.map(([x, y, t, z]) => akLab(x, y, t, z || 58)).join('')}
+    ${(g.dots || []).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" style="fill:#C2352D"/>`).join('')}${(g.ops2 || []).map(o => fopOp(o, 'ln')).join('')}${g.lines.map(([x, y, w, v]) => `<path class="ln" d="M${x} ${y}${v ? `v${v}` : `h${w}`}"/>`).join('')}<g class="ink">${akInk(0)}</g></svg>`;
 function vFop(page, tool) {
   const { q } = AK, { a, op, b } = q, g = fopGrid(q), same = a.n && b.n && a.d === b.d, pics = !g.whole && !g.diff && g.L <= 12 && a.n <= a.d && b.n <= b.d, blue = s => s.replaceAll('#E8833A', '#5AA0C8'), h = g.H / 100 + .1;
-  const bars = AK.oops ? '' : pics ? `<div class="ubs">${g.one ? akBar(g.L, g.L) : akBar(a.n, a.d) + blue(akBar(b.n, b.d))}</div>` : '';
+  const bars = g.pic ? g.pic : AK.oops ? '' : '*/'.includes(op) ? '' : pics ? `<div class="ubs">${g.one ? akBar(g.L, g.L) : akBar(a.n, a.d) + blue(akBar(b.n, b.d))}</div>` : '';
   const oops = `<div class="oops"><div class="big" style="--n:9">${akFrHTML({ ...a, w: 0 })}<i>+</i>${akFrHTML({ ...b, w: 0 })}<i>=</i><span class="no">${akFrHTML({ w: 0, n: a.n + b.n, d: a.d + b.d })}</span></div>${akWhy([`아래 수까지 더하면 안 돼요. 칸은 모두 <b>${a.d}분의 1</b> 크기예요. ${a.d + b.d}칸으로 나눈 적은 없어요.`])}</div>`;
-  return page(akHead(), `<div class="akw two op fop" style="--h:${h}"><div class="p pap"><svg class="akp" id="akP" viewBox="-10 -4 ${Math.max(g.W, 300) + 20} ${g.H + 8}" role="img" aria-label="${q.txt} 쓰는 곳">${g.cells.filter(c => !c.bar).map(c => `<g transform="translate(${c.x} ${c.y}) scale(${c.z || 1})">${akCell(0, 0)}</g>`).join('')}${g.boxes.map(k => `<rect class="an" x="${k.x}" y="${k.y}" width="${k.w}" height="${k.h}" rx="12" style="stroke:${k.c}"/>`).join('')}
-    ${AK.hide ? '' : g.cells.map(c => c.bar ? `<path class="gh" d="M${c.x + 4} 120h${c.w - 8}"/><circle r="5" cx="${c.x + 4}" cy="120"/>` : `<g transform="translate(${c.x} ${c.y}) scale(${c.z || 1})">${akNum(c.d, 0, 0)}</g>`).join('') + g.ops.map(o => `<path class="gh" d="M${o.x + 4} ${o.y}h36${o.c === '+' ? `M${o.x + 22} ${o.y - 18}v36` : ''}"/>`).join('') + g.tags.map(([x, y, t, c]) => { const w = t.length > 3 ? 132 : 88; return `<rect x="${x - w / 2}" y="${y}" width="${w}" height="38" rx="19" style="fill:${c};stroke:none"/><text x="${x}" y="${y + 28}" font-size="24" style="fill:#fff">${t}</text>`; }).join('') + g.texts.map(([x, y, t, z]) => akLab(x, y, t, z || 58)).join('')}
-    ${g.lines.map(([x, y, w, v]) => `<path class="ln" d="M${x} ${y}${v ? `v${v}` : `h${w}`}"/>`).join('')}<g class="ink">${akInk(0)}</g></svg></div>
-    <div class="p sd">${bars}${AK.oops ? oops : akWhy(fopWhy(q, g))}${same && op === '+' && !g.whole ? `<button data-act="ak-oops">${AK.oops ? '설명으로 돌아가기' : '아래 수는 왜 안 더해요?'}</button>` : ''}${tool}${AK.done ? '' : '<button class="g" data-act="ak-done">다 썼어요</button>'}${explain(fopMix(q), 'mix', '') ? `<button class="${AK.done ? 'g' : ''}" data-act="ak-solve">답은 내가 풀어 볼래요</button>` : ''}</div></div>`);
+  return page(akHead(), `<div class="akw two op fop" style="--h:${h}"><div class="p pap">${fopSvg(g, q.txt)}</div>
+    <div class="p sd">${bars}${AK.oops ? oops : akWhy(fopWhy(q, g))}${same && op === '+' && !g.whole ? `<button data-act="ak-oops">${AK.oops ? '설명으로 돌아가기' : '아래 수는 왜 안 더해요?'}</button>` : ''}${g.alt === undefined ? '' : `<button data-act="ak-alt">${g.alt ? '그림으로 알아보기' : '다른 방법 보기'}</button>`}${tool}${AK.done ? '' : '<button class="g" data-act="ak-done">다 썼어요</button>'}${explain(fopMix(q), 'mix', '') ? `<button class="${AK.done ? 'g' : ''}" data-act="ak-solve">답은 내가 풀어 볼래요</button>` : ''}</div></div>`);
 }
 /*<ak5*/
+/*ak6>*/
+/* 어떻게 써요? 6: 분수·소수의 곱셈과 나눗셈. fopSvg가 그리는 { cells, ops, ops2, boxes, lines, tags, texts, dots } 판을 만들어요 */
+const akGcd = (x, y) => y ? akGcd(y, x % y) : x, akImp = f => f.n ? [f.w * f.d + f.n, f.d] : [f.w, 1];
+// alt: 나눗셈에서 딱 나누어떨어지면 0 아래 수를 같게, 1 뒤집어 곱하기. 방법이 하나면 undefined
+function fmGrid({ a, op, b }, alt) {
+  const [an, ad] = akImp(a), [bn, bd] = akImp(b), L = ad * bd / akGcd(ad, bd), div = op === '/', two = div && an * bd % (ad * bn) === 0, same = ad === bd, mix = [a, b].some(f => f.w && f.n), cm = two && !alt, G = { L, div, two, cm, mix, same, W: 0, cells: [], ops: [], ops2: [], boxes: [], lines: [], tags: [], texts: [] }, OR = '#B35A12', BL = '#23709A', GR = '#2F7145';
+  if (two) G.alt = !!alt;
+  const fb = (x, y, c, n = '', d = '') => { const kw = Math.max(String(n).length, String(d).length) > 1 || c === GR && (ad * bd > 9 || div) ? 130 : 100; [[n, 0], [d, 132]].forEach(([t, h]) => { G.boxes.push({ x: x + 6, y: y + h + 8, w: kw - 12, h: 92, c }); if (t) G.texts.push([x + kw / 2, y + h + 74, String(t)]); }); G.lines.push([x, y + 120, kw]); return x + kw; };
+  const one = (x, y, c, t = '', w = 118) => { G.boxes.push({ x: x + 6, y: y + 55, w, h: 130, c }); if (t) G.texts.push([x + 6 + w / 2, y + 144, String(t), 76]); return x + w + 12; }, eq = (x, y) => { G.lines.push([x + 12, y + 111, 36], [x + 12, y + 129, 36]); return x + 60; }, op2 = (x, y, c) => { G.ops2.push({ x: x + 8, y: y + 120, c }); return x + 60; }, tag = (x0, x1, y, t, c, w) => G.tags.push([(x0 + x1) / 2, y - 46, t, c, w]), ans = (x, y) => { x = cm ? one(eq(x, y), y, GR, '', 150) : fb(eq(x, y), y, GR, '', !div && !mix && !(a.n && b.n) ? L : ''); G.W = Math.max(G.W, x); };
+  let y = 0, x = fopPut(G.cells, a, 0); G.ops.push({ x: x + 8, y: 120, c: op }); x = fopPut(G.cells, b, x + 60); G.W = x;
+  if (mix) { y += 310; x = 0; [[a, OR], [b, BL]].forEach(([f, c], i) => { if (i) x = op2(x, y, op); const x0 = x; x = f.n ? fb(x, y, c, '', f.d) : one(x, y, c, f.w); if (f.w && f.n) tag(x0, x, y, '가분수로', c); }); G.W = Math.max(G.W, x); }
+  if (div && !(cm && same)) {
+    y += 310; let x0 = 0;
+    if (cm) { x = fb(0, y, OR, '', L); if (L > ad) tag(0, x, y, a.n ? `× ${L / ad}` : '분수로', OR); x0 = x = op2(x, y, '/'); x = fb(x, y, BL, '', L); if (L > bd) tag(x0, x, y, b.n ? `× ${L / bd}` : '분수로', BL); }
+    else { x = a.n ? fb(0, y, OR, mix && a.w ? '' : a.n, a.d) : one(0, y, OR, a.w); x0 = x = op2(x, y, '*'); x = fb(x, y, BL); tag(x0, x, y, '뒤집어요', BL); }
+  }
+  ans(x, y); G.H = y + 240;
+  const blue = s => s.replaceAll('#E8833A', '#5AA0C8'), f = [a, b].find(f => f.n), t = [a, b].find(f => !f.n);
+  if (cm && L <= 12 && an <= ad && bn <= bd) G.pic = `<div class="ubs">${akBar(an * L / ad, L)}${blue(akBar(bn * L / bd, L))}</div>`;
+  else if (!div && t && !f.w && f.n <= f.d && f.d <= 12 && t.w <= 4) G.pic = `<div class="ubs">${range(t.w, i => i % 2 ? blue(akBar(f.n, f.d)) : akBar(f.n, f.d)).join('')}<small>${f.d}분의 ${f.n}${josa(f.n, '이')} ${t.w}번 있어요</small></div>`;
+  else if (!div && !t && an < ad && bn < bd && ad <= 8 && bd <= 10) G.pic = `<div class="ubs"><svg class="uar" viewBox="0 0 ${bd * 48} ${ad * 38}" role="img" aria-label="${ad * bd}칸으로 나눈 네모">${range(ad, r => range(bd, c => `<rect x="${c * 48 + 1}" y="${r * 38 + 1}" width="46" height="36" rx="5" fill="${r < an && c < bn ? '#E8833A' : r < an || c < bn ? '#F6DDC6' : '#fff'}" stroke="#C9D6CC"/>`).join('')).join('')}</svg><small>진한 칸이 답이에요. 모두 ${ad * bd}칸 가운데 몇 칸인지 세어 봐요</small></div>`;
+  return G;
+}
+function fmWhy({ a, op, b }, g) {
+  const wo = g.mix ? ['대분수는 먼저 <b>가분수로</b> 바꿔요. 자연수에 아래 수를 곱하고 위의 수를 더해요.'] : [], [an, ad] = akImp(a), [bn, bd] = akImp(b), t = !a.n ? a : !b.n ? b : 0, k = g.div ? [an * bd, ad * bn] : [an * bn, ad * bd];
+  if (g.cm) wo.push(g.same ? '아래 수가 같으면 <b>위의 수끼리</b> 나눠요.' : '<b>아래 수를 같게</b> 만들고, 위의 수끼리 나눠요.', g.pic ? '파란 칸만큼이 주황 칸에 몇 번 들어가는지 세어 봐요.' : '');
+  else if (g.div) wo.push('<b>나누는 수를 뒤집어</b> 곱해요.', b.n ? bn === 1 ? `${bd}분의 1로 나누는 것은 ${bd}${josa(bd, '을')} 곱하는 것과 같아요.` : '위의 수와 아래 수의 자리를 바꾸면 돼요.' : `${b.w}${josa(b.w, '은')} 1분의 ${b.w}${josa(b.w, '과')} 같아요. 뒤집으면 ${b.w}분의 1이에요.`);
+  else wo.push(t ? `<b>아래 수는 그대로</b> 두고, 위의 수에만 ${t.w}${josa(t.w, '을')} 곱해요.` : '<b>위는 위끼리, 아래는 아래끼리</b> 곱해요.');
+  if (!g.cm && akGcd(...k) > 1) wo.push('답은 더 간단한 수로 바꿀 수 있어요.');
+  return wo.filter(Boolean);
+}
+// 소수의 곱셈은 세로로, 나눗셈은 자연수 나눗셈으로 바꿔서
+const decUp = (s, k) => { const [i, f = ''] = s.split('.'), g = f.padEnd(k, '0'); return `${+(i + g.slice(0, k))}${g.length > k ? '.' + g.slice(k) : ''}`; }, decF = s => (s.split('.')[1] || '').length, decLen = s => s.replace('.', '').length;
+function askDecMul(a, op, b) {
+  const q = { a, op, b, dec: true }, z = +b;
+  if (op === '/' && !z) return { no: '0으로는 나눌 수 없어요!' };
+  if (op === '*' ? decLen(a) > 4 || decLen(b) > 3 : decLen(a) + decLen(b) > 6 || decLen(decUp(a, decF(b))) + decLen(decUp(b, decF(b))) > 6) return { no: '수가 길어요. 1.2 × 0.3, 3.6 ÷ 1.2처럼 짧은 소수로 넣어 봐요!' };
+  return q;
+}
+function dmGrid({ a, op, b }) {
+  const G = { cells: [], ops: [], ops2: [], boxes: [], lines: [], tags: [], texts: [], dots: [] }, D = s => s.replace('.', ''), GR = '#2F7145', OR = '#B35A12', fa = decF(a), fb = decF(b), bx = (x, y, c) => G.boxes.push({ x: x + 8, y: y + 8, w: 84, h: 84, c });
+  if (op === '*') {
+    const x = +D(a), y = +D(b), f = fa + fb, R = String(x * y).padStart(f + 1, '0'), n = Math.max(decLen(a), decLen(b), R.length), X = p => (n - p) * 120, row = (s, yy) => { [...D(s)].forEach((d, i, l) => G.cells.push({ d: +d, x: X(l.length - i), y: yy })); if (decF(s)) G.dots.push([X(decF(s)) - 10, yy + 88]); };
+    const ox = 70, m = y > 9 ? String(y).length : 0; row(a, 0); row(b, 125); G.cells.forEach(c => c.x += ox); G.dots.forEach(c => c[0] += ox); G.W = X(0) + ox - 20; G.ops.push({ x: n > decLen(b) ? X(decLen(b)) + ox - 60 : 0, y: 175, c: '*' });
+    G.lines.push([ox - 10, 244, G.W - ox + 10]); let yy = 254; range(m, i => { range(Math.min(n - i, D(a).length + 1), k => bx(X(i + k + 1) + ox, yy, OR)); yy += 100; }); if (m) { G.lines.push([ox - 10, yy + 6, G.W - ox + 10]); yy += 16; }
+    range(R.length, k => bx(X(k + 1) + ox, yy, GR)); G.tags.push([G.W / 2, yy + 104, `소수점 아래 ${fa}칸 + ${fb}칸`, OR, 330]); G.H = yy + 146;
+    return Object.assign(G, { f, x, y, m });
+  }
+  const k = fb, A = k ? decUp(a, k) : D(a).replace(/^0+(?=\d)/, ''), B = decUp(b, k), num = (s, x, y, c) => { [...s].forEach(d => { if (d === '.') G.dots.push([x - 7, y + 88]); else { if (c) bx(x, y, c); else G.cells.push({ d: +d, x, y }); x += 114; } }); return x - 14; };
+  let x = num(a, 0, 0), t = `${10 ** k}배`; G.ops.push({ x: x + 8, y: 50, c: '/' }); x = num(b, x + 60, 0); G.W = x;
+  const y = 210; x = num(A, 0, y, OR); G.tags.push([x / 2, y - 50, k ? t : '소수점 없이', OR, k ? 110 : 160]); G.ops2.push({ x: x + 8, y: y + 50, c: '/' }); const x1 = x + 60; x = num(B, x1, y, OR); if (k) G.tags.push([(x1 + x) / 2, y - 50, t, OR, 110]); G.W = Math.max(G.W, x, 330);
+  G.lines.push([12, y + 171, 36], [12, y + 189, 36]); G.boxes.push({ x: 66, y: y + 130, w: 230, h: 100, c: GR }); G.H = y + 240;
+  const N = +D(a) * 10 ** fb, M = +D(b) * 10 ** fa; let z = M / akGcd(N, M); while (z % 2 === 0) z /= 2; while (z % 5 === 0) z /= 5; // 2와 5만 남으면 딱 떨어져요
+  return Object.assign(G, { k, end: z === 1 });
+}
+const dmWhy = ({ a, op, b }, g) => (op === '*' ? [`소수점이 없다고 생각하고 <b>${g.x} × ${g.y}</b>${josa(g.y, '을')} 먼저 해요.`, `소수점 아래 숫자가 모두 ${g.f}개예요. 답도 <b>아래 ${g.f}칸</b>을 남기고 소수점을 찍어요.`, '남는 칸은 비워 두어도 돼요.'].slice(0, g.m ? 3 : 2)
+  : g.k ? [`두 수에 <b>똑같이 ${10 ** g.k}${josa(10 ** g.k, '을')} 곱해요.</b> 나누는 수가 자연수가 돼요.`, '똑같이 곱했으니 답은 바뀌지 않아요.'] : ['<b>소수점이 없다고 생각하고</b> 먼저 나눠요.', `소수점은 ${a}의 소수점과 같은 자리에 찍어요.`]).concat(g.end === false ? '딱 나누어떨어지지 않아요. 알맞은 자리에서 반올림해요.' : []);
+function vDecMul(page, tool) {
+  const { q } = AK, g = dmGrid(q), can = explain(decMix(q), 'mix', '');
+  return page(akHead(), `<div class="akw two op fop" style="--h:${g.H / 100 + .1}"><div class="p pap">${fopSvg(g, askTxt(q))}</div>${akTools(tool, dmWhy(q, g), can ? `<button class="${AK.done ? 'g' : ''}" data-act="ak-solve">답은 내가 풀어 볼래요</button>` : AK.done ? '<button class="g" data-act="ak-new">다른 것 묻기</button>' : '')}</div>`);
+}
+/*<ak6*/
 const askTxt = q => q.u ? q.txt : q.op ? `${q.a} ${OPS[q.op]} ${q.b}` : String(q.a), askSay = m => { toast(m, 3500); speak(m); };
 const askVoice = q => q.u ? q.say : q.op ? `${numSay(q.a)} ${AK_WORD[q.op]} ${numSay(q.b)}` : sinoBig(q.a);
 const askStop = () => { const x = arec; arec = null; try { x?.abort(); } catch (e) {} };
@@ -6371,7 +6445,7 @@ const akInk = i => AK.k.filter(k => k[0] === i).map(([, q]) => `<path d="M${q.ma
 const akLab = (x, y, t, s = 30) => `<text x="${x}" y="${y}" font-size="${s}">${t}</text>`;
 // 세로셈 칸: 오른쪽 끝이 일의 자리. 줄은 0 자리 이름, 1 위 수, 2 아래 수, 3 답
 function akGrid(q) {
-  if (q.u === 'frac') return fracGrid(q); if (q.u === 'fop') return fopGrid(q); if (q.dec) return decGrid(q);
+  if (q.u === 'frac') return fracGrid(q); if (q.u === 'fop') return fopGrid(q); if (q.dec) return '*/'.includes(q.op) ? dmGrid(q) : decGrid(q);
   const { a, op, b } = q;
   if (op === '*' || op === '/') return akOpGrid({ a, op, b });
   const A = String(a), B = String(b), n = Math.max(A.length, B.length, op === '+' ? String(a + b).length : 0), w = n + 1, X = p => (w - 1 - p) * 100, cells = [], over = [], loan = []; let c = 0;
@@ -6404,7 +6478,7 @@ function vAsk() {
       <div class="rd">${nm}${AK.hide ? '' : ` <b>${s[AK.at]}</b>`}</div><small>${AK.hide ? `${askVoice(q)}${josa(askVoice(q), '을')} 안 보고 써 봐요` : dg ? '주황 점에서 시작해요' : '흐린 글자 위에 써 봐요'}</small>${tool}<button class="g" data-act="${last ? 'ak-done' : 'ak-at'}" data-i="${AK.at + 1}">${last ? '다 썼어요' : akIsD(s[AK.at + 1]) ? '다음 숫자' : q.u === 'eq' ? '기호 쓰기' : '단위 쓰기'}</button></div></div>`); }
   if (AK.s === 'done') { const s = String(q.a), my = i => `<svg class="akp" viewBox="0 0 100 100" role="img" aria-label="내가 쓴 ${akTok(q)[i]}"><g class="ink">${akInk(i)}</g></svg>`;
     return page(akBack('다른 것 묻기', 'ak-new', '잘 썼어요!', akHear), `<div class="akw one"><div class="p">${q.u ? `<div class="pv"><div class="pg uw">${q.t.map((d, i) => `<div class="pc p${akIsD(d) ? 0 : 1}">${my(i)}<u>${d}</u></div>`).join('')}</div></div>` : akCards(s, (d, i) => `${my(i)}<u>${d}</u>`)}<div class="rd"><b>${askTxt(q)}</b> <span>${askVoice(q)}</span></div><small>내가 쓴 것과 아래 글자를 견주어 봐요</small></div><div class="r"><button class="s" data-act="ak-again">안 보고 쓰기</button><button class="g" data-act="ak-new">다른 것 묻기</button></div></div>`); }
-  if (AK.s === 'col' && q.u === 'frac') return vFrac(page, tool); if (AK.s === 'col' && q.u === 'fop') return vFop(page, tool); if (AK.s === 'col' && q.dec) return vDecCol(page, tool);
+  if (AK.s === 'col' && q.u === 'frac') return vFrac(page, tool); if (AK.s === 'col' && q.u === 'fop') return vFop(page, tool); if (AK.s === 'col' && q.dec) return '*/'.includes(q.op) ? vDecMul(page, tool) : vDecCol(page, tool);
   if (AK.s === 'col' && !'+-'.includes(q.op)) return vOpCol(page, tool);
   if (AK.s === 'col') { const g = akGrid(q), W = g.w * 100, dot = [...g.over, ...g.loan];
     return page(akBack('다른 것 묻기', 'ak-new', `${askTxt(q)}, ${AK.done ? '잘 썼어요!' : '이렇게 써요'}`, akHear), `<div class="akw two"><div class="p pap"><svg class="akp" id="akP" viewBox="-3 -3 ${W + 6} 406" role="img" aria-label="${askTxt(q)} 세로셈 쓰는 곳">${range(g.w, x => range(4, y => akCell(x * 100, y * 100)).join('')).join('')}
@@ -6414,7 +6488,7 @@ function vAsk() {
   const on = !!arec, ask = P.ask, chip = (t, c) => `<button class="${c}" data-act="ak-old" data-t="${esc(t)}">${esc(t)}</button>`;
   return page(akBack('계산 놀이', 'tab', '어떻게 써요?', ask.length ? `<b class="cnt">물어본 것 ${ask.length}개</b>` : ''), `<div class="akw two a"><div class="p in"><div class="ii"><input id="akT" inputmode="none" maxlength="30" autocomplete="off" value="${esc(AK.x)}" placeholder="수, 식, 시각, 돈" aria-label="궁금한 수나 식, 시각, 돈, 단위">${G.mic ? `<button class="mic${on ? ' on' : ''}" data-act="ak-mic" aria-label="${on ? '그만 듣기' : '말로 물어보기'}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>` : ''}</div>
     <div class="pad">${[1, 2, 3, 4, 5, '+', 6, 7, 8, 9, 0, '−', '×', '÷', '.', '분의', '과'].map(t => `<button data-act="ak-key" data-v="${t}"${+t >= 0 ? '' : ` class="s${t === '분의' || t === '과' ? ' sm' : ''}" aria-label="${{ '+': '더하기', '−': '빼기', '×': '곱하기', '÷': '나누기', '.': '소수점' }[t] || t}"`}>${t}</button>`).join('')}${['시', '분', '원', 'mm', 'cm', 'm', 'km', 'g', 'kg', 'mL', 'L'].map(t => `<button class="o" data-act="ak-key" data-v="${t}" aria-label="${AK_UNIT[t] || t}">${t}</button>`).join('')}<button class="s sm" data-act="ak-kor">한글</button><button class="s sm" data-act="ak-del">지우기</button></div><button class="g" data-act="ak-go">보여 주세요</button></div>
-    <div class="p l"><small>${on ? '듣고 있어요. 말해 봐요!' : '이렇게 물어봐요'}</small><div class="w">${['이천삼', '48 + 27', '52 − 18', '24 × 3', '24 × 13', '84 ÷ 3', '4분의 3', '5분의 1 + 5분의 3', '3.14', '2.35 + 1.4', '3시 5분', '2,500원', '7 cm'].map(t => chip(t, 's')).join('')}</div><small>${ask.length ? '내가 물어본 것 (누르면 다시 봐요)' : '물어본 것이 여기에 모여요'}</small><div class="w">${ask.map(a => chip(a.t, '')).join('')}</div></div></div>`);
+    <div class="p l"><small>${on ? '듣고 있어요. 말해 봐요!' : '이렇게 물어봐요'}</small><div class="w">${['이천삼', '48 + 27', '52 − 18', '24 × 3', '24 × 13', '84 ÷ 3', '4분의 3', '5분의 1 + 5분의 3', '3분의 2 ÷ 6분의 1', '3.14', '2.35 + 1.4', '1.2 × 0.3', '3시 5분', '2,500원', '7 cm'].map(t => chip(t, 's')).join('')}</div><small>${ask.length ? '내가 물어본 것 (누르면 다시 봐요)' : '물어본 것이 여기에 모여요'}</small><div class="w">${ask.map(a => chip(a.t, '')).join('')}</div></div></div>`);
 }
 // 쓰는 판
 const akCanInk = () => view === 'ask' && AK && (AK.s === 'write' || AK.s === 'col') && !AK.done, akCellNow = () => AK.s === 'write' ? AK.at : 0;
@@ -6443,7 +6517,7 @@ const AKACT = {
   'ak-hear': () => speak(askVoice(AK.q), true), 'ak-write': () => { Object.assign(AK, { s: AK.q.u === 'frac' ? 'col' : 'write', k: [], at: 0, hide: false }); render(); }, 'ak-again': () => { Object.assign(AK, { s: 'write', k: [], at: 0, hide: true }); render(); },
   'ak-at': d => { AK.at = +d.i; akPen = null; render(); }, 'ak-hide': () => { AK.hide = !AK.hide; render(); }, 'ak-done': askDone,
   'ak-undo': () => { const i = AK.k.findLastIndex(k => k[0] === akCellNow()); if (i >= 0 && !AK.done) { AK.k.splice(i, 1); akDraw(); } }, 'ak-clear': () => { AK.k = AK.k.filter(k => k[0] !== akCellNow()); if (AK.done) { AK.done = false; render(); } else akDraw(); },
-  'ak-oops': () => { AK.oops = !AK.oops; render(); }, 'ak-solve': () => AK.q.u === 'fop' ? openExplain(fopMix(AK.q), 'mix', '', true) : AK.q.dec ? openExplain(decMix(AK.q), 'mix', '', true) : openExplain(AK.q.a, AK.q.op, AK.q.b, true),
+  'ak-alt': () => { Object.assign(AK, { alt: !AK.alt, k: [], done: false }); render(); }, 'ak-oops': () => { AK.oops = !AK.oops; render(); }, 'ak-solve': () => AK.q.u === 'fop' ? openExplain(fopMix(AK.q), 'mix', '', true) : AK.q.dec ? openExplain(decMix(AK.q), 'mix', '', true) : openExplain(AK.q.a, AK.q.op, AK.q.b, true),
 };
 
 function vWeak(ws) {

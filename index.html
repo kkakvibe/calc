@@ -1151,6 +1151,10 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 .fop .ubar{max-height:38px}
 @media(orientation:landscape) and (max-height:560px){.akw.fop .pap{height:max(calc(var(--h)*48px + 14px),205px)}}
 /*<ak5*/
+/*fx>*/header .ori:not(#x#y#z){overflow:visible!important}header .ori:not(#x#y#z)::before{content:"";position:absolute;inset:-4px -5px;z-index:0}header .ori:not(#x#y#z){position:relative!important}html body header .avtag.avtag{font-size:max(12px,calc(12*var(--cu,1px)))}.how li,.how dt,.how dd{font-size:max(14px,.95em)}
+.board .lv .histbtn{position:relative;width:38px;height:34px;font-size:17px;border-radius:12px}.board .lv .histbtn::after{content:"";position:absolute;inset:-6px 0 -6px -8px}
+.qhome .qtop{display:flex;gap:calc(12*var(--s));align-items:stretch;min-width:0}.qhome .qtop .qlv{min-width:0;overflow:hidden;text-overflow:ellipsis}.qhome .qask{flex:none;margin-left:auto;display:flex;align-items:center;gap:8px;background:#FFDA59;border:2px solid #E3BF55;border-radius:calc(16*var(--s));padding:0 calc(16*var(--s));font-size:calc(18*var(--s));color:#1F3D2E;white-space:nowrap}.qhome .qask i{font-style:normal;font-weight:900}
+@media(orientation:portrait){.qhome .qtop .qlv{flex:1;padding:0 12px;font-size:15.5px;text-align:left}.qhome .qask{font-size:15.5px;padding:0 12px}}@media(orientation:landscape){.qhome .qask{margin-left:0}}@media(orientation:landscape) and (max-height:560px){.qhome .qtop{height:44px;align-self:center}.qhome .qtop>button{min-height:0}}@media(orientation:portrait) and (max-height:760px){.qhome .qtop>button{min-height:40px}#app.v-quiz.shell>.scroll.qhome{gap:7px;padding:6px 0}}/*<fx*/
 </style>
 </head>
 <body>
@@ -1159,7 +1163,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.30.15.58';
+const VERSION = 'v26.12.30.16.42';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -6093,7 +6097,7 @@ function vQuiz() {
   if (quiz.mode === 'weak') return vWeak(ws);
   const side = (act, k, t, sub, n) => `<button data-act="${act}"><i aria-hidden="true">${pIco(k)}</i><span>${t}</span><small>${sub}</small>${n ? `<b class="badge" aria-label="${n}가지">${n}</b>` : ''}</button>`, play = (k, sub) => side(`life-open" data-k="${k}`, k, LIFE[k].name, sub);
   return `${header()}<div class="scroll qhome">
-    <button class="qlv" data-act="lv-pick" aria-haspopup="dialog">${quiz.lv}단계 · ${LEVELS[quiz.lv].name} <span aria-hidden="true">▾</span></button>
+    <div class="qtop"><button class="qlv" data-act="lv-pick" aria-haspopup="dialog">${quiz.lv}단계 · ${LEVELS[quiz.lv].name} <span aria-hidden="true">▾</span></button><button class="qask" data-act="ask"><i aria-hidden="true">3?</i>어떻게 써요?</button></div>
     <div class="board"><div class="qeq"><small>${quiz.weakPick ? `약한 문제 · ${esc(quiz.weakPick)}` : '오늘의 문제'}</small><b style="--n:${Math.max(5, qTitle().length)}">${qTitle()}</b></div>
       <div class="qgo"><button class="btn pri" data-act="quiz-explain"><span aria-hidden="true">▶</span> 풀어 보기</button><button class="btn line" data-act="quiz-new">다른 문제</button></div></div>
     <div class="qgrp g4" role="group" aria-label="놀이 묶음">${QGRP.map((t, i) => `<button data-act="quiz-grp" data-i="${i}" class="${i === qGrp ? 'on' : ''}" aria-pressed="${i === qGrp}">${pIco(['num', 'house', 'up', 'book'][i])}${t}</button>`).join('')}</div>

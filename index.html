@@ -1172,7 +1172,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.31.10.25';
+const VERSION = 'v26.12.31.12.30';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -1992,7 +1992,7 @@ async function effect(i) {
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)();
     if (AC.state === 'suspended') { if (i === 'start') return; await AC.resume(); }
-    fxCache[i] = fxCache[i] || await fetch(`snd/${i}.wav`).then(r => { if (!r.ok) throw Error(); return r.arrayBuffer(); }).then(b => AC.decodeAudioData(b));
+    fxCache[i] = fxCache[i] || await fetch(`snd/fx-${i}.wav`).then(r => { if (!r.ok) throw Error(); return r.arrayBuffer(); }).then(b => AC.decodeAudioData(b));
     if (id !== fxOrder || document.hidden) return;
     try { fxSource?.stop(); } catch (e) {}
     fxSource = AC.createBufferSource(); fxSource.buffer = fxCache[i];
@@ -6867,7 +6867,7 @@ const CR = (() => {
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-cr]'); if (b) open(b); });
   return { back };
 })();
-const CREDIT = {"app":"계산이랑 놀자!","tabs":[["자료와 글꼴",[["칠판 글꼴","개구(Gaegu) · © 2018 The Gaegu Project Authors · 필요한 글자만 넣었어요","OFL 1.1","https://github.com/google/fonts/tree/main/ofl/gaegu"],["숫자 인식","MNIST · Yann LeCun, Corinna Cortes, Christopher J.C. Burges · 이 자료로 익힌 인식 값도 같은 조건으로 나눠요","CC BY-SA 3.0","http://yann.lecun.com/exdb/mnist/"],["숫자 인식","numbers · kensanata와 기여자들","CC0","https://github.com/kensanata/numbers"],["숫자 인식","Pen-Based Recognition of Handwritten Digits · Alpaydin, Alimoglu (1996), UCI","CC BY 4.0","https://doi.org/10.24432/C5MG6K"],["숫자 인식","Optical Recognition of Handwritten Digits · Alpaydin, Kaynak (1998), UCI","CC BY 4.0","https://doi.org/10.24432/C50P49"],["문제와 풀이","새로 만들었어요","직접 만듦"],["목소리","이 기기에 들어 있는 한국어 음성을 써요. 앱에 소리 파일은 없어요","기기 기능"],["캐릭터, 앱 아이콘, 효과음","인공지능 도구로 만든 그림과 소리의 사용 조건을 확인하고 있어요","확인 중"],["시작 화면 글꼴","동글(Dongle) · © 2021 The Dongle Project Authors","OFL 1.1","https://github.com/yangheeryu/Dongle"]],"손글씨는 이 기기 안에서만 읽고, 밖으로 보내지 않아요."],["이용 안내",[["모으는 정보","회원가입과 광고가 없어요. 만든 사람은 이름이나 기록을 받지도, 보지도 못해요"],["기기에 남는 것","이름(별명도 돼요), 별과 도장, 놀이 기록, 물어본 식. 이 기기의 브라우저 안에만 있고, 부모님 설정에서 지울 수 있어요"],["말로 묻기","처음에는 꺼져 있어요. 부모님이 켜면 말소리가 브라우저 회사(구글, 애플 등)의 음성 인식 서버로 가요"],["읽어 주는 목소리","기기 안의 목소리를 먼저 써요. 없으면 브라우저 회사의 목소리를 써서, 읽을 글이 그 회사로 갈 수 있어요"],["앱을 여는 곳","깃허브에서 앱을 받아 와요. 이때 접속 기록이 깃허브에 남을 수 있어요"],["써도 되는 것","집, 학교, 도서관에서 누구나 무료로 써요. 앱 주소를 알려 주는 것도 좋아요"],["먼저 물어봐 주세요","앱, 글, 캐릭터 그림을 복사해 다시 올리거나 고쳐서 나누는 것, 돈을 받고 파는 것"],["다른 사람의 자료","사진, 소리, 글꼴처럼 출처가 적힌 자료는 저마다의 사용 조건을 따라요"],["알아 두실 점","개인이 만든 무료 앱이에요. 틀린 내용이 있을 수 있고, 시험이나 진단에 쓰는 공식 자료가 아니에요"]],"아이가 이름을 넣을 때는 별명을 권해요. 궁금한 점은 깃허브 kkakvibe에 남겨 주세요."],["사용 조건 글",[["OFL 1.1","개구 글꼴","ofl-gaegu.txt"],["CC BY-SA 3.0","MNIST","cc-by-sa-3.0.txt"],["CC BY 4.0","UCI 손글씨 자료 두 가지","cc-by-4.0.txt"],["CC0 1.0","numbers","cc0-1.0.txt"],["OFL 1.1","동글 글꼴","ofl-dongle.txt"]],"만든 곳이 쓴 글이라 거의 영어예요. 인터넷 없이도 볼 수 있어요."]]};
+const CREDIT = {"app":"계산이랑 놀자!","tabs":[["자료와 글꼴",[["칠판 글꼴","개구(Gaegu) · © 2018 The Gaegu Project Authors · 필요한 글자만 넣었어요","OFL 1.1","https://github.com/google/fonts/tree/main/ofl/gaegu"],["숫자 인식","MNIST · Yann LeCun, Corinna Cortes, Christopher J.C. Burges · 이 자료로 익힌 인식 값도 같은 조건으로 나눠요","CC BY-SA 3.0","http://yann.lecun.com/exdb/mnist/"],["숫자 인식","numbers · kensanata와 기여자들","CC0","https://github.com/kensanata/numbers"],["숫자 인식","Pen-Based Recognition of Handwritten Digits · Alpaydin, Alimoglu (1996), UCI","CC BY 4.0","https://doi.org/10.24432/C5MG6K"],["숫자 인식","Optical Recognition of Handwritten Digits · Alpaydin, Kaynak (1998), UCI","CC BY 4.0","https://doi.org/10.24432/C50P49"],["문제와 풀이","새로 만들었어요","직접 만듦"],["목소리","이 기기에 들어 있는 한국어 음성을 써요. 앱에 소리 파일은 없어요","기기 기능"],["효과음","인공지능 도구(Claude)가 짠 코드로 새로 합성했어요. 외부 음원은 쓰지 않았어요","직접 만듦"],["캐릭터, 앱 아이콘","인공지능 도구(ChatGPT)로 만든 그림의 사용 조건을 확인하고 있어요","확인 중"],["시작 화면 글꼴","동글(Dongle) · © 2021 The Dongle Project Authors","OFL 1.1","https://github.com/yangheeryu/Dongle"]],"손글씨는 이 기기 안에서만 읽고, 밖으로 보내지 않아요."],["이용 안내",[["모으는 정보","회원가입과 광고가 없어요. 만든 사람은 이름이나 기록을 받지도, 보지도 못해요"],["기기에 남는 것","이름(별명도 돼요), 별과 도장, 놀이 기록, 물어본 식. 이 기기의 브라우저 안에만 있고, 부모님 설정에서 지울 수 있어요"],["말로 묻기","처음에는 꺼져 있어요. 부모님이 켜면 말소리가 브라우저 회사(구글, 애플 등)의 음성 인식 서버로 가요"],["읽어 주는 목소리","기기 안의 목소리를 먼저 써요. 없으면 브라우저 회사의 목소리를 써서, 읽을 글이 그 회사로 갈 수 있어요"],["앱을 여는 곳","깃허브에서 앱을 받아 와요. 이때 접속 기록이 깃허브에 남을 수 있어요"],["써도 되는 것","집, 학교, 도서관에서 누구나 무료로 써요. 앱 주소를 알려 주는 것도 좋아요"],["먼저 물어봐 주세요","앱, 글, 캐릭터 그림을 복사해 다시 올리거나 고쳐서 나누는 것, 돈을 받고 파는 것"],["다른 사람의 자료","사진, 소리, 글꼴처럼 출처가 적힌 자료는 저마다의 사용 조건을 따라요"],["알아 두실 점","개인이 만든 무료 앱이에요. 틀린 내용이 있을 수 있고, 시험이나 진단에 쓰는 공식 자료가 아니에요"]],"아이가 이름을 넣을 때는 별명을 권해요. 궁금한 점은 깃허브 kkakvibe에 남겨 주세요."],["사용 조건 글",[["OFL 1.1","개구 글꼴","ofl-gaegu.txt"],["CC BY-SA 3.0","MNIST","cc-by-sa-3.0.txt"],["CC BY 4.0","UCI 손글씨 자료 두 가지","cc-by-4.0.txt"],["CC0 1.0","numbers","cc0-1.0.txt"],["OFL 1.1","동글 글꼴","ofl-dongle.txt"]],"만든 곳이 쓴 글이라 거의 영어예요. 인터넷 없이도 볼 수 있어요."]]};
 /* 출처 화면 끝 */
 function goBack() { if (CR.back()) return;
   if (document.querySelector('.splash')) return;

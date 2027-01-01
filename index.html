@@ -236,6 +236,10 @@ h2{font-size:17px;margin:4px 0 0}
 .task-picture{overflow:auto;padding-block:6px}
 .task-picture .vis{min-width:min-content}
 .note-guide .big{margin-bottom:5px;overflow-wrap:anywhere}
+.stq{display:block;word-break:keep-all}
+@media(min-width:700px) and (min-height:600px){.stq{font-size:23px;line-height:1.55;margin:6px 0 10px}}
+/* 태블릿 세로: 긴 글 아래로 답 확인하기까지 한 화면에 보이게 종이를 줄임 */
+@media(min-width:700px) and (min-height:1000px) and (orientation:portrait){.note-edit:has(.stq) .note-paper{width:min(100%,calc((var(--H) - 490px)*1.05));margin-inline:auto}}
 .note-scroll:has(.journal-item) .journal-item{flex-shrink:0}
 .badge-list .bdg{min-width:0;opacity:1}
 .badge-list .bdg span{word-break:keep-all;color:var(--ink)}
@@ -1173,7 +1177,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v27.01.01.17.08';
+const VERSION = 'v27.01.01.17.29';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -4333,7 +4337,7 @@ function noteGuide() {
   const { mode, ex } = notebook;
   if (ex.blank) return '식을 쓰고 답을 적어요.';
   if (ex.copy) return (ex.prompt ? esc(ex.prompt)+'<br>' : '')+'원본은 그대로 남아요. 답을 확인하고 새 장으로 저장해요.';
-  if (ex.prompt) return esc(ex.prompt);
+  if (ex.prompt) return ex.type===6 ? `<span class="stq">${esc(ex.prompt)}</span>` : esc(ex.prompt);
   if (mode === 'column') return ex.op === '+'
     ? '받아올림은 숫자 위에, 답은 아래 칸에 써요.'
     : '받아내릴 때 숫자에 빗금을 긋고 위에 고쳐 써요.';

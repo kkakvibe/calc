@@ -1097,7 +1097,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 @media(orientation:landscape) and (min-width:760px){.rz .rzg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rz .rzr{grid-template-columns:minmax(0,42%) minmax(0,1fr) 42px}}
 /* 부모님 기록 화면 끝 */
 :root{--ra:#2F7145;--rs:#eaf4ec;--rb:#b9d8c3}
-.tnote{display:block;font-size:.8em!important;font-weight:600!important;line-height:1.35;opacity:.82;word-break:keep-all}
+.roadmap li>span:last-child{flex:none;white-space:nowrap}.tnote{display:block;font-size:.8em!important;font-weight:600!important;line-height:1.35;opacity:.82;word-break:keep-all}
 /* 어떻게 써요? */
 #app.v-ask.shell>.scroll{--s:clamp(1px,calc(100vmin/800),1.4px);zoom:1;max-width:1500px;padding:calc(12*var(--s)) 0;display:flex;flex-direction:column;gap:calc(12*var(--s))}.v-ask .backrow{flex:none}.v-ask .backrow h2{flex:1;min-width:0;word-break:keep-all}.v-ask .cnt{color:#2F7145;white-space:nowrap}
 .lis{flex:none;border:2px solid #2F7145;background:#fff;color:#24543A;border-radius:99px;padding:0 20px;min-height:44px;font:inherit;font-weight:800}
@@ -1177,7 +1177,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v27.01.01.17.29';
+const VERSION = 'v27.01.02.09.36';
 
 /* ========== 계산 풀이 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
@@ -1926,7 +1926,7 @@ const rateOf = (p = P) => RATES.includes(p.rate) ? p.rate : 10; // 별 몇 개�
 const PACES = { fast: [0, 3, 5, 10, 15, 25, 40, 60, 90, 125], normal: [0, 5, 10, 20, 30, 50, 80, 120, 180, 250], slow: [0, 10, 20, 40, 60, 100, 160, 240, 360, 500] };
 const PACE_NAMES = [['fast', '빨리'], ['normal', '보통'], ['slow', '천천히']];
 const TNOTE = {}, tnote = x => TNOTE[x] ? `<small class="tnote">${TNOTE[x]}</small>` : '';
-const TITLES = ['숫자 친구', '셈셈 새싹', '꼬마 셈꾼', '계산 모범생', '계산 연구원', '계산 박사', '수학 선생님', '수학 교수', '이름난 수학자', '위대한 수학자'].map(name => ({ name }));
+const TITLES = ['숫자 친구', '셈셈 새싹', '꼬마 셈꾼', '계산 모범생', '계산 박사', '수학 선생님', '수학 교수', '수학 연구소장', '이름난 수학자', '위대한 수학자'].map(name => ({ name }));
 // 칭호가 4개이던 때의 기록 → 같은 이름의 새 칭호로. 받은 칭호는 내려가지 않음
 const OLD_PACES = { fast: [0, 3, 8, 15], normal: [0, 5, 15, 30], slow: [0, 10, 25, 50] };
 const oldTitle = p => [0, 2, 3, 4][Math.max(Math.min(3, p.titleMax || 0), (OLD_PACES[p.pace] || OLD_PACES.normal).filter(n => p.stamps.length >= n).length - 1)];
@@ -1936,7 +1936,11 @@ const oldTitle = p => [0, 2, 3, 4][Math.max(Math.min(3, p.titleMax || 0), (OLD_P
 const AVS = ['tiger', 'rabbit', 'bear', 'cat', 'dog', 'mouse', 'ox', 'dragon', 'snake', 'horse', 'sheep', 'monkey', 'chicken', 'pig', 'frog', 'dino', 'penguin', 'turtle'];
 const AVN = ['호리', '토리', '고미', '나비', '뭉치', '찍이', '무리', '미르', '롱이', '달리', '몽이', '숭이', '꼬꼬', '꿀이', '구리', '디노', '빙이', '꾸비'];
 const AV_NEED = [0, 0, 10, 20, 30, ...Array(13).fill(0)]; // 도장 몇 개에 만나는 친구인지
-const WEAR = ['구슬 티셔츠', '체크 조끼', '박사 가운', '교수 망토', '수학자 예복'], WEAR_NEED = [0, 10, 30, 80, 180];
+const WEAR = ['구슬 티셔츠', '체크 조끼', '박사 가운', '교수 망토', '수학자 예복'], WEAR_NEED = [0, 0, 0, 0, 0];
+// 옷은 칭호 1·3·5·7·9단계와 함께 열려요. 값은 필요한 도장 수, 이미 받은 옷은 0
+WEAR_NEED.forEach((_, i) => Object.defineProperty(WEAR_NEED, i, { get: () => { const v = (PACES[P && P.pace] || PACES.normal)[i * 2]; return P && v > P.stamps.length && (P.titleMax || 0) >= i * 2 ? 0 : v; } }));
+// 옷이 칭호와 따로 열리던 때(도장 0·10·30·80·180개)의 기록: 받은 옷에 맞는 칭호까지 올려 줘요
+const fitOld = p => { if (!p.fit10) { p.fit10 = 1; p.titleMax = Math.max(p.titleMax || 0, ([0, 10, 30, 80, 180].filter(n => p.stamps.length >= n).length - 1) * 2); } return p; };
 const CRY = ['어흥', '깡충', '쿵쿵', '야옹', '멍멍', '찍찍', '음매', '휘잉', '스르륵', '다그닥', '폭신폭신', '우끼끼', '꼬끼오', '꿀꿀', '개굴', '쿵쾅', '뒤뚱뒤뚱', '느릿느릿'];
 const MOODS = ['미소', '활짝', '깜짝', '응원', '생각', '휴식', '아쉬움', '신남'];
 const MOOD_LINES = ['같이 계산하자!', '딱 맞았어, 잘했어!', '우와, 깜짝 놀랐어!', '한 번 더 해 보자!', '어떻게 풀까?', '손가락을 쉬게 해 줘.', '괜찮아, 다시 해 보자.', '신난다, 최고야!'];
@@ -1963,7 +1967,7 @@ const loadP = id => { const raw = store.get('p.' + id, {}), d = Object.assign(ne
     const pages=store.get('notes.'+id,[]);
     d.practiceCorrect=Array.isArray(pages) && pages.some(page=>page?.ex?.blank && page.submitted?.endsWith(' (정답)'));
   }
-  if (!raw.book) { d.book = null; migrateBook(d); } if (!d.book.inf) d.book.inf = range(d.book.round, i => i); if (typeof d.levelMode === 'number') { d.startLv = Math.max(d.startLv || 1, d.levelMode); delete d.levelMode; } return d; };
+  if (!raw.book) { d.book = null; migrateBook(d); } if (!d.book.inf) d.book.inf = range(d.book.round, i => i); if (typeof d.levelMode === 'number') { d.startLv = Math.max(d.startLv || 1, d.levelMode); delete d.levelMode; } return fitOld(d); };
 let P = R.current ? loadP(R.current) : null;
 const saveP = () => R.current && store.set('p.' + R.current, P);
 const saveR = () => store.set('root', R);
@@ -6082,7 +6086,7 @@ function collectNow(){
 function stampBoard(){
   const n=P.stamps.length,t=tierOf(),th=PACES[P.pace]||PACES.normal,rate=rateOf();
   const pages=Math.max(1,Math.ceil(n/30)),pg=bookCol.page<0||bookCol.page>=pages?pages-1:bookCol.page;
-  return `<div class="nzbook"><details class="card roadmap road"><summary>${TITLES[t].name} · ${th[t+1]?`다음 칭호까지 도장 ${Math.max(0,th[t+1]-n)}개`:'칭호를 다 모았어요!'}</summary><ol>${TITLES.map((x,i)=>`<li class="${i===t?'current':''}"><span>${i<=t?'✓':'○'} ${x.name}${tnote(x.name)}</span><span>${i?`도장 ${th[i]}개`:'처음부터'}</span></li>`).join('')}</ol><small>옷은 도장 ${WEAR_NEED.slice(1).join('·')}개에 열려요.</small></details>
+  return `<div class="nzbook"><details class="card roadmap road"><summary>${TITLES[t].name} · ${th[t+1]?`다음 칭호까지 도장 ${Math.max(0,th[t+1]-n)}개`:'칭호를 다 모았어요!'}</summary><ol>${TITLES.map((x,i)=>`<li class="${i===t?'current':''}"><span>${i<=t?'✓':'○'} ${x.name}${tnote(x.name)}</span><span>${i?`도장 ${th[i]}개`:'처음부터'}</span></li>`).join('')}</ol><small>옷은 도장 ${[2, 4, 6, 8].map(i => th[i]).join('·')}개에 열려요.</small></details>
   <div class="card stars"><div class="pt"><b>다음 도장까지 ⭐ ${P.wallet} / ${rate}</b><small>별 ${rate}개 = 도장 1개 · 부모님 설정에서 바꿔요</small></div>
     <div class="srow" style="--stars:${Math.min(10,rate)}">${range(rate,i=>STAR(30,i<P.wallet?'#F5B700':'#E3DDCC')).join('')}</div></div>
   <details class="card roadmap how"><summary>⭐ 별 받는 법</summary><ul><li>한 번도 안 틀리고 풀면 별 3개</li><li>한두 번 틀리면 별 2개, 더 틀려도 별 1개</li><li>같은 계산은 하루에 한 번만 별을 받아요</li></ul></details>

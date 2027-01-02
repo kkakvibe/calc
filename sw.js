@@ -1,4 +1,4 @@
-const CACHE = 'calc-v27.01.01.17.29';
+const CACHE = 'calc-v27.01.02.09.36';
 const HOME = new URL('./', self.location.href).href;
 const INDEX = HOME + 'index.html';
 // 놀자 친구 그림과 효과음: 하나쯤 없어도 앱은 설치돼야 해서 따로 받음
